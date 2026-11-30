@@ -2534,3 +2534,74 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   .contact-page .contact-hero h1 { font-size: clamp(30px, 8.5vw, 38px); }
   :is(.insights-page, .contact-page) .market-hero::before { display: none; }
 }
+
+/* Four inner-page heroes: clear architectural split on desktop, stacked on phones. */
+:is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero)::before { content: none; }
+:is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) h1 { color: var(--ink); line-height: 1.08; letter-spacing: -.035em; }
+:is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) h1::after { content: '.'; color: var(--brand-orange); }
+:is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .eyebrow { margin-bottom: 18px; }
+.property-page .catalog-hero { --page-banner-height: clamp(400px, 34vw, 550px); }
+.property-page .catalog-hero-inner { padding-right: 51%; }
+.property-page .catalog-hero-images {
+  left: 46%;
+  mask-image: none;
+  clip-path: polygon(32% 0, 100% 0, 100% 100%, 0 100%);
+}
+.property-page .catalog-hero h1,
+:is(.about-page, .insights-page, .contact-page) .market-hero h1,
+.about-page .about-page-hero h1,
+.contact-page .contact-hero h1 { font-size: clamp(40px, 3.8vw, 56px); }
+:is(.about-page, .insights-page, .contact-page) .market-hero-content,
+.about-page .about-page-hero .market-hero-content {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: clamp(400px, 34vw, 550px);
+}
+:is(.about-page, .insights-page, .contact-page) .market-hero-copy,
+.about-page .about-page-hero .market-hero-copy { width: min(44%, 620px); }
+:is(.about-page, .insights-page, .contact-page) .market-hero-photo,
+.about-page .about-page-hero .market-hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 55%;
+  height: 100%;
+  border-radius: 0;
+  mask-image: none;
+  clip-path: polygon(32% 0, 100% 0, 100% 100%, 0 100%);
+  object-fit: cover;
+  object-position: center;
+}
+.about-page .about-page-hero .market-hero-photo { object-position: 60% center; }
+.insights-page .insights-hero .market-hero-photo { object-position: 58% center; }
+.contact-page .contact-hero .market-hero-photo { object-position: 60% center; }
+.contact-page .contact-hero .market-hero-copy > .button { margin-top: 22px; }
+@media (max-width: 767px) {
+  .property-page .catalog-hero { --page-banner-height: auto; }
+  .property-page .catalog-hero-inner { padding: 26px 0 14px; }
+  .property-page .catalog-hero-images {
+    left: auto;
+    height: clamp(230px, 66vw, 300px);
+    mask-image: none;
+    clip-path: none;
+  }
+  .property-page .catalog-hero h1,
+  :is(.about-page, .insights-page, .contact-page) .market-hero h1,
+  .about-page .about-page-hero h1,
+  .contact-page .contact-hero h1 { font-size: clamp(30px, 8.2vw, 38px); }
+  :is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .eyebrow { margin-bottom: 14px; }
+  :is(.about-page, .insights-page, .contact-page) .market-hero-content,
+  .about-page .about-page-hero .market-hero-content { min-height: 0; padding-block: 26px 0; }
+  :is(.about-page, .insights-page, .contact-page) .market-hero-copy,
+  .about-page .about-page-hero .market-hero-copy { width: 100%; }
+  :is(.about-page, .insights-page, .contact-page) .market-hero-photo,
+  .about-page .about-page-hero .market-hero-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(230px, 66vw, 300px);
+    margin-top: 18px;
+    mask-image: none;
+    clip-path: none;
+  }
+  .contact-page .contact-hero .market-hero-copy > .button { margin-top: 18px; }
+}
