@@ -510,7 +510,7 @@ p + p { margin-block-start: var(--text-gap-small); }
 /* 16. FOOTER */
 .site-footer {
   padding-block: 28px 24px;
-  background: #fff9f5;
+  background: #fff;
   color: var(--ink);
   font-size: var(--text-footer-link);
   line-height: 1.6;
