@@ -169,33 +169,32 @@
   </div>
 
   <template id="featured-card-template">
-    <article class="directory-card featured-project">
+    <article class="directory-card featured-project property-premium-card">
       <a class="catalog-project-link">
-        <div class="featured-project-image">
-          <img alt="" loading="lazy">
+        <div class="featured-project-image property-premium-card__media">
+          <img alt="" loading="lazy" decoding="async" width="836" height="470">
           <span data-card-image-note hidden></span>
         </div>
-        <div class="directory-card-body">
+        <div class="directory-card-body property-premium-card__content">
           <h3></h3>
           <p class="featured-project-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> <span data-card-location></span></p>
           <p class="featured-project-type" data-card-type></p>
-          <p class="featured-project-action">Project details and enquiry</p>
-          <span class="button button--outline">View Project <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+          <span class="button property-premium-card__action">View Project</span>
         </div>
       </a>
     </article>
   </template>
   <template id="offer-card-template">
-    <article class="offer-card">
+    <article class="offer-card property-premium-card">
       <a class="catalog-project-link">
-        <div class="offer-image">
-          <img alt="" loading="lazy">
+        <div class="offer-image property-premium-card__media">
+          <img alt="" loading="lazy" decoding="async" width="836" height="470">
           <span class="offer-badge" data-card-image-note hidden></span>
         </div>
-        <div class="offer-card-body">
+        <div class="offer-card-body property-premium-card__content">
           <h4></h4>
           <p><span data-card-type></span> · <span data-card-location></span></p>
-          <span class="circle"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+          <span class="button property-premium-card__action">View Project</span>
         </div>
       </a>
     </article>

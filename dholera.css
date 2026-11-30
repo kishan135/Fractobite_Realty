@@ -199,17 +199,16 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 [aria-labelledby="why-title"] .icon { font-size: clamp(1.75rem, 2.8vw, 2.4rem); }
 [aria-labelledby="developments-title"] .dholera-card > img { aspect-ratio: 2.15; }
 #opportunities > .dholera-section-heading { text-align: center; }
-#opportunities .offer-card { display: flex; flex-direction: column; transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease; }
-#opportunities .offer-card:hover, #opportunities .offer-card:focus-within { border-color: var(--brand-orange); box-shadow: 0 7px 18px #30251d1c; transform: translateY(-2px); }
-#opportunities .dholera-project-image-link { display: block; overflow: hidden; }
-#opportunities .offer-image img { display: block; aspect-ratio: 1.77; }
-#opportunities .dholera-project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(15px, 1.6vw, 22px); }
-#opportunities .dholera-project-type { color: var(--brand-orange); font-size: var(--text-body-small); font-weight: 600; }
+#opportunities .offer-card { display: flex; flex-direction: column; }
+#opportunities .dholera-project-image-link { display: block; width: 100%; height: 100%; overflow: hidden; }
+#opportunities .offer-image img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+#opportunities .dholera-project-body { display: flex; flex: 1; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 8px; padding: clamp(19px, 1.6vw, 22px); }
+#opportunities .dholera-project-type { color: #fff; font-size: var(--text-body-small); font-weight: 600; }
 #opportunities .dholera-project-body h3 { font-size: var(--text-card-title); line-height: var(--line-height-card); }
 #opportunities .dholera-project-location { display: flex; align-items: center; gap: 5px; font-size: var(--text-body-small); }
-#opportunities .dholera-project-location .icon { flex: none; color: var(--brand-orange); }
+#opportunities .dholera-project-location .icon { flex: none; color: #fff; }
 #opportunities .dholera-project-description { font-size: var(--text-card-description); line-height: var(--detail-line-height); }
-#opportunities .dholera-project-action { margin-top: auto; }
+#opportunities .dholera-project-action { margin-top: 12px; }
 #opportunities .dholera-project-image-link:focus-visible, #opportunities .dholera-project-title-link:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: -2px; }
 
 #official-resources .dholera-card {

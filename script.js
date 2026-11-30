@@ -313,9 +313,9 @@
       const preview = projectDemoDetails[id];
       const url = projectDetailUrl(id);
       const card = document.createElement('article');
-      card.className = 'property-card';
+      card.className = 'property-card property-premium-card';
       const imageLink = document.createElement('a');
-      imageLink.className = 'property-card-image-link';
+      imageLink.className = 'property-card-image-link property-premium-card__media';
       imageLink.href = url;
       imageLink.setAttribute('aria-label', `View Project: ${project.name}`);
       const image = document.createElement('img');
@@ -323,9 +323,12 @@
       image.src = project.cardImage.src;
       image.alt = project.cardImage.alt;
       image.loading = 'lazy';
+      image.decoding = 'async';
+      image.width = 836;
+      image.height = 470;
       imageLink.append(image);
       const body = document.createElement('div');
-      body.className = 'property-card-content';
+      body.className = 'property-card-content property-premium-card__content';
       const title = document.createElement('h3');
       const titleLink = document.createElement('a');
       titleLink.href = url;
@@ -339,10 +342,10 @@
       description.className = 'property-card-description';
       description.textContent = project.description || preview?.description || 'Project details to be confirmed.';
       const note = document.createElement('p');
-      note.className = 'property-card-note';
+      note.className = 'property-card-note property-premium-card__badge';
       note.textContent = 'Illustrative image and description';
       const action = document.createElement('a');
-      action.className = 'button button--outline';
+      action.className = 'button property-premium-card__action';
       action.href = url;
       action.textContent = 'View Project';
       body.append(title, location, description, note, action);
