@@ -602,10 +602,12 @@ p + p { margin-block-start: var(--text-gap-small); }
   .property-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .property-cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 8%; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-inline: contain; }
-  .property-card { flex: 0 0 84%; scroll-snap-align: center; }
+  .properties { padding: 20px 16px; border: 1px solid var(--site-card-border); border-radius: 22px; background: linear-gradient(115deg, #fcf4ee, #faebdf); }
+  .properties-header { margin-bottom: 24px; text-align: center; }
+  .property-cards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 11%; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-inline: contain; }
+  .property-card { flex: 0 0 78%; scroll-snap-align: center; }
   .property-card-content { padding: 18px; }
-  .property-dots:not([hidden]) { display: flex; justify-content: center; gap: 2px; margin-top: 14px; }
+  .property-dots:not([hidden]) { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: 12px; }
   .property-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; }
   .property-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 99px; background: #c9c4c1; }
   .property-dots button[aria-current="true"]::after { width: 18px; background: var(--brand-orange); }
