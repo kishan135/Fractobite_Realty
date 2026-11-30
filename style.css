@@ -267,7 +267,7 @@ p + p { margin-block-start: var(--text-gap-small); }
     width: 100%;
     height: 100%;
     fill: none;
-    stroke: var(--brand-orange);
+    stroke: none;
     /* The shared clip retains the inner half of the stroke. */
     stroke-width: 3.5px;
     pointer-events: none;
@@ -301,10 +301,13 @@ p + p { margin-block-start: var(--text-gap-small); }
 .benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--text-gap-large);
   margin-top: var(--text-gap-section);
   padding: clamp(28px, 2.5vw, 36px) var(--text-gap-medium);
   border-radius: clamp(24px, 2.2vw, 30px);
 }
+.benefits-heading { grid-column: 1 / -1; text-align: center; color: var(--ink); font-size: var(--text-h2); line-height: var(--heading-line-height); font-weight: var(--weight-bold); }
+.benefits-separator { color: var(--brand-orange); padding-inline: .2em; }
 .benefit {
   display: grid;
   grid-row: span 3;
@@ -320,7 +323,7 @@ p + p { margin-block-start: var(--text-gap-small); }
   color: var(--brand-orange);
   font-size: clamp(38px, 3.1vw, 46px);
 }
-.benefit h2 { font-size: var(--text-card-title); letter-spacing: 0em;   line-height: var(--line-height-card); }
+.benefit h3 { font-size: var(--text-card-title); letter-spacing: 0em; line-height: var(--line-height-card); }
 .benefit p { margin-top: var(--text-gap-small); font-size: clamp(14px, 1.05vw, 16px); line-height: var(--detail-line-height); }
 
 @media (max-width: 1023px) {
@@ -334,8 +337,8 @@ p + p { margin-block-start: var(--text-gap-small); }
   .benefits { margin-top: var(--text-gap-large); padding-block: var(--text-gap-large); }
   .benefit { grid-row: span 2; }
   .benefit > .icon { margin-bottom: var(--text-gap-small); font-size: clamp(26px, 7.4vw, 32px); }
-  .benefit h2 { font-size: var(--text-card-title);  line-height: var(--line-height-card); }
-  .benefit p { display: none; }
+  .benefit h3 { font-size: var(--text-card-title); line-height: var(--line-height-card); }
+  .benefit p { font-size: 13px; }
 }
 
 /* 10. ABOUT SECTION */
