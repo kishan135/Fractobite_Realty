@@ -87,7 +87,7 @@
   width: 1px;
   background: var(--dholera-line);
 }
-.dholera-video-thumbnail { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--paper); }
+.dholera-video-thumbnail { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--component-paper); }
 .dholera-video-thumbnail:disabled { cursor: default; }
 .dholera-video-thumbnail img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
 .dholera-video-play {
@@ -110,7 +110,7 @@
 .dholera-video-copy h3 { font-size: var(--text-card-title);  line-height: var(--line-height-card); }
 .dholera-video-description { margin-top: 6px; font-size: var(--text-body-small); }
 .dholera-video-status { margin-bottom: 4px; }
-.dholera-video-dialog { width: min(920px, calc(100% - 32px)); max-height: 90dvh; padding: clamp(12px, 2vw, 22px); border: 1px solid var(--dholera-line); border-radius: 16px; background: var(--paper); color: var(--ink); }
+.dholera-video-dialog { width: min(920px, calc(100% - 32px)); max-height: 90dvh; padding: clamp(12px, 2vw, 22px); border: 1px solid var(--dholera-line); border-radius: 16px; background: var(--component-paper); color: var(--ink); }
 .dholera-video-dialog::backdrop { background: #151a26bd; }
 .dholera-video-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 #dholera-video-title { font: inherit; font-weight: 700; letter-spacing: normal; }
