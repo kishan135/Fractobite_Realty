@@ -2308,3 +2308,104 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   .property-premium-card .property-premium-card__content .property-premium-card__badge,
   .property-premium-card .property-premium-card__media :is(.offer-badge, [data-card-image-note]:not([hidden])) { top: 17px; left: 17px; }
 }
+
+/* Editorial heroes for the four inner pages. Other market heroes retain their design. */
+.property-page .catalog-hero,
+:is(.about-page, .insights-page, .contact-page) .market-hero {
+  background: #fff;
+  color: var(--ink);
+}
+.property-page .catalog-hero {
+  --page-banner-height: clamp(350px, 34vw, 490px);
+  max-width: var(--container);
+  margin-inline: auto;
+  overflow: visible;
+}
+.property-page .catalog-hero::after,
+:is(.about-page, .insights-page, .contact-page) .market-hero::after { content: none; }
+.property-page .catalog-hero-inner {
+  min-height: var(--page-banner-height);
+  width: 100%;
+  padding: clamp(30px, 4vw, 64px) 51% clamp(30px, 4vw, 64px) 0;
+}
+.property-page .catalog-hero-images {
+  z-index: 0;
+  left: 52%;
+  inset-block: clamp(20px, 2.5vw, 36px);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.property-page .catalog-slide { object-position: center; }
+.property-page .catalog-hero-inner { position: relative; z-index: 1; }
+.property-page .catalog-hero .eyebrow,
+:is(.about-page, .insights-page, .contact-page) .market-hero .eyebrow { color: var(--brand-orange); }
+.property-page .catalog-hero h1,
+:is(.about-page, .insights-page, .contact-page) .market-hero h1 {
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.13;
+}
+.property-page .catalog-hero h1 + p,
+:is(.about-page, .insights-page, .contact-page) .market-hero h1 + p {
+  max-width: 45ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+:is(.about-page, .insights-page, .contact-page) .market-hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(30px, 4vw, 60px);
+  min-height: clamp(350px, 34vw, 490px);
+  padding-block: clamp(24px, 3vw, 44px);
+}
+:is(.about-page, .insights-page, .contact-page) .market-hero-photo {
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: clamp(290px, 28vw, 410px);
+  object-fit: cover;
+  mask-image: none;
+  border-radius: 20px;
+}
+.about-page-hero .market-hero-photo { object-position: center 70%; }
+.insights-hero .market-hero-photo { object-position: center; }
+.contact-hero .market-hero-photo { object-position: center; }
+.about-page .about-page-hero h1 span { color: var(--brand-orange); }
+.insights-page .insights-hero .market-hero-content { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.insights-page .insights-hero .market-hero-photo { height: clamp(270px, 26vw, 380px); }
+.contact-page .contact-hero .market-hero-content { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.contact-page .contact-hero .market-hero-photo { height: clamp(270px, 25vw, 370px); }
+@media (max-width: 767px) {
+  .property-page .catalog-hero { display: flex; flex-direction: column-reverse; }
+  .property-page .catalog-hero-inner {
+    min-height: 0;
+    padding: 26px 0 20px;
+  }
+  .property-page .catalog-hero-images {
+    position: relative;
+    left: auto;
+    inset: auto;
+    width: 100%;
+    height: clamp(220px, 63vw, 300px);
+    border-radius: 16px;
+  }
+  .property-page .catalog-slide { inset: 0; }
+  :is(.about-page, .insights-page, .contact-page) .market-hero-content,
+  .insights-page .insights-hero .market-hero-content,
+  .contact-page .contact-hero .market-hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    min-height: 0;
+    padding-block: 26px 20px;
+  }
+  :is(.about-page, .insights-page, .contact-page) .market-hero-photo {
+    height: clamp(220px, 63vw, 300px);
+    border-radius: 16px;
+  }
+  .property-page .catalog-hero h1,
+  :is(.about-page, .insights-page, .contact-page) .market-hero h1 {
+    font-size: clamp(30px, 8.5vw, 36px);
+  }
+  .property-page .catalog-hero h1 + p,
+  :is(.about-page, .insights-page, .contact-page) .market-hero h1 + p { font-size: 15px; }
+}

@@ -191,7 +191,7 @@
 
     function schedule() {
       clearTimeout(timer);
-      if (!autoplay || paused || hovering || touchStart || carousel.matches(':focus-within') || document.hidden || reducedMotion.matches) return;
+      if (paused || hovering || touchStart || carousel.matches(':focus-within') || document.hidden || reducedMotion.matches) return;
       timer = setTimeout(() => show(nextIndex(target)), interval);
     }
 
@@ -211,11 +211,11 @@
             photos[index].classList.add('is-entering');
           }
         }
-        indicators[current].setAttribute('aria-pressed', 'false');
+        indicators[current]?.setAttribute('aria-pressed', 'false');
         photos[current].setAttribute('aria-hidden', 'true');
         photos[index].classList.add('is-current');
         photos[index].removeAttribute('aria-hidden');
-        indicators[index].setAttribute('aria-pressed', 'true');
+        indicators[index]?.setAttribute('aria-pressed', 'true');
         current = index;
       } catch {
         // Keep the current photo visible if the requested photo fails.
@@ -286,7 +286,8 @@
 
     reducedMotion.addEventListener('change', updateAutoplay);
     document.addEventListener('visibilitychange', schedule);
-    carousel.querySelector('.catalog-carousel-controls').hidden = false;
+    const controls = carousel.querySelector('.catalog-carousel-controls');
+    if (controls) controls.hidden = false;
     updateAutoplay();
   }
 
