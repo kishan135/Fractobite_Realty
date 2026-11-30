@@ -2354,6 +2354,33 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .insights-hero .market-hero-photo { object-position: center; }
 .contact-hero .market-hero-photo { object-position: center; }
 .about-page .about-page-hero h1 span { color: var(--brand-orange); }
+@media (min-width: 1024px) {
+  .about-page .about-page-hero .market-hero-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    min-height: clamp(430px, 36vw, 540px);
+  }
+  .about-page .about-page-hero .market-hero-copy {
+    position: relative;
+    z-index: 1;
+    width: min(62%, 760px);
+  }
+  .about-page .about-page-hero h1 { font-size: clamp(48px, 4.3vw, 66px); }
+  .about-page .about-page-hero .market-hero-photo {
+    position: absolute;
+    z-index: 0;
+    inset: auto 0 0 auto;
+    width: 71%;
+    height: 100%;
+    border-radius: 0;
+    object-position: center 80%;
+    mask-image: linear-gradient(90deg, transparent 58%, #000 85%),
+      linear-gradient(180deg, transparent, #000 60%);
+    mask-composite: intersect;
+  }
+}
 .insights-page .insights-hero .market-hero-content { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .insights-page .insights-hero .market-hero-photo { height: clamp(270px, 26vw, 380px); }
 .contact-page .contact-hero .market-hero-content { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
