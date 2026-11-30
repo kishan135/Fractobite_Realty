@@ -337,12 +337,21 @@ p + p { margin-block-start: var(--text-gap-small); }
 }
 
 @media (max-width: 767px) {
-  .benefits { margin-top: var(--text-gap-large); padding: 26px 16px; }
-  .benefits-heading { margin-bottom: 24px; line-height: 1.3; text-decoration: none; }
-  .benefit { padding: 18px 10px; }
+  .benefits { margin-top: var(--text-gap-large); padding: 24px 16px; }
+  .benefits-heading { margin-bottom: 20px; font-size: 18px; line-height: 1.3; text-decoration: none; }
+  .benefit { padding: 16px 10px; }
   .benefit > .icon { font-size: 28px; }
-  .benefit h3 { font-size: 15px; line-height: 1.35; }
+  .benefit h3 { width: 100%; min-height: 2.7em; font-size: 15px; line-height: 1.35; }
   .benefit p { font-size: 12px; line-height: 1.5; }
+}
+@media (min-width: 360px) and (max-width: 767px) {
+  .benefits-heading { white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .benefits-heading span:last-child { display: block; }
+}
+@media (min-width: 375px) and (max-width: 767px) {
+  .benefits-heading { font-size: 20px; }
 }
 
 /* 10. ABOUT SECTION */
