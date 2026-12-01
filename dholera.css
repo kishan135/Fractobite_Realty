@@ -182,7 +182,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   align-items: center;
   gap: 32px;
 }
-.dholera-page :is(#overview-title, #why-title, #developments-title, #resources-title) {
+.dholera-page :is(#overview-title, #why-title, #resources-title) {
   font-size: calc(var(--text-h2) * .89);
   line-height: 1.2;
   overflow-wrap: normal;
@@ -197,7 +197,69 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 .dholera-info .dholera-card-body h3 { font-size: var(--text-card-title);  line-height: var(--line-height-card); }
 [aria-labelledby="why-title"] .dholera-card-body { min-height: 130px; gap: 10px; }
 [aria-labelledby="why-title"] .icon { font-size: clamp(1.75rem, 2.8vw, 2.4rem); }
-[aria-labelledby="developments-title"] .dholera-card > img { aspect-ratio: 2.15; }
+.dholera-developments .dholera-section-heading { margin-bottom: clamp(24px, 4vw, 48px); }
+.dholera-development-list { display: grid; gap: clamp(18px, 3vw, 32px); }
+.dholera-development {
+  --development-photo-width: min(37%, 280px);
+  --development-rotation: -5deg;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--development-photo-width) minmax(0, 1fr);
+  grid-template-areas: "photo copy";
+  align-items: center;
+  gap: clamp(14px, 3.7vw, 60px);
+  padding-inline: clamp(11px, 3.5vw, 52px);
+}
+.dholera-development--reversed {
+  --development-rotation: 5deg;
+  grid-template-columns: minmax(0, 1fr) var(--development-photo-width);
+  grid-template-areas: "copy photo";
+}
+.dholera-development::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: clamp(7px, 1.5vw, 20px) 0;
+  border-radius: clamp(22px, 5.8vw, 46px);
+  background: #fff1e8;
+}
+.dholera-development > img {
+  grid-area: photo;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: clamp(17px, 4.8vw, 38px);
+  transform: rotate(var(--development-rotation));
+}
+.dholera-development > img[src$="skyline-1.webp"] { object-position: 50% 76%; }
+.dholera-development-copy {
+  grid-area: copy;
+  min-width: 0;
+  padding-block: clamp(15px, 3.8vw, 42px);
+  overflow-wrap: anywhere;
+}
+.dholera-development-copy h3 {
+  font-size: clamp(16px, 4.3vw, var(--text-h3));
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+.dholera-development-copy p {
+  max-inline-size: 46ch;
+  margin-top: clamp(5px, 1.4vw, 12px);
+  font-size: clamp(12px, 3.35vw, var(--text-body));
+  line-height: 1.48;
+}
+@media (max-width: 767px) {
+  .dholera-developments #developments-title { max-inline-size: 12em; }
+  .dholera-development::before { inset-block: 10px; }
+  .dholera-development-copy { padding-block: 13px; }
+  .dholera-development-copy h3 { font-size: clamp(16px, 4.3vw, 18px); }
+  .dholera-development-copy p { font-size: clamp(12px, 3.08vw, 14px); line-height: 1.45; }
+}
+@media (max-width: 374px) {
+  .dholera-development > img { align-self: start; margin-block-start: 3px; }
+}
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
 #opportunities .dholera-project-image-link { display: block; width: 100%; height: 100%; overflow: hidden; }
