@@ -200,6 +200,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 .dholera-developments .dholera-section-heading { margin-bottom: clamp(24px, 4vw, 48px); }
 .dholera-development-list {
   display: grid;
+  grid-auto-rows: 1fr;
   gap: clamp(34px, 4vw, 56px);
   container-type: inline-size;
 }
@@ -244,11 +245,13 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 .dholera-development-photo > img[src$="skyline-1.webp"] { object-position: 50% 76%; }
 .dholera-development-copy {
   grid-area: composition;
+  align-self: stretch;
   display: grid;
   align-content: center;
   gap: clamp(5px, 1.4vw, 12px);
   min-inline-size: 0;
-  min-block-size: calc(var(--development-photo-size) * .8);
+  /* Keep the panel inset from the centered photo when content fits. */
+  margin-block: calc((var(--development-photo-bound) - var(--development-photo-size) * .8) / 2);
   margin-inline: var(--development-panel-offset) 0;
   padding-block: var(--development-panel-padding);
   padding-inline: var(--development-padding-next-to-photo) var(--development-panel-padding);
@@ -282,6 +285,13 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   }
   .dholera-development-copy h3 { font-size: clamp(15px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
   .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.45; }
+}
+@media (max-width: 374px) {
+  .dholera-development-copy {
+    /* Give wrapped copy more of the photo's height on narrow screens. */
+    margin-block: 6px;
+    align-content: start;
+  }
 }
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
