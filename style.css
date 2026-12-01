@@ -704,7 +704,6 @@ p + p { margin-block-start: var(--text-gap-small); }
   }
 
   .hero-inner {
-    width: 96%;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'copy' 'visual' 'search';
@@ -712,7 +711,7 @@ p + p { margin-block-start: var(--text-gap-small); }
     padding-block: clamp(17px, 5vw, 29px) 0;
   }
 
-  .hero-copy { margin-inline: 4.5%; }
+  .hero-copy { margin-inline: 0; }
   .hero-eyebrow { font-size: var(--text-eyebrow); margin-bottom: clamp(10px, 2.6vw, 18px); }
   .hero-eyebrow span { color: var(--brand-orange); }
   .hero-heading { font-size: var(--text-hero); letter-spacing: -.01em; }
