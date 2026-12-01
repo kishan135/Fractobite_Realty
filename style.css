@@ -284,10 +284,10 @@ p + p { margin-block-start: var(--text-gap-small); }
 
 /* 08. SEARCH INTERFACE */
 .property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 13px; background: #fff; box-shadow: 0 10px 27px #46302118; }
-.search-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
-.search-tabs button { display: flex; align-items: center; justify-content: center; gap: .55em; border: 0; border-radius: 12px 12px 0 0; background: linear-gradient(#fff, #f4f1f0); padding: .88em .15em; font-size: var(--text-button); line-height: var(--button-line-height); font-weight: var(--weight-bold); }
+.search-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff4ed; }
+.search-tabs button { display: flex; align-items: center; justify-content: center; gap: .55em; border: 0; border-radius: 12px 12px 0 0; background: transparent; padding: .88em .15em; font-size: var(--text-button); line-height: var(--button-line-height); font-weight: var(--weight-bold); }
 .search-tabs .icon { font-size: 1.5em; }
-.search-tabs button[aria-pressed="true"] { color: #fff; background: var(--brand-orange); }
+.search-tabs button[aria-pressed="true"] { color: #fff; background: #ff4500; }
 .search-controls { display: flex; gap: var(--text-gap-medium); padding: clamp(8px, 1vw, 14px); }
 .search-location { flex: 1; min-width: 0; }
 .search-submit { border-radius: 8px; padding: .55em 1.1em; }
@@ -734,7 +734,7 @@ p + p { margin-block-start: var(--text-gap-small); }
   .hero-dots .hero-autoplay { width: 25px; min-height: 25px; margin-left: 3px; }
 
   .property-search { width: 94.5%; margin: 0 auto; border-radius: var(--mobile-hero-rounding); }
-  .search-tabs { border-radius: var(--mobile-hero-rounding) var(--mobile-hero-rounding) 0 0; background: #f7f5f4; }
+  .search-tabs { border-radius: var(--mobile-hero-rounding) var(--mobile-hero-rounding) 0 0; }
   .search-tabs button {
     min-height: 42px;
     border-radius: 0;
@@ -744,7 +744,7 @@ p + p { margin-block-start: var(--text-gap-small); }
   .search-tabs button + button { border-left: 1px solid #ebe7e5; }
   .search-tabs button:first-child { border-top-left-radius: var(--mobile-hero-rounding); }
   .search-tabs button:last-child { border-top-right-radius: var(--mobile-hero-rounding); }
-  .search-tabs button[aria-pressed="true"] { background: var(--brand-orange); border-top-left-radius: 12px; border-top-right-radius: 12px; }
+  .search-tabs button[aria-pressed="true"] { border-top-left-radius: 12px; border-top-right-radius: 12px; }
   .search-tabs button:first-child[aria-pressed="true"] { border-top-left-radius: var(--mobile-hero-rounding); }
   .search-tabs button:last-child[aria-pressed="true"] { border-top-right-radius: var(--mobile-hero-rounding); }
   .search-controls { gap: clamp(7px, 2.2vw, 13px); padding: clamp(8px, 2vw, 13px); }
@@ -2267,6 +2267,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 }
 @media (max-width: 767px) {
   .property-premium-card { min-height: 440px; border-radius: 24px; }
+  #property-cards .property-premium-card { min-height: 400px; }
   .property-premium-card .property-premium-card__content { gap: 8px; padding: 19px; }
   .property-premium-card .property-premium-card__content .property-premium-card__badge,
   .property-premium-card .property-premium-card__media :is(.offer-badge, [data-card-image-note]:not([hidden])) { top: 17px; left: 17px; }

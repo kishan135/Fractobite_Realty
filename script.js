@@ -311,7 +311,6 @@
     const ids = ['balaji-upvan', 'balaji-upvan-5-star-villa', 'aakruti-green'];
     const originals = ids.map((id) => {
       const project = propertyProjects[id];
-      const preview = projectDemoDetails[id];
       const url = projectDetailUrl(id);
       const card = document.createElement('article');
       card.className = 'property-card property-premium-card';
@@ -339,17 +338,14 @@
       location.className = 'property-card-location';
       location.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>';
       location.append(document.createTextNode(project.location || 'Location to be confirmed'));
-      const description = document.createElement('p');
-      description.className = 'property-card-description';
-      description.textContent = project.description || preview?.description || 'Project details to be confirmed.';
       const note = document.createElement('p');
       note.className = 'property-card-note property-premium-card__badge';
-      note.textContent = 'Illustrative image and description';
+      note.textContent = 'Illustrative image';
       const action = document.createElement('a');
       action.className = 'button property-premium-card__action';
       action.href = url;
       action.textContent = 'View Project';
-      body.append(title, location, description, note, action);
+      body.append(title, location, note, action);
       card.append(imageLink, body);
       return card;
     });
