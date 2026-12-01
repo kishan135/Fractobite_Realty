@@ -199,22 +199,25 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 [aria-labelledby="why-title"] .icon { font-size: clamp(1.75rem, 2.8vw, 2.4rem); }
 .dholera-developments .dholera-section-heading { margin-bottom: clamp(24px, 4vw, 48px); }
 .dholera-development-list {
+  --development-item-gap: clamp(34px, 4vw, 56px);
   display: grid;
   grid-auto-rows: 1fr;
-  gap: clamp(34px, 4vw, 56px);
+  gap: var(--development-item-gap);
   container-type: inline-size;
 }
 .dholera-development {
   --development-photo-size: 36cqi;
-  --development-rotation: 4deg;
+  --development-rotation: 8deg;
   --development-rotation-direction: -1;
   /* Include the rotated corners in the space reserved for the photo. */
-  --development-photo-bound: calc(var(--development-photo-size) * 1.068);
+  --development-photo-bound: calc(var(--development-photo-size) * (cos(var(--development-rotation)) + sin(var(--development-rotation))));
   --development-photo-radius: clamp(24px, 2.4vw, 30px);
-  --development-panel-offset: 10cqi;
+  --development-panel-height: calc(var(--development-photo-size) * .84);
+  --development-image-overlap: calc(var(--development-photo-size) * .7);
+  --development-panel-offset: calc(var(--development-photo-bound) - var(--development-image-overlap));
   --development-panel-padding: clamp(12px, 3.1vw, 46px);
   --development-panel-radius: clamp(26px, 3vw, 32px);
-  --development-padding-next-to-photo: calc(var(--development-photo-bound) - var(--development-panel-offset) + clamp(8px, 1.65vw, 24px));
+  --development-padding-next-to-photo: calc(var(--development-image-overlap) + clamp(6px, 1.65vw, 24px));
   display: grid;
   grid-template: "composition" auto / minmax(0, 1fr);
   align-items: center;
@@ -247,63 +250,50 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   grid-area: composition;
   align-self: stretch;
   display: grid;
-  align-content: center;
-  gap: clamp(5px, 1.4vw, 12px);
+  align-items: center;
   min-inline-size: 0;
-  /* Keep the panel inset from the centered photo when content fits. */
-  margin-block: calc((var(--development-photo-bound) - var(--development-photo-size) * .8) / 2);
+  /* Reserve the same image overhang above and below the panel. */
+  margin-block: calc((var(--development-photo-bound) - var(--development-panel-height)) / 2);
   margin-inline: var(--development-panel-offset) 0;
   padding-block: var(--development-panel-padding);
   padding-inline: var(--development-padding-next-to-photo) var(--development-panel-padding);
   border-radius: var(--development-panel-radius);
   background: #fff1e7;
   overflow-wrap: anywhere;
-}
-.dholera-development:not(:nth-child(3)) .dholera-development-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  text-align: start;
 }
 .dholera-development--reversed .dholera-development-copy {
   margin-inline: 0 var(--development-panel-offset);
   padding-inline: var(--development-panel-padding) var(--development-padding-next-to-photo);
 }
-.dholera-development-copy h3 {
+.dholera-development-text {
+  display: grid;
+  gap: clamp(5px, 1.4vw, 12px);
+}
+.dholera-development-text h3 {
+  margin: 0;
   font-size: clamp(15px, 3.1vw, var(--text-h3));
   font-weight: var(--weight-bold);
   line-height: 1.22;
+  text-box: trim-start cap alphabetic;
 }
-.dholera-development-copy p {
+.dholera-development-text p {
+  margin: 0;
   max-inline-size: 54ch;
   font-size: clamp(12px, 2.1vw, var(--text-body));
   line-height: 1.5;
+  text-box: trim-end cap alphabetic;
 }
 @media (max-width: 767px) {
   .dholera-developments #developments-title { max-inline-size: 12em; }
-  .dholera-development-list { gap: clamp(28px, 8.2vw, 36px); }
+  .dholera-development-list { --development-item-gap: clamp(28px, 8.2vw, 36px); }
   .dholera-development {
-    --development-photo-size: 44cqi;
-    --development-rotation: 3deg;
-    --development-photo-bound: calc(var(--development-photo-size) * 1.052);
+    --development-photo-size: 43cqi;
     --development-photo-radius: clamp(20px, 5.6vw, 24px);
     --development-panel-radius: clamp(24px, 6.7vw, 28px);
   }
-  .dholera-development-copy h3 { font-size: clamp(15px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
-  .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.45; }
-  /* Balance the visible letter edges within the peach panel at mobile sizes. */
-  .dholera-development:nth-child(1) { --development-copy-offset: -.17px; }
-  .dholera-development:nth-child(2) { --development-copy-offset: .33px; }
-  .dholera-development:nth-child(4) { --development-copy-offset: -.67px; }
-  .dholera-development:not(:nth-child(3)) .dholera-development-copy > :is(h3, p) {
-    translate: 0 var(--development-copy-offset, 0px);
-  }
-}
-@media (max-width: 374px) {
-  .dholera-development-copy {
-    /* Give wrapped copy more of the photo's height on narrow screens. */
-    margin-block: 6px;
-    align-content: start;
-  }
+  .dholera-development-text h3 { font-size: clamp(14px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
+  .dholera-development-text p { font-size: clamp(11.5px, 3.1vw, 14px); line-height: 1.45; }
 }
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
