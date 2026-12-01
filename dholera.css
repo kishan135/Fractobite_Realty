@@ -198,45 +198,61 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 [aria-labelledby="why-title"] .dholera-card-body { min-height: 130px; gap: 10px; }
 [aria-labelledby="why-title"] .icon { font-size: clamp(1.75rem, 2.8vw, 2.4rem); }
 .dholera-developments .dholera-section-heading { margin-bottom: clamp(24px, 4vw, 48px); }
-.dholera-development-list { display: grid; gap: clamp(22px, 6vw, 38px); }
-.dholera-development {
-  --development-photo-size: clamp(90px, 29.2vw, 325px);
-  --development-rotation: -4deg;
-  /* Leave room on both sides for the corners of the rotated square. */
-  --development-photo-column: calc(var(--development-photo-size) * 1.07);
+.dholera-development-list {
   display: grid;
-  grid-template-columns: var(--development-photo-column) minmax(0, 1fr);
-  grid-template-areas: "photo copy";
+  gap: clamp(35px, 5vw, 64px);
+  container-type: inline-size;
+}
+.dholera-development {
+  --development-photo-size: min(42.5cqi, 360px);
+  --development-rotation: -5deg;
+  /* A square rotated 5° occupies about 1.084 times its original width and height. */
+  --development-photo-bound: calc(var(--development-photo-size) * 1.084);
+  --development-panel-padding: clamp(12px, 3.1vw, 46px);
+  --development-photo-inset: calc(var(--development-photo-bound) + clamp(6px, 1.65vw, 24px));
+  display: grid;
+  grid-template: "composition" auto / minmax(0, 1fr);
   align-items: center;
-  gap: clamp(10px, 2.85vw, 28px);
+  isolation: isolate;
 }
 .dholera-development--reversed {
-  --development-rotation: 4deg;
-  grid-template-columns: minmax(0, 1fr) var(--development-photo-column);
-  grid-template-areas: "copy photo";
+  --development-rotation: 5deg;
 }
-.dholera-development > img {
-  grid-area: photo;
-  justify-self: center;
+.dholera-development-photo {
+  grid-area: composition;
+  justify-self: start;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--development-photo-bound);
+  aspect-ratio: 1 / 1;
+}
+.dholera-development--reversed .dholera-development-photo { justify-self: end; }
+.dholera-development-photo > img {
   inline-size: var(--development-photo-size);
   block-size: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: clamp(16px, 4.6vw, 38px);
+  border-radius: clamp(18px, 5.6vw, 48px);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 16%);
   transform: rotate(var(--development-rotation));
 }
-.dholera-development > img[src$="skyline-1.webp"] { object-position: 50% 76%; }
+.dholera-development-photo > img[src$="skyline-1.webp"] { object-position: 50% 76%; }
 .dholera-development-copy {
-  grid-area: copy;
+  grid-area: composition;
   display: grid;
   align-content: center;
   gap: clamp(5px, 1.4vw, 12px);
   min-inline-size: 0;
   min-block-size: calc(var(--development-photo-size) * .82);
-  padding: clamp(12px, 3.33vw, 44px);
-  border-radius: clamp(16px, 5.1vw, 40px);
+  padding-block: var(--development-panel-padding);
+  padding-inline: var(--development-photo-inset) var(--development-panel-padding);
+  border-radius: clamp(22px, 6.4vw, 56px);
   background: #fff1e7;
   overflow-wrap: anywhere;
+}
+.dholera-development--reversed .dholera-development-copy {
+  padding-inline: var(--development-panel-padding) var(--development-photo-inset);
 }
 .dholera-development-copy h3 {
   font-size: clamp(15px, 3.1vw, var(--text-h3));
@@ -250,8 +266,9 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 767px) {
   .dholera-developments #developments-title { max-inline-size: 12em; }
-  .dholera-development-copy h3 { font-size: clamp(15px, 4vw, 18px); text-wrap: balance; }
-  .dholera-development-copy p { font-size: clamp(12px, 3.15vw, 14px); line-height: 1.45; }
+  .dholera-development-list { gap: clamp(22px, calc(20vw - 43px), 35px); }
+  .dholera-development-copy h3 { font-size: clamp(15px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
+  .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.4; }
 }
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
