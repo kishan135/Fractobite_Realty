@@ -290,6 +290,13 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   }
   .dholera-development-copy h3 { font-size: clamp(15px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
   .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.45; }
+  /* Balance the visible letter edges within the peach panel at mobile sizes. */
+  .dholera-development:nth-child(1) { --development-copy-offset: -.17px; }
+  .dholera-development:nth-child(2) { --development-copy-offset: .33px; }
+  .dholera-development:nth-child(4) { --development-copy-offset: -.67px; }
+  .dholera-development:not(:nth-child(3)) .dholera-development-copy > :is(h3, p) {
+    translate: 0 var(--development-copy-offset, 0px);
+  }
 }
 @media (max-width: 374px) {
   .dholera-development-copy {
