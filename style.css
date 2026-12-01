@@ -425,11 +425,11 @@ p + p { margin-block-start: var(--text-gap-small); }
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid var(--site-card-border);
+  border: 0;
   border-radius: clamp(15px, 1.5vw, 22px);
   background: #fffcfa;
   color: var(--ink);
-  box-shadow: 0 4px 12px #47321e10;
+  box-shadow: none;
 }
 .location-card img { height: auto; aspect-ratio: 1.38; object-fit: cover; }
 .location-card img.location-bridge { object-position: 70% center; }
@@ -1941,7 +1941,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     .insight-card:hover .insight-image img { scale: 1.03; }
     .offer-card:hover .offer-image img { scale: 1.04; }
 
-    :is(.property-card, .directory-card, .guide-card):hover {
+    :is(.property-card:not(.property-premium-card), .directory-card, .guide-card):hover {
       box-shadow: 0 6px 15px #2f171321;
     }
 
