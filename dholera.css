@@ -259,6 +259,11 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   background: #fff1e7;
   overflow-wrap: anywhere;
 }
+.dholera-development:not(:nth-child(3)) .dholera-development-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .dholera-development--reversed .dholera-development-copy {
   margin-inline: 0 var(--development-panel-offset);
   padding-inline: var(--development-panel-padding) var(--development-padding-next-to-photo);
