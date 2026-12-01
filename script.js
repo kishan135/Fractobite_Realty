@@ -547,7 +547,7 @@
   }
 
   function initializeMobilePropertySliders() {
-    const tracks = document.querySelectorAll('.property-page :is(.property-directory, .offer-grid), .dholera-page [aria-labelledby="why-title"] > .dholera-grid, .dholera-page #official-resources > .dholera-grid, .dholera-page #dholera-listings');
+    const tracks = document.querySelectorAll('.property-page :is(.property-directory, .offer-grid), .dholera-page #dholera-listings');
     if (!tracks.length || !('IntersectionObserver' in window)) return;
 
     const mobile = window.matchMedia('(max-width: 767px)');
@@ -559,7 +559,7 @@
       const viewport = document.createElement('div');
       const dots = document.createElement('div');
       const heading = track.closest('section').getAttribute('aria-labelledby');
-      slider.className = isDholera ? 'property-slider dholera-slider' : 'property-slider';
+      slider.className = isDholera ? `property-slider dholera-slider${track.id === 'dholera-listings' ? ' investment-slider' : ''}` : 'property-slider';
       viewport.className = 'property-slider-viewport';
       dots.className = 'property-slider-dots';
       dots.setAttribute('role', 'group');
