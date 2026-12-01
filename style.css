@@ -282,14 +282,15 @@ p + p { margin-block-start: var(--text-gap-small); }
 .hero-dots .hero-autoplay[hidden] { display: none; }
 
 /* 08. SEARCH INTERFACE */
-.property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 13px; background: #fff4ed; box-shadow: 0 10px 27px #46302118; }
+.property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 13px; background: #fff4ed; box-shadow: none; }
 .search-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff4ed; }
 .search-tabs button { display: flex; align-items: center; justify-content: center; gap: .55em; border: 0; border-radius: 12px; background: transparent; padding: .88em .15em; font-size: var(--text-button); line-height: var(--button-line-height); font-weight: var(--weight-bold); }
 .search-tabs .icon { font-size: 1.5em; }
 .search-tabs button[aria-pressed="true"] { color: #fff; background: #ff4500; }
 .search-controls { display: flex; gap: var(--text-gap-medium); padding: clamp(8px, 1vw, 14px); }
 .search-location { flex: 1; min-width: 0; }
-.search-submit { border-radius: 8px; padding: .55em 1.1em; }
+.search-submit { border-radius: 8px; padding: .55em 1.1em; box-shadow: none; }
+.search-submit:hover, .search-submit:active { box-shadow: none; }
 .search-submit .icon { font-size: 1.4em; }
 
 /* 09. BENEFITS STRIP */
@@ -308,6 +309,7 @@ p + p { margin-block-start: var(--text-gap-small); }
   align-items: center;
   justify-content: center;
   gap: 10px;
+  margin: 0;
   min-width: 0;
   padding: 20px 16px;
   border: 0;
@@ -327,7 +329,8 @@ p + p { margin-block-start: var(--text-gap-small); }
 }
 
 @media (max-width: 767px) {
-  .benefits { margin-top: var(--text-gap-large); gap: 18px 12px; }
+  .benefits { margin-top: clamp(20px, 5.5vw, 24px); column-gap: 12px; row-gap: 12px; }
+  .benefits-heading { margin-bottom: 6px; }
   .benefits-heading { font-size: 18px; line-height: 1.3; }
   .benefit { padding: 18px 10px; }
   .benefit > .icon { font-size: 28px; }
