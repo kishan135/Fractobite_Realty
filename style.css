@@ -1218,12 +1218,12 @@ p + p { margin-block-start: var(--text-gap-small); }
 .about-office img { height: auto; aspect-ratio: 1.56; object-fit: cover; }
 .about-office figcaption { position: absolute; bottom: 8px; left: 10px; padding: 3px 8px; border-radius: 6px; background: #241c17e0; color: #fff; font-size: .68rem; }
 .about-company-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(13px, 2vw, 26px); }
-.about-company-stats > div { position: relative; display: grid; justify-items: center; align-content: start; padding-inline: 5px; text-align: center; }
+.about-company-stats > div { position: relative; display: grid; grid-template-rows: auto auto 1fr; row-gap: 8px; justify-items: center; align-content: start; min-width: 0; padding-inline: 5px; text-align: center; }
 .about-company-stats > div + div::before { content: ''; position: absolute; inset: 8% auto 14% 0; width: 1px; background: var(--line); }
 .about-company-stats .icon, .about-purpose article > .icon, .about-service-card > .icon { color: var(--brand-orange); font-size: clamp(1.55rem, 2.9vw, 2.45rem); }
 .about-company-stats dt { grid-row: 3; font-size: var(--text-body-small); line-height: 1.35; }
-.about-company-stats dd { grid-row: 2; margin-block: 3px 1px; font-size: var(--text-stat-value); font-weight: var(--weight-bold); letter-spacing: 0em; }
-.about-company-stats + .about-demo-note { text-align: center; }
+.about-company-stats dd { grid-row: 2; margin: 0; font-size: clamp(16px, 2.36vw, 34px); font-weight: var(--weight-bold); letter-spacing: 0em; white-space: nowrap; line-height: 1.2; }
+.about-company-stats + .about-demo-note { margin-top: 16px; text-align: center; }
 
 .about-purpose {
   display: grid;
