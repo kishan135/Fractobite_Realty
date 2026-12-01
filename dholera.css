@@ -200,23 +200,27 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 .dholera-developments .dholera-section-heading { margin-bottom: clamp(24px, 4vw, 48px); }
 .dholera-development-list {
   display: grid;
-  gap: clamp(35px, 5vw, 64px);
+  gap: clamp(34px, 4vw, 56px);
   container-type: inline-size;
 }
 .dholera-development {
-  --development-photo-size: min(42.5cqi, 360px);
-  --development-rotation: -5deg;
-  /* A square rotated 5° occupies about 1.084 times its original width and height. */
-  --development-photo-bound: calc(var(--development-photo-size) * 1.084);
+  --development-photo-size: 36cqi;
+  --development-rotation: 4deg;
+  --development-rotation-direction: -1;
+  /* Include the rotated corners in the space reserved for the photo. */
+  --development-photo-bound: calc(var(--development-photo-size) * 1.068);
+  --development-photo-radius: clamp(24px, 2.4vw, 30px);
+  --development-panel-offset: 10cqi;
   --development-panel-padding: clamp(12px, 3.1vw, 46px);
-  --development-photo-inset: calc(var(--development-photo-bound) + clamp(6px, 1.65vw, 24px));
+  --development-panel-radius: clamp(26px, 3vw, 32px);
+  --development-padding-next-to-photo: calc(var(--development-photo-bound) - var(--development-panel-offset) + clamp(8px, 1.65vw, 24px));
   display: grid;
   grid-template: "composition" auto / minmax(0, 1fr);
   align-items: center;
   isolation: isolate;
 }
 .dholera-development--reversed {
-  --development-rotation: 5deg;
+  --development-rotation-direction: 1;
 }
 .dholera-development-photo {
   grid-area: composition;
@@ -233,9 +237,9 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   block-size: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: clamp(18px, 5.6vw, 48px);
-  box-shadow: 0 3px 6px rgb(0 0 0 / 16%);
-  transform: rotate(var(--development-rotation));
+  border-radius: var(--development-photo-radius);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 12%);
+  transform: rotate(calc(var(--development-rotation) * var(--development-rotation-direction)));
 }
 .dholera-development-photo > img[src$="skyline-1.webp"] { object-position: 50% 76%; }
 .dholera-development-copy {
@@ -244,15 +248,17 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   align-content: center;
   gap: clamp(5px, 1.4vw, 12px);
   min-inline-size: 0;
-  min-block-size: calc(var(--development-photo-size) * .82);
+  min-block-size: calc(var(--development-photo-size) * .8);
+  margin-inline: var(--development-panel-offset) 0;
   padding-block: var(--development-panel-padding);
-  padding-inline: var(--development-photo-inset) var(--development-panel-padding);
-  border-radius: clamp(22px, 6.4vw, 56px);
+  padding-inline: var(--development-padding-next-to-photo) var(--development-panel-padding);
+  border-radius: var(--development-panel-radius);
   background: #fff1e7;
   overflow-wrap: anywhere;
 }
 .dholera-development--reversed .dholera-development-copy {
-  padding-inline: var(--development-panel-padding) var(--development-photo-inset);
+  margin-inline: 0 var(--development-panel-offset);
+  padding-inline: var(--development-panel-padding) var(--development-padding-next-to-photo);
 }
 .dholera-development-copy h3 {
   font-size: clamp(15px, 3.1vw, var(--text-h3));
@@ -266,9 +272,16 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 767px) {
   .dholera-developments #developments-title { max-inline-size: 12em; }
-  .dholera-development-list { gap: clamp(22px, calc(20vw - 43px), 35px); }
+  .dholera-development-list { gap: clamp(28px, 8.2vw, 36px); }
+  .dholera-development {
+    --development-photo-size: 44cqi;
+    --development-rotation: 3deg;
+    --development-photo-bound: calc(var(--development-photo-size) * 1.052);
+    --development-photo-radius: clamp(20px, 5.6vw, 24px);
+    --development-panel-radius: clamp(24px, 6.7vw, 28px);
+  }
   .dholera-development-copy h3 { font-size: clamp(15px, 4.35vw, 18px); line-height: 1.2; text-wrap: balance; }
-  .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.4; }
+  .dholera-development-copy p { font-size: clamp(12px, 3vw, 14px); line-height: 1.45; }
 }
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
