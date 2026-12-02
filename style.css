@@ -1384,9 +1384,8 @@ p + p { margin-block-start: var(--text-gap-small); }
   isolation: isolate;
   overflow: hidden;
   border-radius: 22px;
-  box-shadow: 0 8px 17px #30251d17;
 }
-.contact-info-panel { display: flex; flex-direction: column; background: linear-gradient(150deg, #142f56, #0c2141 70%); color: #fff; }
+.contact-info-panel { display: flex; flex-direction: column; background: linear-gradient(150deg, #142f56, #0c2141 70%); color: #fff; box-shadow: 0 8px 17px #30251d17; }
 .contact-panel-arc { position: absolute; top: 0; right: 0; z-index: -1; width: min(32%, 173px); fill: var(--brand-orange); }
 .contact-info-copy { padding: clamp(20px, 3.2vw, 45px) clamp(13px, 2.8vw, 39px) 10px; }
 .contact-info-copy h2, .contact-form-panel h2 { font-size: var(--text-h2); }
@@ -1417,12 +1416,23 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
 .contact-office::before { content: ''; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #0d2345 0%, #0d234510 23%, transparent 48%); }
 .contact-office figcaption { position: absolute; z-index: 2; bottom: 8px; left: 10px; padding: 3px 8px; border-radius: 6px; background: #241c17e0; color: #fff; font-size: .68rem; }
 
-.contact-form-panel { border: 1px solid var(--site-card-border); background: linear-gradient(150deg, #fffdfa, #fdf9f6); padding: clamp(16px, 2.35vw, 33px); }
+.contact-form-panel { background: #fff1e8; padding: clamp(16px, 2.35vw, 33px); }
 .contact-form-panel header { position: relative; }
 .contact-form-panel header > p { color: #4f536b; max-width: 54ch; }
 
 .contact-page .enquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--form-gap); margin-top: var(--text-gap-section); }
 .contact-page .enquiry-form label { min-width: 0; font-size: var(--text-form-label); }
+.contact-form-panel .enquiry-form :is(input, textarea, select, .dropdown-control) {
+  border: 0;
+  border-radius: var(--dropdown-radius);
+  background: #fff;
+  box-shadow: none;
+}
+.contact-form-panel .enquiry-form :is(input, textarea, select, .dropdown-control):focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+.contact-form-panel .enquiry-form textarea { padding-block: calc(.55rem + 1px); }
 .contact-field-wide { grid-column: 1 / -1; }
 .contact-required { margin-inline-start: 2px; color: var(--brand-orange); }
 .contact-field { position: relative; display: block; }
@@ -1443,7 +1453,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
   min-height: clamp(48px, 5.2vw, 64px);
   margin-top: 4px;
   font-size: var(--text-button);
-  box-shadow: 0 7px 13px #e747002c;
+  box-shadow: none;
 }
 
 @media (max-width: 767px) {
@@ -2384,7 +2394,29 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   font-size: clamp(16px, 1.25vw, 18px);
   line-height: 1.6;
 }
-.contact-page .contact-hero .market-hero-copy > .button { margin-top: 24px; }
+.contact-page .contact-hero .market-hero-copy > p:not(.eyebrow) {
+  max-width: none;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.contact-page .contact-hero .market-hero-copy > p + p { margin-top: 14px; }
+.contact-page .contact-hero .market-hero-copy > .button { margin-top: 20px; }
+
+@media (min-width: 768px) {
+  .contact-page .contact-hero .market-hero-content {
+    /* Center the copy within the image's vertical bounds without moving the image. */
+    padding-block: calc(var(--hero-media-top) - 25px) calc(clamp(20px, 2vw, 30px) + 25px);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-page .contact-hero .market-hero-copy {
+    flex-basis: calc(var(--hero-copy-width) + var(--hero-column-gap) - 8px);
+  }
+  .contact-page .contact-hero .market-hero-copy > p:not(.eyebrow) { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .contact-page .contact-hero h1 { width: calc(100% + 80px); }
+}
 .about-page .about-page-hero .market-hero-copy > p:not(.eyebrow) { max-width: 45ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; }
 .about-page .about-page-hero .market-hero-copy > p:not(.eyebrow) + p { margin-top: 14px; }
 
@@ -2492,5 +2524,5 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     margin-top: 17px;
     font-size: 15px;
   }
-  .contact-page .contact-hero .market-hero-copy > .button { margin-top: 20px; }
+  .contact-page .contact-hero .market-hero-copy > p:not(.eyebrow) { font-size: 15px; }
 }
