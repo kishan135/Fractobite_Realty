@@ -71,103 +71,79 @@
   </section>
 
   <div class="container contact-layout">
-    <section class="contact-info-panel" aria-labelledby="contact-info-title">
-      <svg class="contact-panel-arc" viewBox="0 0 170 102" aria-hidden="true"><path d="M0 0h68c48 20 83 56 102 102C135 54 74 15 0 0Z"/></svg>
-      <div class="contact-info-copy">
-        <h2 id="contact-info-title">Get In Touch</h2>
-        <p>Reach out to us for property advice, investment guidance, or any real estate queries across Gujarat.</p>
-        <ul class="contact-methods">
-          <li><a class="contact-method" data-phone data-contact-text href="tel:+919876543210">
-            <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></span>
-            <span class="contact-method-copy"><strong>Phone</strong><span data-contact-value>+91 98765 43210</span></span>
-          </a></li>
-          <li><a class="contact-method" data-email href="mailto:info@fractobiterealty.com">
-            <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg></span>
-            <span class="contact-method-copy"><strong>Email</strong><span data-contact-value>info@fractobiterealty.com</span></span>
-          </a></li>
-          <li><div class="contact-method">
-            <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span>
-            <span class="contact-method-copy"><strong>Location</strong><span>Ahmedabad, Gujarat</span></span>
-          </div></li>
-        </ul>
-        <p class="contact-demo-note">Contact details are placeholders. Confirm the recipient before sending.</p>
-      </div>
-      <figure class="contact-office">
-        <img src="assets/about/office-concept.webp" alt="Concept illustration of a modern office reception" width="1020" height="680" loading="lazy">
-        <figcaption>Office concept illustration</figcaption>
-      </figure>
-    </section>
-
     <section class="contact-form-panel" aria-labelledby="contact-form-title">
-      <header>
-        <h2 id="contact-form-title">Prepare Your Enquiry</h2>
+      <header class="contact-panel-heading">
+        <h2 id="contact-form-title">Prepare Your <span>Enquiry</span></h2>
         <p>Tell us about your requirements and we’ll prepare an email draft for you with all the details.</p>
       </header>
       <noscript><p>Enable JavaScript to prepare an email draft, or use the email link on this page.</p></noscript>
       <form class="enquiry-form" id="enquiry-form" hidden>
-        <label>
-          <span>Name<span class="contact-required" aria-hidden="true">*</span></span>
-          <span class="contact-field">
-            <svg class="icon" aria-hidden="true"><use href="#icon-person"/></svg>
-            <input name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" placeholder="Enter your name" required>
-          </span>
-        </label>
-        <label>
-          <span>Phone Number<span class="contact-required" aria-hidden="true">*</span></span>
-          <span class="contact-field">
-            <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
-            <input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Enter your phone number" required>
-          </span>
-        </label>
-        <label class="contact-field-wide">
-          <span>Email<span class="contact-required" aria-hidden="true">*</span></span>
-          <span class="contact-field">
-            <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
-            <input name="email" type="email" autocomplete="email" maxlength="150" placeholder="Enter your email" required>
-          </span>
-        </label>
-        <label>
-          <span>Property Type</span>
-          <span class="dropdown">
-            <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
-            <select name="type" aria-label="Property Type">
-              <option value="">Any property type</option>
-              <option value="Studio">Studios</option>
-              <option value="Plot">Plots &amp; Land</option>
-              <option value="Villa">Villas &amp; Luxury Homes</option>
-            </select>
-          </span>
-        </label>
-        <label>
-          <span>Preferred Location</span>
-          <span class="dropdown">
-            <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-            <select name="location" aria-label="Preferred Location">
-              <option value="">Any location</option>
-              <option value="Ahmedabad">Ahmedabad</option>
-              <option value="Dholera">Dholera</option>
-              <option value="GIFT City">GIFT City</option>
-              <option value="Gandhinagar">Gandhinagar</option>
-              <option value="Surat">Surat</option>
-              <option value="Vadodara">Vadodara</option>
-              <option value="Across Gujarat">Across Gujarat</option>
-            </select>
-          </span>
-        </label>
-        <label class="contact-field-wide">
-          <span>Requirements</span>
-          <span class="contact-field">
-            <svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>
-            <textarea name="requirements" rows="4" maxlength="1500" placeholder="Tell us about your requirements (e.g. buying, investing, preferred area, budget, etc.)"></textarea>
-          </span>
-        </label>
-        <button class="button contact-field-wide" type="submit">Prepare Email Draft <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+        <span class="contact-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-person"/></svg>
+          <input name="name" aria-label="Name" autocomplete="name" maxlength="100" pattern=".*\S.*" placeholder="Enter your name" required>
+        </span>
+        <span class="contact-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>
+          <input name="phone" aria-label="Phone Number" type="tel" autocomplete="tel" maxlength="32" placeholder="Enter your phone number" required>
+        </span>
+        <span class="contact-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+          <input name="email" aria-label="Email" type="email" autocomplete="email" maxlength="150" placeholder="Enter your email" required>
+        </span>
+        <span class="dropdown">
+          <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
+          <select name="type" aria-label="Property Type">
+            <option value="">Any property type</option>
+            <option value="Studio">Studios</option>
+            <option value="Plot">Plots &amp; Land</option>
+            <option value="Villa">Villas &amp; Luxury Homes</option>
+          </select>
+        </span>
+        <span class="dropdown">
+          <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <select name="location" aria-label="Preferred Location">
+            <option value="">Any location</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Dholera">Dholera</option>
+            <option value="GIFT City">GIFT City</option>
+            <option value="Gandhinagar">Gandhinagar</option>
+            <option value="Surat">Surat</option>
+            <option value="Vadodara">Vadodara</option>
+            <option value="Across Gujarat">Across Gujarat</option>
+          </select>
+        </span>
+        <span class="contact-field">
+          <svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg>
+          <textarea name="requirements" aria-label="Requirements" rows="4" maxlength="1500" placeholder="Tell us about your requirements (e.g. buying, investing, preferred area, budget, etc.)"></textarea>
+        </span>
+        <button class="button" type="submit">Prepare Email Draft <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
       </form>
       <div class="enquiry-result" id="enquiry-result" hidden>
         <p role="status" id="enquiry-status"></p>
         <label>Draft <textarea id="enquiry-draft" rows="7" readonly></textarea></label>
-        <a class="button button--outline" id="enquiry-email" href="mailto:info@fractobiterealty.com">Open Email App</a>
+        <a class="button button--outline" id="enquiry-email" href="mailto:fractobiterealty@gmail.com">Open Email App</a>
       </div>
+    </section>
+
+    <section class="contact-info-panel" aria-labelledby="contact-info-title">
+      <header class="contact-panel-heading">
+        <h2 id="contact-info-title">Get In <span>Touch</span></h2>
+        <p>Reach out to us for property advice, investment guidance, or any real estate queries across Gujarat.</p>
+      </header>
+      <ul class="contact-methods">
+        <li><a class="contact-method" data-phone data-contact-text href="tel:+917572955757">
+          <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg></span>
+          <span class="contact-method-copy"><strong>Phone</strong><span data-contact-value>+91 7572955757</span></span>
+        </a></li>
+        <li><a class="contact-method" data-email href="mailto:fractobiterealty@gmail.com">
+          <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg></span>
+          <span class="contact-method-copy"><strong>Email</strong><span data-contact-value>fractobiterealty@gmail.com</span></span>
+        </a></li>
+        <li><div class="contact-method">
+          <span class="contact-method-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg></span>
+          <span class="contact-method-copy"><strong>Location</strong><span>Ahmedabad, Gujarat</span></span>
+        </div></li>
+      </ul>
     </section>
   </div>
 
