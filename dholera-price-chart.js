@@ -13,17 +13,19 @@
 
   function renderChart() {
     // Keep the horizontal scale while giving the mobile plot its own height.
-    const baseline = mobile.matches ? 470 : 210;
-    const span = mobile.matches ? 378 : 163;
+    const baseline = mobile.matches ? 470 : 182;
+    const span = mobile.matches ? 378 : 144;
     const spacing = 73;
-    const halfBar = 25;
+    const halfBar = mobile.matches ? 25 : 20;
+    const yearArea = mobile.matches ? 84 : 42;
+    const yearOffset = mobile.matches ? 15 : 10;
     const maxPrice = Math.max(...dholeraPriceDemo.map(({ value }) => value));
     const points = dholeraPriceDemo.map((record, index) => ({
       ...record,
       x: 40 + index * spacing,
       y: baseline - record.value / maxPrice * span,
     }));
-    chart.setAttribute('viewBox', `0 0 748 ${baseline + 84}`);
+    chart.setAttribute('viewBox', `0 0 748 ${baseline + yearArea}`);
     chart.replaceChildren();
 
     // Limit every tangent to its adjoining slopes, so the curve reaches each
@@ -73,7 +75,7 @@
         svgElement('path', { class: 'dholera-baseline', d: `M ${x} ${baseline} v 6` }),
         svgElement('circle', { class: 'dholera-trend-marker', cx: x, cy: y, r: 7 }),
         svgElement('text', { class: `dholera-value dholera-value--${era}`, x, y: y - (mobile.matches ? 24 : 16) }, `₹${label}`),
-        svgElement('text', { class: 'dholera-year', transform: `translate(${x} ${baseline + 15}) rotate(-90)` }, year),
+        svgElement('text', { class: 'dholera-year', transform: `translate(${x} ${baseline + yearOffset}) rotate(-90)` }, year),
       );
     }
   }
