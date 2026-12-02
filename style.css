@@ -945,16 +945,16 @@ p + p { margin-block-start: var(--text-gap-small); }
 .offer-section:not([hidden]) ~ .offer-section { margin-top: var(--text-gap-section); border-top: 1px solid var(--line); }
 .offer-intro { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding-inline-end: clamp(18px, 2vw, 32px); }
 .offer-intro > .eyebrow { font-size: clamp(12px, 1vw, 14px); font-weight: var(--weight-semibold); }
-.offer-copy { max-width: 44ch; margin-top: clamp(12px, 1.05vw, 16px); }
-.offer-intro h3 { margin-bottom: clamp(16px, 1.4vw, 22px); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.18; }
-.offer-copy > p { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; }
+.offer-copy { max-width: 44ch; margin-top: clamp(10px, .9vw, 12px); }
+.offer-intro h3 { margin-bottom: clamp(12px, 1.1vw, 16px); font-size: clamp(28px, 2.5vw, 32px); line-height: 1.18; }
+.offer-copy > p { font-size: clamp(15px, 1.15vw, 16px); line-height: 1.55; }
 .offer-points {
   display: grid;
-  gap: clamp(8px, .75vw, 12px);
-  margin: clamp(16px, 1.45vw, 22px) 0 0;
+  gap: clamp(6px, .6vw, 8px);
+  margin: clamp(12px, 1.15vw, 16px) 0 0;
   padding: 0;
   list-style: none;
-  font-size: clamp(15px, 1.12vw, 17px);
+  font-size: clamp(14px, 1.05vw, 15px);
   line-height: 1.45;
 }
 .offer-points li { display: flex; align-items: baseline; gap: 8px; }
@@ -963,7 +963,7 @@ p + p { margin-block-start: var(--text-gap-small); }
 @media (min-width: 1200px) {
   .offer-results { padding-inline-start: calc(var(--offer-column-gap) - 1px); border-inline-start: 1px solid var(--line); }
 }
-.property-page .offer-view-all { margin-top: clamp(20px, 1.8vw, 26px); }
+.property-page .offer-view-all { margin-top: clamp(16px, 1.4vw, 20px); }
 .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.5vw, 24px); }
 .offer-card { --offer-title-size: var(--text-card-title); --offer-detail-size: var(--text-card-description); min-width: 0; overflow: hidden; background: #fffdfa; border: 1px solid var(--site-card-border); border-radius: 13px; box-shadow: 0 4px 12px #30251d12; }
 .catalog-project-link { display: flex; flex-direction: column; height: 100%; }
@@ -1005,7 +1005,6 @@ p + p { margin-block-start: var(--text-gap-small); }
 }
 @media (max-width: 767px) {
   .offer-results { grid-template-columns: minmax(0, 1fr); }
-  .offer-intro h3 { font-size: clamp(28px, 5vw, 32px); }
   .property-page :is(.directory-grid.property-directory, .offer-grid) { grid-template-columns: minmax(0, 1fr); }
 
   .property-page :is(.directory-card, .offer-card) :is(img, .catalog-image-pending) {
