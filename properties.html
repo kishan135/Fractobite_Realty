@@ -63,42 +63,27 @@
     <div class="container catalog-hero-inner">
       <div class="motion-intro">
         <p class="eyebrow">Our Properties</p>
-        <h1>Premium Properties<br>Across Gujarat</h1>
-        <p>Explore plots, villas, and studios in prime, high-growth locations.</p>
+        <h1>Explore Properties in Gujarat</h1>
+        <p>Discover premium plots, villas, and studios in high-growth locations across Gujarat.</p>
+        <p>Verified listings, expert guidance, and the right opportunities to help you invest with confidence and long-term value.</p>
+        <form class="filter-panel" id="catalog-filters" action="properties.html" method="get">
+          <label>Property type
+            <span class="dropdown"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
+              <select name="type" aria-label="Property type"><option value="">All property types</option><option value="Studio">Studios</option><option value="Plot">Plots &amp; Land</option><option value="Villa">Villas &amp; Luxury Homes</option></select>
+            </span>
+          </label>
+          <label>Location
+            <span class="dropdown"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+              <select name="location" aria-label="Location"><option value="">All locations</option><option value="Ahmedabad">Ahmedabad</option><option value="Dholera">Dholera</option><option value="GIFT City">GIFT City</option><option value="Gandhinagar">Gandhinagar</option><option value="Surat">Surat</option><option value="Vadodara">Vadodara</option><option value="Across Gujarat">Across Gujarat</option></select>
+            </span>
+          </label>
+          <button class="button" type="submit">Apply Filters</button>
+          <button class="button filter-clear" type="button">Clear Filters</button>
+        </form>
       </div>
     </div>
   </section>
   <div class="container catalog-content">
-    <form class="filter-panel" id="catalog-filters" action="properties.html" method="get">
-      <label>Property type
-        <span class="dropdown">
-          <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg>
-          <select name="type" aria-label="Property type">
-            <option value="">All property types</option>
-            <option value="Studio">Studios</option>
-            <option value="Plot">Plots &amp; Land</option>
-            <option value="Villa">Villas &amp; Luxury Homes</option>
-          </select>
-        </span>
-      </label>
-      <label>Location
-        <span class="dropdown">
-          <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-          <select name="location" aria-label="Location">
-            <option value="">All locations</option>
-            <option value="Ahmedabad">Ahmedabad</option>
-            <option value="Dholera">Dholera</option>
-            <option value="GIFT City">GIFT City</option>
-            <option value="Gandhinagar">Gandhinagar</option>
-            <option value="Surat">Surat</option>
-            <option value="Vadodara">Vadodara</option>
-            <option value="Across Gujarat">Across Gujarat</option>
-          </select>
-        </span>
-      </label>
-      <button class="button" type="submit">Apply Filters</button>
-      <button class="button filter-clear" type="button">Clear Filters</button>
-    </form>
     <section class="catalog-section" id="featured-projects" aria-labelledby="category-title">
       <header class="catalog-section-heading">
         <p class="eyebrow">Top Property Offers</p>
