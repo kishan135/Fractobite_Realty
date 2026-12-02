@@ -130,20 +130,18 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 
 .dholera-trends, .dholera-rail {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3.55fr);
-  gap: var(--text-gap-large);
   align-items: center;
 }
-.dholera-trends { grid-template-columns: minmax(0, 1fr); gap: var(--text-gap-large); }
-.dholera-trends .dholera-section-heading { align-self: center; }
-.dholera-trends .dholera-section-heading > p:not(.eyebrow) { line-height: 1.65; }
-.dholera-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 4.7fr); }
+.dholera-trends { grid-template-columns: minmax(0, 1fr); }
+.dholera-trends-copy > p { max-width: 68ch; margin-top: var(--text-gap-small); line-height: 1.65; }
+.dholera-trends .dholera-trends-action { display: none; }
+.dholera-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 4.7fr); gap: var(--text-gap-large); }
 .dholera-trends .dholera-section-heading, .dholera-rail .dholera-section-heading { margin: 0; }
 .dholera-trends :is(h2 em, .eyebrow) { color: var(--brand-orange); font-style: normal; }
 .dholera-chart {
   --chart-navy: #0b2b4d;
   min-width: 0;
-  margin: 0;
+  margin: var(--text-gap-large) 0 0;
   padding: clamp(12px, 2vw, 28px) clamp(10px, 4vw, 54px) clamp(12px, 3.3vw, 46px);
   border-radius: clamp(20px, 5vw, 64px);
   background: #fff3eb;
@@ -322,36 +320,79 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   .dholera-chart-legend { column-gap: 24px; margin-top: 10px; font-size: 15px; }
   .dholera-chart-legend li::before { inline-size: 11px; block-size: 11px; }
   #dholera-price-plot { margin-top: 12px; }
-  .dholera-value { font-size: 13px; }
-  .dholera-year { font-size: 11.5px; }
+  .dholera-value { font-size: 18px; }
+  .dholera-year { font-size: 16px; }
   #dholera-chart-disclaimer { margin-top: 14px; font-size: 15px; }
 
   .dholera-development-list {
-    max-inline-size: 1000px;
-    --development-item-gap: clamp(40px, 4.7vw, 52px);
+    max-inline-size: 960px;
+    margin-inline: auto;
+    --development-item-gap: 12px;
   }
   .dholera-development {
-    --development-photo-size: clamp(224px, 27vw, 270px);
-    --development-photo-height: clamp(198px, 24vw, 240px);
+    --development-photo-size: 34cqi;
+    --development-photo-height: calc(var(--development-photo-size) * .79);
     --development-rotation: 5deg;
     --development-photo-bound: calc(var(--development-photo-size) * cos(var(--development-rotation)) + var(--development-photo-height) * sin(var(--development-rotation)));
     --development-photo-block-bound: calc(var(--development-photo-height) * cos(var(--development-rotation)) + var(--development-photo-size) * sin(var(--development-rotation)));
-    --development-photo-radius: 22px;
-    --development-panel-height: var(--development-photo-height);
-    --development-image-overlap: calc(var(--development-photo-size) * .24);
-    --development-panel-padding: clamp(24px, 3vw, 34px);
-    --development-panel-radius: 26px;
+    --development-photo-radius: clamp(22px, 2.7cqi, 26px);
+    --development-panel-height: 22.5cqi;
+    --development-image-overlap: calc(var(--development-photo-size) * .64);
+    --development-panel-padding: clamp(28px, 4.5cqi, 44px);
+    --development-panel-radius: clamp(26px, 3.6cqi, 34px);
+    --development-padding-next-to-photo: calc(var(--development-image-overlap) + var(--development-panel-padding));
   }
   .dholera-development-photo { block-size: var(--development-photo-block-bound); aspect-ratio: auto; }
-  .dholera-development-photo > img { block-size: var(--development-photo-height); aspect-ratio: auto; }
+  .dholera-development-photo > img {
+    block-size: var(--development-photo-height);
+    aspect-ratio: auto;
+    box-shadow: 0 10px 18px rgb(0 0 0 / 14%);
+  }
   .dholera-development-copy {
     margin-block: calc((var(--development-photo-block-bound) - var(--development-panel-height)) / 2);
     border: 0;
     box-shadow: none;
   }
   .dholera-development-text { gap: 10px; }
-  .dholera-development-text h3 { font-size: clamp(19px, 2.15vw, 22px); }
-  .dholera-development-text p { font-size: 15px; line-height: 1.55; }
+  .dholera-development-text h3 { font-size: clamp(19px, 2.6cqi, 25px); }
+  .dholera-development-text p { max-inline-size: 34ch; font-size: clamp(15px, 1.8cqi, 17px); line-height: 1.55; }
+}
+@media (min-width: 1024px) {
+  .dholera-trends {
+    max-inline-size: 1320px;
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    column-gap: clamp(28px, 2.2vw, 36px);
+    row-gap: clamp(26px, 3vw, 44px);
+  }
+  .dholera-trends .dholera-section-heading { grid-column: 1 / -1; }
+  .dholera-trends .eyebrow { font-size: clamp(13px, 1.15vw, 17px); margin-bottom: 12px; }
+  .dholera-trends #trends-title { font-size: clamp(var(--text-h2), 3.25vw, 48px); }
+  .dholera-trends-copy {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(24px, 3.2vw, 46px);
+    padding-inline-end: clamp(22px, 2.5vw, 36px);
+    border-inline-end: 1px solid var(--line);
+  }
+  .dholera-trends-copy > p { margin: 0; font-size: clamp(16px, 1.46vw, 21px); }
+  .dholera-trends .dholera-trends-action {
+    display: inline-flex;
+    font-size: clamp(16px, 1.45vw, 21px);
+    padding: clamp(13px, 1.3vw, 19px) clamp(20px, 2.4vw, 35px);
+    border-radius: 18px;
+  }
+  .dholera-trends .dholera-chart { margin: 0; padding: clamp(18px, 1.7vw, 24px) clamp(18px, 2vw, 28px); }
+  .dholera-chart-header strong { font-size: clamp(21px, 1.9vw, 28px); }
+  .dholera-chart-header .icon {
+    inline-size: clamp(42px, 3.5vw, 52px);
+    block-size: clamp(42px, 3.5vw, 52px);
+    padding: clamp(11px, 1vw, 15px);
+  }
+  .dholera-chart-legend { column-gap: clamp(24px, 2.7vw, 38px); font-size: clamp(14px, 1.25vw, 18px); }
+  .dholera-chart-legend li::before { inline-size: 1em; block-size: 1em; }
 }
 #opportunities > .dholera-section-heading { text-align: center; }
 #opportunities .offer-card { display: flex; flex-direction: column; }
@@ -395,7 +436,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   .dholera-overview > p { border: 0; padding: 0; }
 }
 @media (max-width: 768px) {
-  .dholera-hero, .dholera-trends, .dholera-overview, .dholera-rail { grid-template-columns: minmax(0, 1fr); }
+  .dholera-hero, .dholera-overview, .dholera-rail { grid-template-columns: minmax(0, 1fr); }
   .dholera-hero > div { padding-bottom: 0; }
   .dholera-hero { min-height: 0; row-gap: clamp(12px, 3.6vw, 24px); padding-block: clamp(17px, 5vw, 29px) 0; }
   .dholera-hero-photo { block-size: auto; min-block-size: 0; aspect-ratio: 2 / 1; }

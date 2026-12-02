@@ -13,11 +13,11 @@
 
   function renderChart() {
     // Keep the horizontal scale while giving the mobile plot its own height.
-    const baseline = mobile.matches ? 470 : 182;
-    const span = mobile.matches ? 378 : 144;
+    const baseline = mobile.matches ? 470 : 204;
+    const span = mobile.matches ? 378 : 163;
     const spacing = 73;
-    const halfBar = mobile.matches ? 25 : 20;
-    const yearArea = mobile.matches ? 84 : 42;
+    const halfBar = mobile.matches ? 25 : 24;
+    const yearArea = mobile.matches ? 84 : 57;
     const yearOffset = mobile.matches ? 15 : 10;
     const maxPrice = Math.max(...dholeraPriceDemo.map(({ value }) => value));
     const points = dholeraPriceDemo.map((record, index) => ({
