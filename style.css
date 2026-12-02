@@ -897,7 +897,9 @@ p + p { margin-block-start: var(--text-gap-small); }
 .catalog-content #catalog-filters {
   margin-block: clamp(12px, 1.35vw, 20px) var(--text-gap-large);
   padding-block: 10px;
-  box-shadow: 0 4px 12px #30251d0c;
+  border: 0;
+  background: #fff1e8;
+  box-shadow: none;
 }
 .catalog-content #catalog-filters .button { min-height: 38px; }
 
