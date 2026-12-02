@@ -2317,8 +2317,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .property-page .catalog-hero-inner > div { min-width: 0; }
 .property-page .catalog-hero-inner > div { width: var(--hero-copy-width); }
 .property-page .catalog-hero h1 { font-size: clamp(34px, 3.1vw, 46px); }
-.property-page .catalog-hero h1 + p { margin-top: 18px; }
-.property-page .catalog-hero h1 + p + p { margin-top: 10px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; }
+.catalog-title-break { display: none; }
+.property-page .catalog-hero h1 + p + p { margin-top: 10px; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.6; }
 .property-page .catalog-slide { object-position: 54% 55%; }
 
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-content {
@@ -2383,6 +2383,15 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .contact-page .contact-hero .market-hero-copy > .button { margin-top: 24px; }
 .about-page .about-page-hero .market-hero-copy > p:not(.eyebrow) { max-width: 45ch; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; }
 .about-page .about-page-hero .market-hero-copy > p:not(.eyebrow) + p { margin-top: 14px; }
+
+@media (min-width: 1280px) {
+  .property-page .catalog-hero-inner { align-items: end; }
+  .catalog-title-break { display: initial; }
+  .property-page .catalog-hero h1 + p,
+  .property-page .catalog-hero h1 + p + p { line-height: 1.45; }
+  .catalog-hero #catalog-filters { margin-top: 20px; row-gap: 10px; }
+  .catalog-hero #catalog-filters label { gap: 8px; }
+}
 
 @media (min-width: 768px) and (max-width: 1023px) {
   :is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
