@@ -2280,6 +2280,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .property-page .catalog-hero,
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
   --editorial-media-width: calc(100% - var(--hero-copy-width) - var(--hero-column-gap));
+  --hero-media-height: max(clamp(450px, 32vw, 460px), clamp(0px, calc(690px - 18.75vw), 498px));
+  --hero-media-top: clamp(24px, 3vw, 44px);
   background: #fff;
   color: var(--ink);
 }
@@ -2300,8 +2302,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--hero-media-height);
-  padding: 38px calc(100% - var(--hero-copy-width)) 38px 0;
+  min-height: calc(var(--hero-media-top) + var(--hero-media-height) + clamp(20px, 2vw, 30px));
+  padding: var(--hero-media-top) calc(100% - var(--hero-copy-width)) clamp(20px, 2vw, 30px) 0;
 }
 .property-page .catalog-hero-inner > div { min-width: 0; }
 .property-page .catalog-slide { object-position: 54% 55%; }
@@ -2312,8 +2314,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  min-height: var(--hero-media-height);
-  padding-block: 38px;
+  min-height: calc(var(--hero-media-top) + var(--hero-media-height) + clamp(20px, 2vw, 30px));
+  padding-block: var(--hero-media-top) clamp(20px, 2vw, 30px);
   padding-inline: 0;
 }
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-copy {
@@ -2327,15 +2329,19 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
   position: absolute;
   z-index: 0;
-  inset: 0 0 0 auto;
+  inset: var(--hero-media-top) 0 auto auto;
   width: var(--editorial-media-width);
   height: var(--hero-media-height);
-  margin-block: auto;
+  margin-block: 0;
   overflow: hidden;
   border-radius: 0;
   object-fit: cover;
   mask-image: none;
   clip-path: url(#hero-frame-clip);
+}
+.property-page .catalog-hero-images { top: var(--hero-media-top); }
+:is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
+  top: calc(var(--hero-media-top) - 25px);
 }
 .about-page .about-page-hero .market-hero-photo { object-position: 57% 50%; }
 .insights-page .insights-hero .market-hero-photo { object-position: 77% 76%; }
@@ -2364,6 +2370,9 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .contact-page .contact-hero .market-hero-copy > .button { margin-top: 24px; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  :is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
+    --hero-media-height: clamp(484px, calc(100vw - 284px), 498px);
+  }
   .property-page .catalog-hero-images,
   :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
     border-radius: 18px;
@@ -2374,7 +2383,10 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
+  .property-page .catalog-hero-inner > div { min-height: clamp(200px, 53.3vw, 208px); }
+  .about-page .about-page-hero .market-hero-copy { min-height: clamp(176px, 47.2vw, 184px); }
+  .insights-page .insights-hero .market-hero-copy { min-height: clamp(166px, 44.6vw, 174px); }
   .property-page .catalog-hero {
     display: flex;
     flex-direction: column;
@@ -2382,7 +2394,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   .property-page .catalog-hero-inner {
     order: 0;
     min-height: 0;
-    padding: 28px 0 0;
+    padding: clamp(22px, 6vw, 30px) 0 0;
   }
   .property-page .catalog-hero-images {
     order: 1;
@@ -2391,7 +2403,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     flex-direction: column;
     align-items: stretch;
     min-height: 0;
-    padding-block: 28px 0;
+    padding-block: clamp(22px, 6vw, 30px) 0;
   }
   :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-copy {
     flex: 0 1 auto;
@@ -2403,8 +2415,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     inset: auto;
     width: 100%;
     height: auto;
-    aspect-ratio: var(--hero-narrow-media-ratio);
-    margin-top: 26px;
+    aspect-ratio: 1.72;
+    margin-top: clamp(16px, 4.5vw, 22px);
     margin-bottom: 0;
     clip-path: none;
   }
