@@ -2,14 +2,14 @@
   'use strict';
 
   const chart = document.querySelector('#dholera-price-plot');
-  const baseline = 183;
-  const span = 139;
-  const spacing = 71;
-  const halfBar = 30;
+  const baseline = 210;
+  const span = 163;
+  const spacing = 73;
+  const halfBar = 20;
   const maxPrice = Math.max(...dholeraPriceDemo.map(({ value }) => value));
   const points = dholeraPriceDemo.map((record, index) => ({
     ...record,
-    x: 42 + index * spacing,
+    x: 40 + index * spacing,
     y: baseline - record.value / maxPrice * span,
   }));
 
@@ -31,9 +31,9 @@
     return `C ${previous.x + spacing / 3} ${previous.y - tangent(index) / 3} ${x - spacing / 3} ${y + tangent(index + 1) / 3} ${x} ${y}`;
   });
   const arrow = svgElement('marker', {
-    id: 'dholera-trend-arrow', markerWidth: 7, markerHeight: 7, refX: 6, refY: 3.5, orient: 'auto',
+    id: 'dholera-trend-arrow', markerUnits: 'userSpaceOnUse', markerWidth: 16, markerHeight: 16, refX: 16, refY: 8, orient: 'auto',
   });
-  arrow.append(svgElement('path', { d: 'M 0 0 L 7 3.5 L 0 7 Z' }));
+  arrow.append(svgElement('path', { d: 'M 0 0 L 16 8 L 0 16 Z' }));
   const defs = svgElement('defs', {});
   defs.append(arrow);
 
@@ -43,11 +43,11 @@
     svgElement('desc', { id: 'dholera-plot-description' },
       `Sample rupees per square yard: ${points.map(({ year, value, era }) => `${year}: ₹${rupees.format(value)} (${era} era)`).join('; ')}.`),
     defs,
-    svgElement('path', { class: 'dholera-baseline', d: `M 3 ${baseline} H 741` }),
+    svgElement('path', { class: 'dholera-baseline', d: `M 0 ${baseline} H 748` }),
   );
 
   for (const { x, y, era } of points) {
-    const radius = Math.min(11, baseline - y);
+    const radius = Math.min(16, baseline - y);
     chart.append(svgElement('path', {
       class: `dholera-bar dholera-bar--${era}`,
       d: `M ${x - halfBar} ${baseline} V ${y + radius} Q ${x - halfBar} ${y} ${x - halfBar + radius} ${y} H ${x + halfBar - radius} Q ${x + halfBar} ${y} ${x + halfBar} ${y + radius} V ${baseline} Z`,
@@ -61,11 +61,12 @@
   }));
 
   for (const { x, y, year, value, era } of points) {
-    const label = value < 1000 ? value : `${value / 1000}k`;
+    const label = value < 1000 ? value : `${value / 1000}${year === last.year ? 'K' : 'k'}`;
     chart.append(
-      svgElement('circle', { class: 'dholera-trend-marker', cx: x, cy: y, r: 4.5 }),
-      svgElement('text', { class: `dholera-value dholera-value--${era}`, x, y: y - 13 }, `₹${label}`),
-      svgElement('text', { class: 'dholera-year', x, y: baseline + 21 }, year),
+      svgElement('path', { class: 'dholera-baseline', d: `M ${x} ${baseline} v 6` }),
+      svgElement('circle', { class: 'dholera-trend-marker', cx: x, cy: y, r: 6.5 }),
+      svgElement('text', { class: `dholera-value dholera-value--${era}`, x, y: y - 16 }, `₹${label}`),
+      svgElement('text', { class: 'dholera-year', transform: `translate(${x} ${baseline + 13}) rotate(-90)` }, year),
     );
   }
 })();
