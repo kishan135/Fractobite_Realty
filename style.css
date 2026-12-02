@@ -224,10 +224,14 @@ p + p { margin-block-start: var(--text-gap-small); }
 .menu-button { display: none; align-self: center; }
 
 /* 06. HERO */
-.hero, .dholera-hero {
+:is(.hero, .dholera-hero, .catalog-hero, .about-page-hero, .insights-hero, .contact-hero) {
   --hero-copy-width: min(36.96vw, 541.8px);
   /* Account for the homepage search panel's 96% width when setting clearance. */
   --hero-column-gap: calc(clamp(32px, 3vw, 40px) - var(--hero-copy-width) * .04);
+}
+:is(.dholera-hero, .catalog-hero, .about-page-hero, .insights-hero, .contact-hero) {
+  --hero-media-height: clamp(450px, 32vw, 460px);
+  --hero-narrow-media-ratio: 2 / 1;
 }
 .hero-inner {
   display: grid;
@@ -283,10 +287,26 @@ p + p { margin-block-start: var(--text-gap-small); }
 
 /* 08. SEARCH INTERFACE */
 .property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 13px; background: #fff4ed; box-shadow: none; }
-.search-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #fff4ed; }
-.search-tabs button { display: flex; align-items: center; justify-content: center; gap: .55em; border: 0; border-radius: 12px; background: transparent; padding: .88em .15em; font-size: var(--text-button); line-height: var(--button-line-height); font-weight: var(--weight-bold); }
+.search-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fff4ed; }
+.search-tabs::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  border-radius: 12px;
+  background: #ff4500;
+  transform: translateX(var(--active-tab-offset, 0%));
+  pointer-events: none;
+}
+.search-tabs:has([data-type="Villa"][aria-pressed="true"]) { --active-tab-offset: 100%; }
+.search-tabs:has([data-type="Studio"][aria-pressed="true"]) { --active-tab-offset: 200%; }
+.search-tabs button { position: relative; display: flex; align-items: center; justify-content: center; gap: .55em; border: 0; border-radius: 12px; background: transparent; color: var(--ink); padding: .88em .15em; font-size: var(--text-button); line-height: var(--button-line-height); font-weight: var(--weight-bold); }
 .search-tabs .icon { font-size: 1.5em; }
-.search-tabs button[aria-pressed="true"] { color: #fff; background: #ff4500; }
+.search-tabs button[aria-pressed="true"] { color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .search-tabs::before { transition: transform 330ms cubic-bezier(.22, 1, .36, 1); }
+  .search-tabs button { transition: color 220ms ease; }
+}
 .search-controls { display: flex; gap: var(--text-gap-medium); padding: clamp(8px, 1vw, 14px); }
 .search-location { flex: 1; min-width: 0; }
 .search-submit { border-radius: 8px; padding: .55em 1.1em; box-shadow: none; }
@@ -728,7 +748,6 @@ p + p { margin-block-start: var(--text-gap-small); }
     gap: clamp(4px, 1.5vw, 10px);
     font-size: var(--text-button);
   }
-  .search-tabs button[aria-pressed="true"] { background: #ff4500; }
   .search-controls { gap: clamp(7px, 2.2vw, 13px); padding: clamp(8px, 2vw, 13px); }
   .search-submit { min-width: 44px; min-height: 44px; border-radius: 9px; padding: 0; font-size: var(--text-button); }
 }
@@ -1903,7 +1922,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     .site-nav.is-open { animation: motion-rise var(--motion-duration) var(--motion-ease); }
   }
 
-  :is(.button, .circle, .search-tabs button, .site-nav a, .phone-button, .menu-button, .social-links a, .social-links button, .text-link, summary) {
+  :is(.button, .circle, .site-nav a, .phone-button, .menu-button, .social-links a, .social-links button, .text-link, summary) {
     transition-property: color, background-color, border-color, box-shadow, filter;
     transition-duration: var(--motion-duration);
     transition-timing-function: var(--motion-ease);
@@ -2260,7 +2279,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 /* Four inner-page heroes. The carousel and other market heroes keep their base behavior. */
 .property-page .catalog-hero,
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
-  --editorial-hero-height: clamp(470px, 36vw, 540px);
+  --editorial-media-width: calc(100% - var(--hero-copy-width) - var(--hero-column-gap));
   background: #fff;
   color: var(--ink);
 }
@@ -2281,19 +2300,10 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--editorial-hero-height);
-  padding: 38px 52% 38px 0;
+  min-height: var(--hero-media-height);
+  padding: 38px calc(100% - var(--hero-copy-width)) 38px 0;
 }
 .property-page .catalog-hero-inner > div { min-width: 0; }
-.property-page .catalog-hero-images {
-  z-index: 0;
-  inset: 0 0 0 48%;
-  width: 52%;
-  height: 100%;
-  overflow: hidden;
-  mask-image: none;
-  clip-path: url(#hero-frame-clip);
-}
 .property-page .catalog-slide { object-position: 54% 55%; }
 
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-content {
@@ -2302,23 +2312,26 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  min-height: var(--editorial-hero-height);
+  min-height: var(--hero-media-height);
   padding-block: 38px;
   padding-inline: 0;
 }
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-copy {
   position: relative;
   z-index: 1;
-  flex: 0 0 46%;
-  width: 46%;
+  flex: 0 0 var(--hero-copy-width);
+  width: var(--hero-copy-width);
   min-width: 0;
 }
+.property-page .catalog-hero-images,
 :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
   position: absolute;
   z-index: 0;
   inset: 0 0 0 auto;
-  width: 52%;
-  height: 100%;
+  width: var(--editorial-media-width);
+  height: var(--hero-media-height);
+  margin-block: auto;
+  overflow: hidden;
   border-radius: 0;
   object-fit: cover;
   mask-image: none;
@@ -2351,9 +2364,6 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 .contact-page .contact-hero .market-hero-copy > .button { margin-top: 24px; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  :is(.property-page .catalog-hero, .about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
-    --editorial-hero-height: 470px;
-  }
   .property-page .catalog-hero-images,
   :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
     border-radius: 18px;
@@ -2364,11 +2374,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   }
 }
 
-@media (max-width: 767px) {
-  .property-page .catalog-hero,
-  :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) {
-    --editorial-hero-height: auto;
-  }
+@media (max-width: 768px) {
   .property-page .catalog-hero {
     display: flex;
     flex-direction: column;
@@ -2379,16 +2385,8 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     padding: 28px 0 0;
   }
   .property-page .catalog-hero-images {
-    position: relative;
     order: 1;
-    inset: auto;
-    width: 100%;
-    height: clamp(245px, 72vw, 315px);
-    margin-top: 26px;
-    border-radius: 16px;
-    clip-path: none;
   }
-  .property-page .catalog-slide { object-position: 58% 50%; }
   :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-content {
     flex-direction: column;
     align-items: stretch;
@@ -2399,15 +2397,25 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
     flex: 0 1 auto;
     width: 100%;
   }
+  .property-page .catalog-hero-images,
   :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
     position: relative;
     inset: auto;
     width: 100%;
-    height: clamp(245px, 72vw, 315px);
+    height: auto;
+    aspect-ratio: var(--hero-narrow-media-ratio);
     margin-top: 26px;
-    border-radius: 16px;
+    margin-bottom: 0;
     clip-path: none;
   }
+}
+
+@media (max-width: 767px) {
+  .property-page .catalog-hero-images,
+  :is(.about-page .about-page-hero, .insights-page .insights-hero, .contact-page .contact-hero) .market-hero-photo {
+    border-radius: 16px;
+  }
+  .property-page .catalog-slide { object-position: 58% 50%; }
   .about-page .about-page-hero .market-hero-photo { object-position: 58% 50%; }
   .insights-page .insights-hero .market-hero-photo { object-position: 79% 100%; }
   .contact-page .contact-hero .market-hero-photo { object-position: 54% 50%; }
