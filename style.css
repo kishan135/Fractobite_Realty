@@ -245,10 +245,11 @@ html {
 }
 .site-nav, .header-actions { display: flex; align-items: center; }
 .site-nav { gap: clamp(2px, calc(2vw - 18px), 11px); }
-.site-nav a { position: relative; padding: .55em clamp(5px, 1vw - 4px, 10px); border-radius: 12px; font-size: var(--text-navbar); font-weight: var(--weight-semibold); line-height: var(--button-line-height); white-space: nowrap; }
+.site-nav a { position: relative; padding: 11px clamp(5px, 4.4vw - 34.65px, 18px); border-radius: 12px; font-size: var(--text-navbar); font-weight: var(--weight-semibold); line-height: var(--button-line-height); white-space: nowrap; }
 .site-nav .icon { display: none; }
 .site-nav a:hover { color: var(--brand-orange); }
 .site-nav a[aria-current="page"] { color: #fff; background: var(--brand-orange); }
+.site-nav a[aria-current="page"]:focus-visible { outline-color: #fff; outline-offset: -2px; }
 .header-actions { flex: none; gap: 11px; }
 .phone-button, .menu-button {
   display: grid;
@@ -288,10 +289,11 @@ html {
   ::view-transition-new(page-content) { animation: page-enter 300ms cubic-bezier(.22, 1, .36, 1) both; }
 
   @keyframes page-exit {
+    85% { opacity: .4; }
     to { opacity: 0; transform: translateY(-4px); }
   }
   @keyframes page-enter {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(8px); }
   }
 
   @media (width > 900px) {
@@ -323,7 +325,9 @@ html {
 
   @media (max-width: 900px) {
     .site-nav { view-transition-name: compact-menu; }
-    ::view-transition-group(compact-menu) { display: none; }
+    ::view-transition-group(compact-menu) { animation: none; z-index: 2; }
+    ::view-transition-new(compact-menu) { display: none; }
+    ::view-transition-old(compact-menu) { animation: page-exit 150ms ease-out both; }
   }
 }
 
@@ -787,7 +791,6 @@ html {
     line-height: var(--button-line-height);
   }
   .site-nav a:focus-visible { outline-offset: -2px; }
-  .site-nav a[aria-current="page"]:focus-visible { outline-color: #fff; }
   .site-nav .icon { display: block; width: 100%; height: auto; aspect-ratio: 1; }
   .site-nav a[aria-current="page"] { color: #fff; }
 

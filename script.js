@@ -57,7 +57,9 @@
       }
     });
     nav.addEventListener('click', (event) => {
-      if (event.target.closest('a, button')) setMenu(false);
+      if (!mobileNav.matches || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target.closest('a')) setMenu(false);
     });
     document.addEventListener('pointerdown', (event) => {
       if (mobileNav.matches && isOpen() && !nav.contains(event.target) && !menu.contains(event.target)) {
@@ -75,6 +77,20 @@
     });
     mobileNav.addEventListener('change', () => setMenu(false));
     window.addEventListener('pagehide', () => setMenu(false));
+  }
+
+  function prefetchNavigationOnIntent() {
+    if (!HTMLScriptElement.supports?.('speculationrules') || navigator.connection?.saveData) return;
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({
+      prefetch: [{
+        source: 'document',
+        where: { selector_matches: '.site-nav a:not([aria-current="page"])' },
+        eagerness: 'moderate',
+      }],
+    });
+    document.head.append(rules);
   }
 
   function initializeHeroSlider() {
@@ -1279,6 +1295,7 @@
   initializePrimeLocationsCarousel();
   initializeContactLinks();
   initializeMobileNavigation();
+  prefetchNavigationOnIntent();
   initializeHeroSlider();
   initializeCatalogCarousel();
   initializePropertySearch();
