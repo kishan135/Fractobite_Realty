@@ -45,6 +45,7 @@
     const header = menu.closest('.site-header');
     const updateHeaderShadow = () => header.classList.toggle('is-scrolled', window.scrollY > 0);
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    header.classList.add('has-nav-controller');
     updateHeaderShadow();
     window.addEventListener('scroll', updateHeaderShadow, { passive: true });
     setMenu(false);
