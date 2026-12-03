@@ -16,7 +16,7 @@
 
   const nav = document.querySelector('.site-nav');
   const menu = document.querySelector('.menu-button');
-  const mobileNav = window.matchMedia('(max-width: 767px)');
+  const mobileNav = window.matchMedia('(max-width: 900px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const params = new URLSearchParams(window.location.search);
 
@@ -42,7 +42,11 @@
   }
 
   function initializeMobileNavigation() {
+    const header = menu.closest('.site-header');
+    const updateHeaderShadow = () => header.classList.toggle('is-scrolled', window.scrollY > 0);
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+    updateHeaderShadow();
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
     setMenu(false);
     menu.addEventListener('click', (event) => {
       const open = !isOpen();
@@ -60,7 +64,7 @@
       }
     });
     document.addEventListener('focusin', (event) => {
-      if (mobileNav.matches && isOpen() && !menu.closest('.site-header').contains(event.target)) setMenu(false);
+      if (mobileNav.matches && isOpen() && !header.contains(event.target)) setMenu(false);
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && isOpen()) {
