@@ -672,6 +672,11 @@ html {
   .brand--header { width: clamp(130px, 39vw, 174px); }
   .header-actions { gap: clamp(8px, 2.5vw, 14px); }
   .header-actions > .button { display: none; }
+  .header-actions > :is(.phone-button, .menu-button) {
+    inline-size: 38px;
+    block-size: 38px;
+    border-color: var(--brand-orange);
+  }
   .menu-button { display: grid; }
   .site-nav {
     --mobile-nav-gap: 8px;
