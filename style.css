@@ -225,7 +225,8 @@ html {
 }
 .brand { --brand-aspect: 3.8; display: flex; align-items: center; justify-content: center; }
 .brand img { width: 100%; height: auto; object-fit: contain; }
-:is(.brand--header-art, .brand--footer img) { border-radius: 5px; }
+.brand--header-art { border-radius: 12px; }
+.brand--footer img { border-radius: 5px; }
 .brand--header {
   width: clamp(145px, 15.5vw, 218px);
   flex: none;
@@ -262,6 +263,10 @@ html {
   font-size: 1.125rem;
 }
 .menu-button { display: none; }
+.phone-button { border-color: var(--brand-orange); }
+@media (hover: hover) and (pointer: fine) {
+  .phone-button:hover { background: #FFF3EB; }
+}
 
 /* 06. HERO */
 :is(.hero, .dholera-hero, .catalog-hero, .about-page-hero, .insights-hero, .contact-hero) {
@@ -2003,7 +2008,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
       box-shadow: 0 6px 15px #2f171321;
     }
 
-    :is(.circle, .phone-button, .menu-button):hover {
+    :is(.circle, .menu-button):hover {
       filter: brightness(.96);
     }
   }
