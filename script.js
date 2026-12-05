@@ -457,7 +457,7 @@
     const link = card.querySelector('a');
     link.href = projectDetailUrl(id);
     link.setAttribute('aria-label', `View Project: ${project.name}`);
-    card.querySelector('h3, h4').textContent = project.name;
+    card.querySelector('h2, h3, h4').textContent = project.name;
     card.querySelector('[data-card-location]').textContent = project.location
       || (project.isDemo ? 'Location unspecified' : 'Location to be confirmed');
     card.querySelector('[data-card-type]').textContent = project.propertyType || 'Property type to be confirmed';
@@ -565,6 +565,114 @@
     if (type) url.searchParams.set('type', type);
     if (location) url.searchParams.set('location', location);
     enquiry.href = url.href;
+  }
+
+  function initializePropertyCollection() {
+    const collection = document.querySelector('[data-property-collection]');
+    if (!collection) return;
+
+    const categories = {
+      plots: ['plot', 'plots', 'land', 'plots and land'],
+      villas: ['villa', 'villas', 'luxury villa', 'luxury villas'],
+      studios: ['studio', 'studios', 'studio apartment', 'studio apartments'],
+    };
+    const normalize = (value) => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const categoryNames = categories[collection.dataset.propertyCollection];
+    const projects = Object.entries(propertyProjects).filter(([, project]) =>
+      project.name && (SHOW_DEMO_PROJECT_DETAILS || !project.isDemo) &&
+      categoryNames.includes(normalize(project.category).replaceAll('&', 'and')));
+    const collator = new Intl.Collator('en-IN', { sensitivity: 'base', numeric: true });
+    const form = collection.querySelector('form');
+    const { q: search, location: locationField, sort: sortField } = form.elements;
+    const locations = [...new Set(projects.map(([, project]) => project.location?.trim()).filter(Boolean))];
+    locations.sort(collator.compare).forEach((location) => locationField.add(new Option(location)));
+    search.value = params.get('q')?.trim().slice(0, search.maxLength) ?? '';
+    const location = selectFromUrl(locationField, 'location');
+    const sort = selectFromUrl(sortField, 'sort');
+    const terms = normalize(search.value).split(' ').filter(Boolean);
+    const filtersActive = Boolean(terms.length || location || sort !== 'latest');
+
+    const matches = projects.filter(([, project]) => {
+      if (location && project.location?.trim() !== location) return false;
+      const searchable = normalize([project.name, project.location, project.propertyType, project.description, project.developer].join(' '));
+      return terms.every((term) => searchable.includes(term));
+    });
+    const date = (project) => Date.parse(project.publishedAt) || Date.parse(project.createdAt) || 0;
+    matches.sort(([, a], [, b]) => {
+      if (sort === 'name-asc') return collator.compare(a.name, b.name);
+      if (sort === 'name-desc') return collator.compare(b.name, a.name);
+      return date(b) - date(a);
+    });
+
+    const template = document.createElement('template');
+    template.innerHTML = `
+      <article class="property-premium-card">
+        <a class="catalog-project-link">
+          <div class="property-premium-card__media">
+            <img alt="" loading="lazy" decoding="async">
+            <span data-card-image-note hidden></span>
+          </div>
+          <div class="property-premium-card__content">
+            <h2></h2>
+            <p class="collection-project-details">
+              <span data-collection-location><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> <span data-card-location></span></span>
+              <span data-card-type></span>
+            </p>
+            <span class="button property-premium-card__action">View Project</span>
+          </div>
+        </a>
+      </article>`;
+    const grid = collection.querySelector('.collection-grid');
+    const pagination = collection.querySelector('.collection-pagination');
+    const empty = collection.querySelector('.collection-empty');
+    const status = collection.querySelector('.collection-status');
+    collection.querySelector('.collection-reset').hidden = !filtersActive;
+    empty.hidden = matches.length > 0;
+    if (!projects.length) empty.textContent = 'No projects are currently listed in this collection.';
+    status.hidden = !filtersActive || matches.length === 0;
+    status.textContent = `${matches.length} ${matches.length === 1 ? 'project' : 'projects'} found`;
+
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const requestedPage = Math.max(1, Number(params.get('page')) || 1);
+    function renderPage() {
+      const pageSize = mobile.matches ? 6 : 9;
+      const pageCount = Math.ceil(matches.length / pageSize);
+      const page = Math.min(Math.floor(requestedPage), Math.max(1, pageCount));
+      const start = (page - 1) * pageSize;
+      grid.replaceChildren(...matches.slice(start, start + pageSize).map(([id, project], index) => {
+        const card = catalogCard(template, id, project);
+        card.querySelector('[data-collection-location]').hidden = !project.location?.trim();
+        card.querySelector('[data-card-type]').hidden = !project.propertyType;
+        if (index < (mobile.matches ? 1 : 3)) card.querySelector('img')?.removeAttribute('loading');
+        return card;
+      }));
+
+      pagination.hidden = pageCount <= 1;
+      pagination.replaceChildren();
+      if (pageCount <= 1) return;
+
+      const filters = new URLSearchParams();
+      if (search.value) filters.set('q', search.value);
+      if (location) filters.set('location', location);
+      if (sort !== 'latest') filters.set('sort', sort);
+      const addLink = (target, text, label, direction = false) => {
+        const link = document.createElement('a');
+        const query = new URLSearchParams(filters);
+        if (target > 1) query.set('page', target);
+        link.href = `${query.size ? `?${query}` : form.getAttribute('action')}#collection-results`;
+        link.textContent = text;
+        link.setAttribute('aria-label', label);
+        if (direction) link.className = 'collection-page-direction';
+        else if (target === page) link.setAttribute('aria-current', 'page');
+        pagination.append(link);
+      };
+      if (page > 1) addLink(page - 1, '← Previous', 'Previous page', true);
+      for (let target = 1; target <= pageCount; target += 1) addLink(target, target, `Page ${target}`);
+      if (page < pageCount) addLink(page + 1, 'Next →', 'Next page', true);
+    }
+
+    renderPage();
+    if (matches.length > 6) mobile.addEventListener('change', renderPage);
   }
 
   function initializeMobilePropertySliders() {
@@ -1301,6 +1409,7 @@
   initializePropertySearch();
   initializeHomepageProjects();
   initializeCatalog();
+  initializePropertyCollection();
   initializeDholeraListings();
   initializeMobilePropertySliders();
   initializeLocations();
