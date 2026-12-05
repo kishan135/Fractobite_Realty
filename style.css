@@ -2577,6 +2577,7 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
 
 @media (max-width: 767px) {
   .property-page .catalog-hero-inner { padding-right: 0; }
+  .property-page .catalog-content { margin-top: 32px; }
   .property-page .catalog-hero-inner > div { width: 100%; min-height: 0; }
   .catalog-hero #catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalog-hero #catalog-filters label { grid-column: 1 / -1; }
