@@ -2,6 +2,28 @@
 
 const SHOW_DEMO_PROJECT_DETAILS = true;
 
+const projectImageWidths = {
+  'assets/hero/villa-1.webp': [480, 860, 1200, 1420],
+  'assets/locations/dholera-industrial-concept.webp': [480, 860, 1200, 1600],
+  'assets/projects/gated-entrance.webp': [640, 1000, 1400],
+  'assets/projects/garden.webp': [600, 836],
+  'assets/projects/gazebo.webp': [600, 836],
+};
+
+function setProjectPhotoSource(img, src, sizes, deferred = false) {
+  const widths = projectImageWidths[src];
+  const attributes = deferred ? img.dataset : img;
+  if (widths) {
+    attributes.sizes = sizes;
+    attributes.srcset = widths.map((width, index) => {
+      const suffix = width === 1200 && src === 'assets/hero/villa-1.webp' ? '-1200-optimized' : `-${width}`;
+      const path = index === widths.length - 1 ? src : src.replace(/\.webp$/, `${suffix}.webp`);
+      return `${path} ${width}w`;
+    }).join(', ');
+  }
+  attributes.src = src;
+}
+
 const projectDemoDetails = (() => {
   const photos = {
     plots: [

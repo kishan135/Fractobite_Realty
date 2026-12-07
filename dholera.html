@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore Dholera SIR in Gujarat, review industrial and infrastructure plans, and request property availability or a site visit with Fractobite Realty.">
   <title>Dholera SIR Investment and Site Visits | Fractobite Realty</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo/fractobite-official.jpg">
+  <link rel="icon" type="image/png" href="assets/logo/fractobite-favicon-64.png" sizes="64x64">
   <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=smooth-navigation">
+  <script>
+    document.documentElement.classList.add('nav-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
+  </script>
+  <link rel="stylesheet" href="style.css?v=performance-1">
   <link rel="stylesheet" href="dholera.css?v=typography-system">
-  <script defer src="project-data.js"></script>
-  <script defer src="script.js?v=smooth-navigation"></script>
+  <script defer src="project-data.js?v=performance-1"></script>
+  <script defer src="script.js?v=performance-1"></script>
   <script defer src="dholera-price-data.js"></script>
   <script defer src="dholera-price-chart.js"></script>
-  <script defer src="dholera-government-videos.js"></script>
+  <script defer src="dholera-government-videos.js?v=performance-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +44,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></span></a>
+    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" decoding="async"></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
       <a href="properties.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Properties</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
@@ -69,7 +73,7 @@
       </div>
     </div>
     <figure class="dholera-hero-photo hero-media">
-      <img src="assets/locations/dholera-industrial-concept.webp" srcset="assets/locations/dholera-industrial-concept-mobile.webp 860w, assets/locations/dholera-industrial-concept-1200.webp 1200w, assets/locations/dholera-industrial-concept.webp 1600w" sizes="(max-width: 767px) 100vw, 70vw" alt="Concept illustration of tree-lined roads and industrial buildings in a planned district" width="1600" height="681" fetchpriority="high" decoding="async">
+      <img src="assets/locations/dholera-industrial-concept.webp" srcset="assets/locations/dholera-industrial-concept-480.webp 480w, assets/locations/dholera-industrial-concept-860.webp 860w, assets/locations/dholera-industrial-concept-1200.webp 1200w, assets/locations/dholera-industrial-concept.webp 1600w" sizes="(max-width: 767px) 100vw, 70vw" alt="Concept illustration of tree-lined roads and industrial buildings in a planned district" width="1600" height="681" fetchpriority="high" decoding="async">
       <svg class="hero-outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
           <path id="hero-frame-shape" vector-effect="non-scaling-stroke"
@@ -87,25 +91,36 @@
   <section class="container dholera-section dholera-updates" aria-labelledby="updates-title">
     <header class="dholera-section-heading dholera-updates-heading">
       <h2 id="updates-title">Government Vision &amp; Updates</h2>
-    </header>
-    <div class="dholera-video-grid" id="dholera-government-videos"></div>
-    <noscript><p>Enable JavaScript to view the video cards, or browse the <a href="#official-resources">official resources</a>.</p></noscript>
-    <template id="dholera-government-video-card">
+    <div class="dholera-video-grid" id="dholera-government-videos">
       <article class="dholera-video-card">
-        <button class="dholera-video-thumbnail" type="button" disabled>
-          <img alt="" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+        <button class="dholera-video-thumbnail" type="button" aria-label="Play India's Semiconductor Vision &amp; Dholera" data-youtube-id="VJKx_-3M6ro" disabled>
+          <img src="assets/locations/dholera-industrial-concept-480.webp" alt="" decoding="async" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
           <span class="dholera-video-play" aria-hidden="true">
             <svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M5 2.5v15L17 10Z"/></svg>
           </span>
-          <span class="dholera-video-illustration" hidden>Illustrative preview</span>
+          <span class="dholera-video-illustration">Illustrative preview</span>
         </button>
         <div class="dholera-video-copy">
-          <p class="dholera-video-status eyebrow" hidden>Coming Soon</p>
-          <h3></h3>
-          <p class="dholera-video-description"></p>
+          <h3>India's Semiconductor Vision &amp; Dholera</h3>
+          <p class="dholera-video-description">Explore developments and discussion around semiconductor manufacturing in Dholera.</p>
         </div>
       </article>
-    </template>
+      <article class="dholera-video-card">
+        <button class="dholera-video-thumbnail" type="button" aria-label="Gujarat Semiconductor Development Updates — Coming Soon" disabled>
+          <img src="assets/locations/dholera-planning.webp" alt="" decoding="async" width="320" height="180" loading="lazy" referrerpolicy="no-referrer">
+          <span class="dholera-video-play" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18"><path fill="currentColor" d="M5 2.5v15L17 10Z"/></svg>
+          </span>
+          <span class="dholera-video-illustration">Illustrative preview</span>
+        </button>
+        <div class="dholera-video-copy">
+          <p class="dholera-video-status eyebrow">Coming Soon</p>
+          <h3>Gujarat Semiconductor Development Updates</h3>
+          <p class="dholera-video-description">Explore Gujarat's semiconductor initiatives and industrial development.</p>
+        </div>
+      </article>
+    </div>
+    <noscript><p><a href="https://youtu.be/VJKx_-3M6ro">Watch India's Semiconductor Vision &amp; Dholera on YouTube</a>, or browse the <a href="#official-resources">official resources</a>.</p></noscript>
     <dialog class="dholera-video-dialog" id="dholera-video-dialog" aria-labelledby="dholera-video-title">
       <div class="dholera-video-toolbar">
         <h2 id="dholera-video-title"></h2>
@@ -154,7 +169,7 @@
   <section class="container dholera-section dholera-info dholera-overview" id="overview" aria-labelledby="overview-title">
     <h2 id="overview-title">What Is Dholera SIR?</h2>
     <p>Dholera SIR is a planned Special Investment Region in Gujarat. It brings industrial and urban development into a regional planning framework. For any parcel, check current zoning, permitted use, title, and confirmed access before deciding whether it suits your plans.</p>
-    <figure><img src="assets/locations/dholera-planning.webp" alt="Illustrative aerial view of roads and parcels in a planned region" width="800" height="450" loading="lazy"><figcaption>Illustrative planning imagery</figcaption></figure>
+    <figure><img src="assets/locations/dholera-planning.webp" alt="Illustrative aerial view of roads and parcels in a planned region" width="836" height="470" loading="lazy" decoding="async"><figcaption>Illustrative planning imagery</figcaption></figure>
   </section>
 
   <section class="container dholera-section dholera-info dholera-rail" aria-labelledby="why-title">

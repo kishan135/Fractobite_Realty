@@ -62,13 +62,15 @@
     return svg;
   }
 
-  function setImage(img, image) {
+  function setImage(img, image, sizes) {
     if (!image) return;
     img.alt = image.alt;
-    img.src = image.src;
+    img.decoding = 'async';
+    if (sizes) setProjectPhotoSource(img, image.src, sizes);
+    else img.src = image.src;
   }
 
-  function imagePreviewButton(className, img, image, title, label) {
+  function imagePreviewButton(className, img, image, title, label, sizes) {
     const trigger = element('button', className);
     trigger.type = 'button';
     trigger.setAttribute('aria-label', label);
@@ -81,7 +83,7 @@
       setImage(preview.querySelector('img'), image);
       preview.showModal();
     });
-    setImage(img, image);
+    setImage(img, image, sizes);
     const zoom = icon('search');
     zoom.classList.add('project-preview-icon');
     trigger.append(img, zoom);
@@ -101,15 +103,17 @@
     const images = carousel.querySelector('.catalog-hero-images');
     const dots = carousel.querySelector('.catalog-dots');
     const heroImages = project.heroImages ?? [];
+    const sizes = '(max-width: 767px) max(92vw, 480px), 55vw';
     heroImages.forEach((image, index) => {
       const img = element('img', 'catalog-slide');
       img.alt = image.alt;
+      img.decoding = 'async';
       if (!index) {
         img.fetchPriority = 'high';
         img.classList.add('is-current');
-        img.src = image.src;
+        setProjectPhotoSource(img, image.src, sizes);
       } else {
-        img.dataset.src = image.src;
+        setProjectPhotoSource(img, image.src, sizes, true);
         img.setAttribute('aria-hidden', 'true');
       }
       images.append(img);
@@ -132,7 +136,7 @@
     caption.hidden = heroImages.length > 0 && !heroImages.some((image) => image.illustrative);
 
     const overview = find('#project-overview-image');
-    setImage(overview, project.overviewImage);
+    setImage(overview, project.overviewImage, '(max-width: 767px) 92vw, 50vw');
     const overviewCaption = find('#project-overview-caption');
     overviewCaption.textContent = 'Illustrative image';
     overviewCaption.hidden = !project.overviewImage?.illustrative;
@@ -155,7 +159,8 @@
       img.width = 640;
       img.height = 300;
       track.append(imagePreviewButton('project-gallery-image', img, image,
-        `${project.name} · Photo ${index + 1}`, `Preview gallery photo ${index + 1}: ${image.alt}`));
+        `${project.name} · Photo ${index + 1}`, `Preview gallery photo ${index + 1}: ${image.alt}`,
+        '(max-width: 767px) max(92vw, 530px), 530px'));
     });
   }
 
@@ -248,7 +253,7 @@
       if (image) {
         const figure = element('figure');
         figure.append(imagePreviewButton('project-related-preview', img, image,
-          other.name, `Preview image of ${other.name}`));
+          other.name, `Preview image of ${other.name}`, '(max-width: 767px) 92vw, 33vw'));
         if (image.illustrative) {
           const label = other.isDemo ? 'Demo project · Illustrative image' : 'Illustrative image';
           figure.append(element('figcaption', 'project-image-caption', label));
@@ -283,13 +288,15 @@
     const next = find('.project-gallery-next');
     const dots = find('.project-gallery-dots');
     let stops = [0];
-    let active = 0;
+    let active = -1;
     let visible = 0;
     let width = 0;
+    let syncFrame;
 
     function currentStop() {
+      const left = track.scrollLeft;
       return stops.reduce((best, stop, index) => (
-        Math.abs(stop - track.scrollLeft) < Math.abs(stops[best] - track.scrollLeft) ? index : best
+        Math.abs(stop - left) < Math.abs(stops[best] - left) ? index : best
       ), 0);
     }
 
@@ -298,8 +305,10 @@
       track.scrollTo({ left: stops[target], behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     }
 
-    function sync() {
-      active = currentStop();
+    function sync(force = false) {
+      const current = currentStop();
+      if (active === current && !force) return;
+      active = current;
       prev.disabled = active === 0;
       next.disabled = active === stops.length - 1;
       [...dots.children].forEach((dot, index) => dot.setAttribute('aria-pressed', String(index === active)));
@@ -308,8 +317,9 @@
     function measure() {
       const perView = Number(getComputedStyle(track).getPropertyValue('--gallery-cards'));
       const count = Math.min(perView, slides.length);
-      if (track.clientWidth === width && count === visible) return;
-      width = track.clientWidth;
+      const nextWidth = track.clientWidth;
+      if (nextWidth === width && count === visible) return;
+      width = nextWidth;
       visible = count;
       track.style.setProperty('--gallery-visible', visible);
 
@@ -330,13 +340,19 @@
           : `Show gallery photos ${index + 1}–${index + visible}`);
       });
       dots.hidden = stops.length === 1;
-      track.scrollTo({ left: stops[Math.min(active, stops.length - 1)], behavior: 'instant' });
-      sync();
+      track.scrollTo({ left: stops[Math.max(0, Math.min(active, stops.length - 1))], behavior: 'instant' });
+      sync(true);
     }
 
     prev.addEventListener('click', () => navigate(currentStop() - 1));
     next.addEventListener('click', () => navigate(currentStop() + 1));
-    track.addEventListener('scroll', sync, { passive: true });
+    track.addEventListener('scroll', () => {
+      if (syncFrame !== undefined) return;
+      syncFrame = requestAnimationFrame(() => {
+        syncFrame = undefined;
+        sync();
+      });
+    }, { passive: true });
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
     else window.addEventListener('resize', measure);
     measure();

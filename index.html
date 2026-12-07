@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore studios, premium plots and luxury villas in Ahmedabad, Dholera and across Gujarat with Fractobite Realty.">
   <title>Fractobite Realty | Real Estate Advisory in Gujarat</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo/fractobite-official.jpg">
+  <link rel="icon" type="image/png" href="assets/logo/fractobite-favicon-64.png" sizes="64x64">
   <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=smooth-navigation">
-  <script defer src="project-data.js"></script>
-  <script defer src="script.js?v=smooth-navigation"></script>
+  <script>
+    document.documentElement.classList.add('nav-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
+  </script>
+  <link rel="stylesheet" href="style.css?v=performance-1">
+  <script defer src="project-data.js?v=performance-1"></script>
+  <script defer src="script.js?v=performance-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +41,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></span></a>
+    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" decoding="async"></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html" aria-current="page"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
       <a href="properties.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Properties</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
@@ -62,7 +66,7 @@
         <p class="hero-description">Premium Properties | Plots | Villas | Studios<br>Ahmedabad | Dholera | Across Gujarat</p>
       </div>
       <div class="hero-visual hero-media">
-        <img class="hero-image" src="assets/hero/villa-1.webp" srcset="assets/hero/villa-1-mobile.webp 860w, assets/hero/villa-1-1200.webp 1200w, assets/hero/villa-1.webp 1420w" sizes="(max-width: 767px) 96vw, (max-width: 1200px) 56vw, 900px" width="1420" height="947" alt="Contemporary villa with a reflecting pool at dusk" fetchpriority="high" decoding="async">
+        <img class="hero-image" src="assets/hero/villa-1.webp" srcset="assets/hero/villa-1-480.webp 480w, assets/hero/villa-1-860.webp 860w, assets/hero/villa-1-1200-optimized.webp 1200w, assets/hero/villa-1.webp 1420w" sizes="(max-width: 767px) 96vw, (max-width: 1200px) 56vw, 900px" width="1420" height="947" alt="Contemporary villa with a reflecting pool at dusk" fetchpriority="high" decoding="async">
         <svg class="hero-outline" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
             <path id="hero-frame-shape" vector-effect="non-scaling-stroke"
@@ -133,7 +137,7 @@
   <section class="about container" id="about" aria-labelledby="about-title">
     <div class="about-collage-frame">
       <div class="about-collage">
-        <div><img src="assets/about/skyline-1.webp" alt="Residential skyline at sunset" loading="lazy"></div><div><img src="assets/about/skyline-2.webp" alt="Modern towers above a city park" loading="lazy"></div><div><img src="assets/about/skyline-3.webp" alt="High-rise apartments at dusk" loading="lazy"></div>
+        <div><img src="assets/about/skyline-1.webp" alt="Residential skyline at sunset" loading="lazy" width="450" height="760" decoding="async"></div><div><img src="assets/about/skyline-2.webp" alt="Modern towers above a city park" loading="lazy" width="451" height="760" decoding="async"></div><div><img src="assets/about/skyline-3.webp" alt="High-rise apartments at dusk" loading="lazy" width="450" height="760" decoding="async"></div>
       </div>
     </div>
     <div class="about-copy">
@@ -199,7 +203,7 @@
       </li>
       <li>
         <article class="location-card" aria-labelledby="prime-gujarat" aria-describedby="prime-gujarat-description">
-          <img class="location-bridge" src="assets/locations/ahmedabad.webp" alt="Illustration of a Gujarat city skyline and illuminated bridge" loading="lazy" width="1800" height="600">
+          <img class="location-bridge" src="assets/locations/ahmedabad.webp" srcset="assets/locations/ahmedabad-1200.webp 1200w, assets/locations/ahmedabad.webp 1800w" sizes="(max-width: 767px) max(95vw, 555px), 660px" alt="Illustration of a Gujarat city skyline and illuminated bridge" loading="lazy" width="1800" height="600">
           <span class="location-card-body">
             <svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg>
             <strong id="prime-gujarat">Across Gujarat</strong>

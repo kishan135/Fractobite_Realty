@@ -43,11 +43,18 @@
 
   function initializeMobileNavigation() {
     const header = menu.closest('.site-header');
-    const updateHeaderShadow = () => header.classList.toggle('is-scrolled', window.scrollY > 0);
     const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
     header.classList.add('has-nav-controller');
-    updateHeaderShadow();
-    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
+    if ('IntersectionObserver' in window) {
+      const marker = document.createElement('div');
+      marker.className = 'header-scroll-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      header.before(marker);
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle('is-scrolled', entry.intersectionRatio < 1);
+      }, { threshold: 1 }).observe(marker);
+    }
     setMenu(false);
     menu.addEventListener('click', (event) => {
       const open = !isOpen();
@@ -80,7 +87,9 @@
   }
 
   function prefetchNavigationOnIntent() {
-    if (!HTMLScriptElement.supports?.('speculationrules') || navigator.connection?.saveData) return;
+    const connection = navigator.connection;
+    if (!HTMLScriptElement.supports?.('speculationrules') || connection?.saveData ||
+        ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)) return;
     const rules = document.createElement('script');
     rules.type = 'speculationrules';
     rules.textContent = JSON.stringify({
@@ -93,9 +102,17 @@
     document.head.append(rules);
   }
 
+  function observeCarouselVisibility(element, onChange, threshold = .15) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => {
+      onChange(entry.isIntersecting && entry.intersectionRatio >= threshold);
+    }, { threshold }).observe(element);
+  }
+
   function initializeHeroSlider() {
     const image = document.querySelector('.hero-image');
     if (!image) return;
+    const initialPhoto = { src: image.getAttribute('src'), srcset: image.srcset, sizes: image.sizes };
     const indicators = [...document.querySelectorAll('.hero-dots [aria-pressed]')];
     const autoplay = document.querySelector('.hero-autoplay');
     const slideInterval = 2500;
@@ -104,19 +121,22 @@
     let requestId = 0;
     let timer;
     let paused = false;
+    let visible = false;
     let outgoing;
+
+    const canAutoplay = () => visible && !paused && !reducedMotion.matches && !document.hidden;
 
     function scheduleSlide() {
       clearTimeout(timer);
-      if (paused || reducedMotion.matches || document.hidden) return;
+      if (!canAutoplay()) return;
 
       timer = setTimeout(() => {
         const next = (requestedSlide + 1) % indicators.length;
-        showSlide(next);
+        showSlide(next, true);
       }, slideInterval);
     }
 
-    async function showSlide(index) {
+    async function showSlide(index, automatic = false) {
       clearTimeout(timer);
       const currentRequest = ++requestId;
       requestedSlide = index;
@@ -124,13 +144,18 @@
         if (index === activeSlide) return;
 
         const incoming = new Image();
+        incoming.fetchPriority = automatic ? 'low' : 'auto';
         if (index === 0) {
-          incoming.srcset = 'assets/hero/villa-1-mobile.webp 860w, assets/hero/villa-1-1200.webp 1200w, assets/hero/villa-1.webp 1420w';
-          incoming.sizes = '(max-width: 767px) 96vw, (max-width: 1200px) 56vw, 900px';
+          incoming.sizes = initialPhoto.sizes;
+          incoming.srcset = initialPhoto.srcset;
         }
-        incoming.src = `assets/hero/villa-${index + 1}.webp`;
+        incoming.src = index === 0 ? initialPhoto.src : `assets/hero/villa-${index + 1}.webp`;
         await incoming.decode();
         if (currentRequest !== requestId) return;
+        if (automatic && !canAutoplay()) {
+          requestedSlide = activeSlide;
+          return;
+        }
 
         outgoing?.remove();
         if (!reducedMotion.matches) {
@@ -180,6 +205,12 @@
     });
     reducedMotion.addEventListener('change', updateAutoplay);
     document.addEventListener('visibilitychange', scheduleSlide);
+    window.addEventListener('pagehide', () => clearTimeout(timer));
+    window.addEventListener('pageshow', scheduleSlide);
+    observeCarouselVisibility(image.parentElement, (inView) => {
+      visible = inView;
+      scheduleSlide();
+    });
     updateAutoplay();
   }
 
@@ -198,11 +229,17 @@
     let timer;
     let paused = false;
     let hovering = false;
+    let visible = false;
     let touchStart;
 
-    function prepare(index) {
+    function prepare(index, automatic) {
       const photo = photos[index];
-      if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+      if (!photo.hasAttribute('src')) {
+        photo.fetchPriority = automatic ? 'low' : 'auto';
+        if (photo.dataset.sizes) photo.sizes = photo.dataset.sizes;
+        if (photo.dataset.srcset) photo.srcset = photo.dataset.srcset;
+        photo.src = photo.dataset.src;
+      }
       return photo.decode();
     }
 
@@ -210,19 +247,25 @@
       return (index + step + photos.length) % photos.length;
     }
 
+    const canAutoplay = () => visible && !paused && !hovering && !touchStart &&
+      !carousel.matches(':focus-within') && !document.hidden && !reducedMotion.matches;
+
     function schedule() {
       clearTimeout(timer);
-      if (paused || hovering || touchStart || carousel.matches(':focus-within') || document.hidden || reducedMotion.matches) return;
-      timer = setTimeout(() => show(nextIndex(target)), interval);
+      if (canAutoplay()) timer = setTimeout(() => show(nextIndex(target), true), interval);
     }
 
-    async function show(index) {
+    async function show(index, automatic = false) {
       clearTimeout(timer);
       const request = ++requestId;
       target = index;
       try {
-        await prepare(index);
+        await prepare(index, automatic);
         if (request !== requestId) return;
+        if (automatic && !canAutoplay()) {
+          target = current;
+          return;
+        }
 
         if (index !== current) {
           carousel.querySelector('.catalog-slide.is-previous')?.classList.remove('is-previous');
@@ -241,10 +284,7 @@
       } catch {
         // Keep the current photo visible if the requested photo fails.
       } finally {
-        if (request === requestId) {
-          if (!reducedMotion.matches) prepare(nextIndex(index)).catch(() => {});
-          schedule();
-        }
+        if (request === requestId) schedule();
       }
     }
 
@@ -257,8 +297,6 @@
       if (reducedMotion.matches) {
         carousel.querySelector('.catalog-slide.is-previous')?.classList.remove('is-previous');
         photos[current].classList.remove('is-entering');
-      } else {
-        prepare(nextIndex(current)).catch(() => {});
       }
       schedule();
     }
@@ -307,6 +345,12 @@
 
     reducedMotion.addEventListener('change', updateAutoplay);
     document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pagehide', () => clearTimeout(timer));
+    window.addEventListener('pageshow', schedule);
+    observeCarouselVisibility(carousel.querySelector('.catalog-hero-images'), (inView) => {
+      visible = inView;
+      schedule();
+    });
     const controls = carousel.querySelector('.catalog-carousel-controls');
     if (controls) controls.hidden = false;
     updateAutoplay();
@@ -341,12 +385,12 @@
       imageLink.setAttribute('aria-label', `View Project: ${project.name}`);
       const image = document.createElement('img');
       image.className = 'property-image';
-      image.src = project.cardImage.src;
       image.alt = project.cardImage.alt;
       image.loading = 'lazy';
       image.decoding = 'async';
       image.width = 836;
       image.height = 470;
+      setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 600px, 33vw');
       imageLink.append(image);
       const body = document.createElement('div');
       body.className = 'property-card-content property-premium-card__content';
@@ -372,78 +416,7 @@
     });
     track.replaceChildren(...originals);
 
-    const mobile = window.matchMedia('(max-width: 767px)');
-    let clones = [];
-    let index = 0;
-    let timer;
-    let resumeTimer;
-    let visible = false;
-    let interacting = false;
-    const centerLeft = (card) => card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-    const activeDot = () => dots.querySelectorAll('button').forEach((dot, position) => {
-      dot.setAttribute('aria-current', String(position === index));
-    });
-    const move = (target, smooth = true) => {
-      const card = target < 0 ? clones[0] : target >= originals.length ? clones[1] : originals[target];
-      if (!card) return;
-      track.scrollTo({ left: centerLeft(card), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
-      activeDot();
-    };
-    const stop = () => { clearInterval(timer); timer = undefined; };
-    const start = () => {
-      stop();
-      if (mobile.matches && !reducedMotion.matches && visible && !interacting && !document.hidden) {
-        timer = setInterval(() => { index += 1; move(index); }, 2000);
-      }
-    };
-    const settle = () => {
-      if (!mobile.matches) return;
-      const step = originals[1].offsetLeft - originals[0].offsetLeft;
-      const raw = Math.round((track.scrollLeft - centerLeft(originals[0])) / step);
-      if (raw >= originals.length) { index = 0; move(index, false); }
-      else if (raw < 0) { index = originals.length - 1; move(index, false); }
-      else index = raw;
-      activeDot();
-    };
-    const reset = () => {
-      stop(); clearTimeout(resumeTimer);
-      clones.forEach((node) => node.remove());
-      clones = [];
-      dots.hidden = !mobile.matches;
-      if (!mobile.matches) { track.scrollLeft = 0; return; }
-      const copy = (node) => { const clone = node.cloneNode(true); clone.setAttribute('aria-hidden', 'true'); clone.inert = true; return clone; };
-      clones = [copy(originals.at(-1)), copy(originals[0])];
-      track.prepend(clones[0]); track.append(clones[1]);
-      index = 0;
-      move(index, false);
-      start();
-    };
-    dots.replaceChildren(...originals.map((card, position) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', `Show ${card.querySelector('h3').textContent}`);
-      button.addEventListener('click', () => {
-        interacting = true; stop(); clearTimeout(resumeTimer);
-        index = position; move(index); resume();
-      });
-      return button;
-    }));
-    const resume = () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { interacting = false; settle(); start(); }, 2500);
-    };
-    track.addEventListener('scrollend', settle);
-    track.addEventListener('pointerdown', () => { interacting = true; stop(); clearTimeout(resumeTimer); });
-    track.addEventListener('pointerup', resume);
-    track.addEventListener('pointercancel', resume);
-    track.addEventListener('focusin', () => { interacting = true; stop(); });
-    track.addEventListener('focusout', resume);
-    document.addEventListener('visibilitychange', start);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(track);
-    mobile.addEventListener('change', reset);
-    reducedMotion.addEventListener('change', start);
-    window.addEventListener('resize', () => { if (mobile.matches) move(index, false); });
-    reset();
+    initializeSnapCarousel(track, dots, originals, 2000, 'h3');
   }
 
   function selectFromUrl(select, name) {
@@ -452,7 +425,7 @@
     return select.value;
   }
 
-  function catalogCard(template, id, project) {
+  function catalogCard(template, id, project, sizes = '(max-width: 767px) 660px, (max-width: 1023px) 50vw, 33vw') {
     const card = template.content.firstElementChild.cloneNode(true);
     const link = card.querySelector('a');
     link.href = projectDetailUrl(id);
@@ -469,7 +442,7 @@
     note.hidden = Boolean(!project.isDemo && image && !image.illustrative);
     note.textContent = project.isDemo ? 'Demo Project' : image ? 'Illustrative image' : 'Project image pending';
     if (image) {
-      photo.src = image.src;
+      setProjectPhotoSource(photo, image.src, sizes);
       photo.alt = image.alt;
     } else {
       photo.parentElement.classList.add('catalog-image-pending');
@@ -490,7 +463,7 @@
       imageLink.href = url;
       imageLink.setAttribute('aria-label', `View Project: ${project.name}`);
       const image = card.querySelector('img');
-      image.src = project.cardImage.src;
+      setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 660px, 33vw');
       image.alt = project.cardImage.alt;
       card.querySelector('.dholera-project-type').textContent = project.propertyType;
       const titleLink = card.querySelector('.dholera-project-title-link');
@@ -640,7 +613,7 @@
       const page = Math.min(Math.floor(requestedPage), Math.max(1, pageCount));
       const start = (page - 1) * pageSize;
       grid.replaceChildren(...matches.slice(start, start + pageSize).map(([id, project], index) => {
-        const card = catalogCard(template, id, project);
+        const card = catalogCard(template, id, project, '(max-width: 767px) 560px, (max-width: 1023px) 50vw, 33vw');
         card.querySelector('[data-collection-location]').hidden = !project.location?.trim();
         card.querySelector('[data-card-type]').hidden = !project.propertyType;
         if (index < (mobile.matches ? 1 : 3)) card.querySelector('img')?.removeAttribute('loading');
@@ -709,6 +682,7 @@
       let gesture;
       let dragged = false;
       let hovered = false;
+      let swipeFrame;
 
       function schedule() {
         clearTimeout(timer);
@@ -724,6 +698,8 @@
 
       function settle() {
         clearTimeout(transitionTimer);
+        cancelAnimationFrame(swipeFrame);
+        swipeFrame = undefined;
         track.classList.remove('is-sliding');
         track.style.removeProperty('--swipe-offset');
         // Rebase a wraparound on the matching real card before the next move.
@@ -770,6 +746,8 @@
         active = Math.max(0, cards.indexOf(previous));
         gesture = undefined;
         dragged = false;
+        cancelAnimationFrame(swipeFrame);
+        swipeFrame = undefined;
         track.style.removeProperty('--swipe-offset');
         track.classList.remove('is-sliding');
         clearTimeout(transitionTimer);
@@ -827,9 +805,9 @@
       viewport.addEventListener('pointerdown', (event) => {
         dragged = false;
         if (!mobile.matches || cards.length < 2 || !event.isPrimary || event.pointerType === 'mouse') return;
-        gesture = { x: event.clientX, y: event.clientY };
+        gesture = { x: event.clientX, y: event.clientY, width: viewport.clientWidth };
         schedule();
-      });
+      }, { passive: true });
       viewport.addEventListener('pointermove', (event) => {
         if (!gesture || !event.isPrimary) return;
         const dx = event.clientX - gesture.x;
@@ -838,14 +816,19 @@
         if (!dragged) settle();
         dragged = true;
         if (!reducedMotion.matches) {
-          const limit = track.clientWidth;
-          track.style.setProperty('--swipe-offset', `${Math.max(-limit, Math.min(dx, limit))}px`);
+          gesture.offset = Math.max(-gesture.width, Math.min(dx, gesture.width));
+          swipeFrame ??= requestAnimationFrame(() => {
+            swipeFrame = undefined;
+            if (gesture) track.style.setProperty('--swipe-offset', `${gesture.offset}px`);
+          });
         }
-      });
+      }, { passive: true });
       function finishGesture(event) {
         if (!gesture || !event.isPrimary) return;
         const dx = event.clientX - gesture.x;
         gesture = undefined;
+        cancelAnimationFrame(swipeFrame);
+        swipeFrame = undefined;
         if (dragged) {
           const step = event.type === 'pointerup' && Math.abs(dx) >= 42 ? Math.sign(-dx) : 0;
           move(position + step);
@@ -860,11 +843,10 @@
         event.stopPropagation();
       }, true);
 
-      const observer = new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting && entry.intersectionRatio >= .4;
+      observeCarouselVisibility(viewport, (visible) => {
+        inView = visible;
         schedule();
-      }, { threshold: .4 });
-      observer.observe(viewport);
+      }, .4);
       new MutationObserver((changes) => {
         if (changes.some(({ target, type, addedNodes, removedNodes }) => {
           if (type === 'attributes') return target.parentElement === track && !target.hasAttribute('data-slide-copy');
@@ -878,6 +860,12 @@
         schedule();
       });
       document.addEventListener('visibilitychange', schedule);
+      window.addEventListener('pagehide', () => {
+        clearTimeout(timer);
+        gesture = undefined;
+        if (slider.classList.contains('is-mobile-slider')) settle();
+      });
+      window.addEventListener('pageshow', schedule);
       refresh();
     });
   }
@@ -1011,6 +999,8 @@
 
     const dropdowns = [];
     let openField;
+    let positioningListeners;
+    let positionFrame;
     let activeIndex = -1;
     let typed = '';
     let lastTyped = 0;
@@ -1022,6 +1012,9 @@
 
     function close() {
       if (!openField) return;
+      positioningListeners.abort();
+      cancelAnimationFrame(positionFrame);
+      positionFrame = undefined;
       list.hidePopover();
       openField.wrapper.removeAttribute('data-open');
       openField.trigger.setAttribute('aria-expanded', 'false');
@@ -1049,10 +1042,19 @@
       const below = bottom - rect.bottom - gap - inset;
       const above = rect.top - top - gap - inset;
       const flip = below < preferred && above > below;
+      list.classList.toggle('dropdown-menu--above', flip);
       list.style.width = `${width}px`;
       list.style.left = `${Math.max(left + inset, Math.min(rect.left, right - inset - width))}px`;
       list.style.maxHeight = `${Math.max(0, Math.min(preferred, flip ? above : below))}px`;
-      list.style.top = `${flip ? rect.top - gap - list.offsetHeight : rect.bottom + gap}px`;
+      list.style.top = `${flip ? rect.top - gap : rect.bottom + gap}px`;
+    }
+
+    function schedulePosition(event) {
+      if (positionFrame !== undefined || (event.target instanceof Node && list.contains(event.target))) return;
+      positionFrame = requestAnimationFrame(() => {
+        positionFrame = undefined;
+        positionList();
+      });
     }
 
     function activate(index) {
@@ -1089,6 +1091,12 @@
       }));
       field.wrapper.setAttribute('data-open', '');
       field.trigger.setAttribute('aria-expanded', 'true');
+      positioningListeners = new AbortController();
+      const options = { passive: true, signal: positioningListeners.signal };
+      document.addEventListener('scroll', schedulePosition, { ...options, capture: true });
+      window.addEventListener('resize', schedulePosition, options);
+      window.visualViewport?.addEventListener('resize', schedulePosition, options);
+      window.visualViewport?.addEventListener('scroll', schedulePosition, options);
       list.showPopover();
       positionList();
       if (openField) activate(field.select.selectedIndex);
@@ -1210,12 +1218,6 @@
     document.addEventListener('focusin', (event) => {
       if (openField && event.target !== openField.trigger && !list.contains(event.target)) close();
     });
-    document.addEventListener('scroll', (event) => {
-      if (!list.contains(event.target)) positionList();
-    }, true);
-    window.addEventListener('resize', positionList);
-    window.visualViewport?.addEventListener('resize', positionList);
-    window.visualViewport?.addEventListener('scroll', positionList);
     window.addEventListener('pageshow', () => dropdowns.forEach(sync));
     window.addEventListener('pagehide', close);
     document.addEventListener('reset', () => requestAnimationFrame(() => dropdowns.forEach(sync)));
@@ -1227,7 +1229,7 @@
     footer.innerHTML = `
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand brand--footer" href="index.html" aria-label="Fractobite Realty home"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></a>
+      <a class="brand brand--footer" href="index.html" aria-label="Fractobite Realty home"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" loading="lazy" decoding="async"></a>
     </div>
     <div><h2>Quick Links</h2><a href="index.html">Home</a><a href="properties.html">Properties</a><a href="about.html">About Us</a></div>
     <div class="footer-services"><h2>Our Services</h2><a class="footer-detail-row" href="properties.html?type=Plot"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Plots &amp; Land</span></a><a class="footer-detail-row" href="properties.html?type=Villa"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg><span>Villas &amp; Luxury Homes</span></a><a class="footer-detail-row" href="properties.html?type=Studio"><svg class="icon" aria-hidden="true"><use href="#icon-building"/></svg><span>Studios</span></a><a class="footer-detail-row" href="about.html#about-services-title"><svg class="icon" aria-hidden="true"><use href="#icon-hand"/></svg><span>Real Estate Advisory</span></a></div>
@@ -1258,145 +1260,215 @@
   }
 
   function initializeContentMotion() {
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-
-    // Reveal a card or group as a unit instead of animating its children twice.
-    const groups = [
-      '.motion-intro', 'article', '.benefit', '.about-collage-frame', '.about-stats > div',
-      '.footer-grid > *', '.location-options > li', '.disclosure-list > details',
-      '.page-panel', 'form', '.contact-action', '.insight-filters',
-      '.project-carousel', '.project-overview-photo', '.project-icon-grid > li',
-      '.project-spec-grid > div', '#project-gallery-track', '.project-map', '.project-connectivity',
-      '.property-slider.is-mobile-slider',
-    ].join(', ');
-    const items = 'h1, h2, h3, h4, h5, h6, p, img:not(.hero-image), .button';
-    const groupPositions = new Map();
-    const revealPositions = new WeakMap();
-    const viewportHeight = document.documentElement.clientHeight;
+    const main = document.querySelector('main');
+    if (!main || !('IntersectionObserver' in window)) return;
+    const items = main.querySelectorAll('h2, p:not(.eyebrow), .property-premium-card, figure > img, .property-slider, #property-cards');
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const observed = new WeakSet();
+    const seen = new WeakSet();
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
+      const groupPositions = new Map();
+      for (const { target, isIntersecting } of entries) {
+        const firstSample = !observed.has(target);
+        observed.add(target);
+        if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (reducedMotion.matches || target.matches(':focus-within')) return;
+        // Content in the initial viewport paints normally, including restored scroll positions.
+        if (firstSample || reducedMotion.matches || target.matches(':focus-within')) {
+          seen.add(target);
+          continue;
+        }
 
-        if (target.matches('img') && !target.complete) {
+        if (target instanceof HTMLImageElement && !target.complete) {
           target.addEventListener('load', () => {
             if (!reducedMotion.matches) observer.observe(target);
           }, { once: true });
-          return;
+          continue;
         }
-
-        target.style.setProperty('--motion-order', revealPositions.get(target));
+        seen.add(target);
+        if (target.matches('.property-premium-card')) {
+          const group = target.parentElement;
+          const position = groupPositions.get(group) ?? 0;
+          groupPositions.set(group, position + 1);
+          target.style.setProperty('--reveal-delay', `${Math.min(position * 70, 210)}ms`);
+        }
         target.classList.add('motion-reveal');
+      }
+    }, { threshold: .05 });
 
-        const finish = (event) => {
-          if (event.target !== target || event.animationName !== 'motion-rise') return;
-          target.classList.remove('motion-reveal');
-          target.removeEventListener('animationend', finish);
-          target.removeEventListener('animationcancel', finish);
-        };
-        target.addEventListener('animationend', finish);
-        target.addEventListener('animationcancel', finish);
-      });
-    });
-
-    document.querySelectorAll(`main :is(${groups}, ${items}), .site-footer :is(${groups})`).forEach((item) => {
-      const group = item.closest(groups);
-      if (group && group !== item) return;
-      if (item.matches('.motion-intro')) return;
-
-      const bounds = item.getBoundingClientRect();
-      if (bounds.bottom > 0 && bounds.top < viewportHeight && bounds.right > 0 && bounds.left < innerWidth) return;
-
-      const parent = item.parentElement;
-      const position = groupPositions.get(parent) ?? 0;
-      groupPositions.set(parent, position + 1);
-      revealPositions.set(item, Math.min(position, 3));
-      observer.observe(item);
-    });
+    function observeItems() {
+      for (const item of items) {
+        if (seen.has(item) || item.closest('.motion-intro, form, [aria-hidden="true"]')) continue;
+        if (item.matches('.property-slider') && !item.classList.contains('is-mobile-slider')) continue;
+        if (item.id === 'property-cards' && !mobile.matches) continue;
+        if (item.matches('.property-premium-card') &&
+            (item.closest('.is-mobile-slider') || (mobile.matches && item.closest('#property-cards')))) continue;
+        if (!item.matches('.property-premium-card') && item.closest('article')) continue;
+        observer.observe(item);
+      }
+    }
 
     reducedMotion.addEventListener('change', ({ matches }) => {
-      if (!matches) return;
-      observer.disconnect();
-      document.querySelectorAll('.motion-reveal').forEach((item) => item.classList.remove('motion-reveal'));
+      if (matches) observer.disconnect();
+      else observeItems();
     });
+    const finish = ({ target, animationName }) => {
+      if (animationName === 'content-reveal' || (animationName === 'motion-fade' && target instanceof HTMLImageElement)) {
+        target.classList.remove('motion-reveal');
+      }
+    };
+    main.addEventListener('animationend', finish);
+    main.addEventListener('animationcancel', finish);
+    if (!reducedMotion.matches) observeItems();
+  }
+
+  function initializeSnapCarousel(track, dots, cards, interval, titleSelector) {
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let timer, resumeTimer, clones = [], stops = [], buttons = [];
+    let visible = false, interacting = false, index = 0;
+
+    function markActive(position) {
+      index = position;
+      buttons.forEach((button, i) => {
+        const selected = String(i === index);
+        if (button.getAttribute('aria-current') !== selected) button.setAttribute('aria-current', selected);
+      });
+    }
+
+    function measure() {
+      const width = track.clientWidth;
+      stops = [clones[0], ...cards, clones[1]].map((card) => card.offsetLeft - (width - card.offsetWidth) / 2);
+    }
+
+    function move(position, smooth = true) {
+      if (!mobile.matches || !stops.length) return;
+      track.scrollTo({ left: stops[position], behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant' });
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!mobile.matches || reducedMotion.matches || !visible || interacting || document.hidden) return;
+      timer = setTimeout(() => {
+        move(index + 2);
+        schedule();
+      }, interval);
+    }
+
+    function settle() {
+      if (!mobile.matches || !stops.length) return;
+      const left = track.scrollLeft;
+      const stop = stops.reduce((nearest, value, position) =>
+        Math.abs(value - left) < Math.abs(stops[nearest] - left) ? position : nearest, 0);
+
+      if (stop === stops.length - 1) {
+        markActive(0);
+        move(1, false);
+      } else if (stop === 0) {
+        markActive(cards.length - 1);
+        move(cards.length, false);
+      } else {
+        markActive(stop - 1);
+      }
+    }
+
+    function reset() {
+      clones.forEach((clone) => clone.remove());
+      clones = [];
+      stops = [];
+      dots.hidden = !mobile.matches;
+      if (mobile.matches) {
+        clones = [cards.at(-1), cards[0]].map((card) => {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.inert = true;
+          clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+          clone.querySelectorAll('[aria-labelledby], [aria-describedby]').forEach((node) => {
+            node.removeAttribute('aria-labelledby');
+            node.removeAttribute('aria-describedby');
+          });
+          return clone;
+        });
+        track.prepend(clones[0]);
+        track.append(clones[1]);
+        measure();
+        markActive(0);
+        move(1, false);
+      } else {
+        track.scrollLeft = 0;
+      }
+      schedule();
+    }
+
+    function pause() {
+      interacting = true;
+      clearTimeout(timer);
+      clearTimeout(resumeTimer);
+    }
+
+    function resume() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        interacting = false;
+        settle();
+        schedule();
+      }, 2500);
+    }
+
+    buttons = cards.map((card, position) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Show ${card.querySelector(titleSelector).textContent}`);
+      button.addEventListener('click', () => {
+        pause();
+        markActive(position);
+        move(position + 1);
+        resume();
+      });
+      return button;
+    });
+    dots.replaceChildren(...buttons);
+
+    if ('onscrollend' in track) track.addEventListener('scrollend', settle);
+    else {
+      let settleTimer;
+      track.addEventListener('scroll', () => {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(settle, 120);
+      }, { passive: true });
+    }
+    track.addEventListener('pointerdown', pause, { passive: true });
+    track.addEventListener('pointerup', resume, { passive: true });
+    track.addEventListener('pointercancel', resume, { passive: true });
+    track.addEventListener('focusin', pause);
+    track.addEventListener('focusout', resume);
+    const resize = () => {
+      if (!mobile.matches) return;
+      const left = stops[index + 1];
+      measure();
+      if (left !== stops[index + 1]) move(index + 1, false);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(track);
+    else window.addEventListener('resize', resize);
+    observeCarouselVisibility(track, (inView) => {
+      visible = inView;
+      schedule();
+    });
+    mobile.addEventListener('change', reset);
+    reducedMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('pagehide', () => {
+      clearTimeout(timer);
+      clearTimeout(resumeTimer);
+      interacting = false;
+    });
+    window.addEventListener('pageshow', schedule);
+    reset();
   }
 
   function initializePrimeLocationsCarousel() {
     const track = document.querySelector('.location-options');
-    if (!track) return;
-    const dots = document.querySelector('.location-dots');
-    const mobile = window.matchMedia('(max-width: 767px)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const originals = [...track.children];
-    let timer, resumeTimer, visible = false, interacting = false, index = 0, clones = [];
-    const centerLeft = (card) => card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
-    const activeDot = () => dots.querySelectorAll('button').forEach((dot, position) => {
-      dot.setAttribute('aria-current', String(position === index));
-    });
-    const move = (position, smooth = true) => {
-      const card = position < 0 ? clones[0] : position >= originals.length ? clones[1] : originals[position];
-      if (!card) return;
-      track.scrollTo({ left: centerLeft(card), behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
-      activeDot();
-    };
-    const stop = () => { clearInterval(timer); timer = undefined; };
-    const start = () => {
-      stop();
-      if (mobile.matches && !reduced.matches && visible && !interacting && !document.hidden)
-        timer = setInterval(() => { index += 1; move(index); }, 1500);
-    };
-    const reset = () => {
-      stop(); clearTimeout(resumeTimer);
-      clones.forEach(node => node.remove()); clones = [];
-      dots.hidden = !mobile.matches;
-      if (!mobile.matches) { track.scrollLeft = 0; return; }
-      const clone = node => {
-        const copy = node.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true'); copy.inert = true;
-        copy.querySelectorAll('[id]').forEach(item => item.removeAttribute('id'));
-        copy.querySelectorAll('[aria-labelledby], [aria-describedby]').forEach(item => {
-          item.removeAttribute('aria-labelledby'); item.removeAttribute('aria-describedby');
-        });
-        return copy;
-      };
-      clones = [clone(originals.at(-1)), clone(originals[0])];
-      track.prepend(clones[0]); track.append(clones[1]);
-      index = 0; move(index, false); start();
-    };
-    const settle = () => {
-      if (!mobile.matches) return;
-      const step = originals[1].offsetLeft - originals[0].offsetLeft;
-      const raw = Math.round((track.scrollLeft - centerLeft(originals[0])) / step);
-      if (raw >= originals.length) { index = 0; move(index, false); }
-      else if (raw < 0) { index = originals.length - 1; move(index, false); }
-      else index = raw;
-      activeDot();
-    };
-    dots.replaceChildren(...originals.map((card, position) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', `Show ${card.querySelector('strong').textContent}`);
-      button.addEventListener('click', () => {
-        interacting = true; stop(); clearTimeout(resumeTimer);
-        index = position; move(index); resume();
-      });
-      return button;
-    }));
-    track.addEventListener('scrollend', settle);
-    track.addEventListener('pointerdown', () => { interacting = true; stop(); clearTimeout(resumeTimer); });
-    const resume = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { interacting = false; settle(); start(); }, 2500); };
-    track.addEventListener('pointerup', resume);
-    track.addEventListener('pointercancel', resume);
-    track.addEventListener('focusin', () => { interacting = true; stop(); });
-    track.addEventListener('focusout', resume);
-    document.addEventListener('visibilitychange', start);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(track);
-    mobile.addEventListener('change', reset);
-    reduced.addEventListener('change', start);
-    window.addEventListener('resize', () => { if (mobile.matches) move(index, false); });
-    reset();
+    if (track) initializeSnapCarousel(track, document.querySelector('.location-dots'), [...track.children], 1500, 'strong');
   }
 
   initializeFooter();

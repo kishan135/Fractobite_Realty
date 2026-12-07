@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Learn how Fractobite Realty guides property decisions across Gujarat.">
   <title>About Us | Fractobite Realty</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo/fractobite-official.jpg">
+  <link rel="icon" type="image/png" href="assets/logo/fractobite-favicon-64.png" sizes="64x64">
   <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=smooth-navigation">
-  <script defer src="script.js?v=smooth-navigation"></script>
+  <script>
+    document.documentElement.classList.add('nav-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
+  </script>
+  <link rel="stylesheet" href="style.css?v=performance-1">
+  <script defer src="script.js?v=performance-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,7 +45,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></span></a>
+    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" decoding="async"></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
       <a href="properties.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Properties</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
@@ -68,13 +72,13 @@
         <p>Focused on real value, long-term growth, and the right property solutions for your goals.</p>
         <p>From premium plots to well-planned developments, we bring you opportunities in Gujarat's most promising locations.</p>
       </div>
-      <img class="market-hero-photo" src="assets/locations/gift-city-skyline.webp" sizes="(max-width: 767px) 100vw, 55vw" alt="Illustrative modern commercial buildings" fetchpriority="high" width="836" height="470" decoding="async">
+      <img class="market-hero-photo" src="assets/locations/gift-city-skyline.webp" srcset="assets/locations/gift-city-skyline-480.webp 480w, assets/locations/gift-city-skyline.webp 836w" sizes="(max-width: 767px) 100vw, 55vw" alt="Illustrative modern commercial buildings" fetchpriority="high" width="836" height="470" decoding="async">
     </div>
   </section>
 
   <section class="container about-company" aria-labelledby="about-company-title">
     <figure class="about-office">
-      <img src="assets/about/office-concept.webp" alt="Concept illustration of a warm, modern office reception" loading="lazy" width="1020" height="680">
+      <img src="assets/about/office-concept.webp" srcset="assets/about/office-concept-480.webp 480w, assets/about/office-concept-800.webp 800w, assets/about/office-concept.webp 1020w" alt="Concept illustration of a warm, modern office reception" sizes="(max-width: 767px) 92vw, 45vw" loading="lazy" width="1020" height="680" decoding="async">
       <figcaption>Office concept illustration</figcaption>
     </figure>
     <div>
@@ -128,7 +132,7 @@
   </section>
 
   <section class="container about-advantage" aria-labelledby="about-advantage-title">
-    <img src="assets/hero/villa-1.webp" alt="Illustrative contemporary villa and swimming pool at dusk" loading="lazy" width="1420" height="947">
+    <img src="assets/hero/villa-1.webp" srcset="assets/hero/villa-1-480.webp 480w, assets/hero/villa-1-860.webp 860w, assets/hero/villa-1-1200-optimized.webp 1200w, assets/hero/villa-1.webp 1420w" sizes="(max-width: 767px) 92vw, 48vw" alt="Illustrative contemporary villa and swimming pool at dusk" loading="lazy" width="1420" height="947" decoding="async">
     <article class="about-advantage-card">
       <header class="about-page-heading">
         <p class="eyebrow">Why Choose Us</p>

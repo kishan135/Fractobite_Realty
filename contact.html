@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Prepare an enquiry for the Fractobite Realty advisory team.">
   <title>Contact | Fractobite Realty</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo/fractobite-official.jpg">
+  <link rel="icon" type="image/png" href="assets/logo/fractobite-favicon-64.png" sizes="64x64">
   <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=smooth-navigation">
-  <script defer src="project-data.js"></script>
-  <script defer src="script.js?v=smooth-navigation"></script>
+  <script>
+    document.documentElement.classList.add('nav-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
+  </script>
+  <link rel="stylesheet" href="style.css?v=performance-1">
+  <script defer src="project-data.js?v=performance-1"></script>
+  <script defer src="script.js?v=performance-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,7 +42,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></span></a>
+    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" decoding="async"></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
       <a href="properties.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Properties</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
@@ -66,7 +70,7 @@
         <p>Connect with our team for personalized guidance, property information, and support throughout your real estate journey.</p>
         <a class="button" href="#contact-form-title">Get in Touch <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
-      <img class="market-hero-photo" src="assets/about/office-concept.webp" sizes="(max-width: 767px) 100vw, 48vw" alt="Illustrative modern office reception" fetchpriority="high" width="1020" height="680" decoding="async">
+      <img class="market-hero-photo" src="assets/about/office-concept.webp" srcset="assets/about/office-concept-480.webp 480w, assets/about/office-concept-800.webp 800w, assets/about/office-concept.webp 1020w" sizes="(max-width: 767px) 100vw, 48vw" alt="Illustrative modern office reception" fetchpriority="high" width="1020" height="680" decoding="async">
     </div>
   </section>
 

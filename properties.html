@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse property categories and narrow your search by market.">
   <title>Properties | Fractobite Realty</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo/fractobite-official.jpg">
+  <link rel="icon" type="image/png" href="assets/logo/fractobite-favicon-64.png" sizes="64x64">
   <link rel="preload" href="assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=smooth-navigation">
-  <script defer src="project-data.js"></script>
-  <script defer src="script.js?v=smooth-navigation"></script>
+  <script>
+    document.documentElement.classList.add('nav-pending');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
+  </script>
+  <link rel="stylesheet" href="style.css?v=performance-1">
+  <script defer src="project-data.js?v=performance-1"></script>
+  <script defer src="script.js?v=performance-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,7 +41,7 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official.jpg" alt="Fractobite Realty" width="1240" height="1240"></span></a>
+    <a class="brand brand--header" href="index.html" aria-label="Fractobite Realty home"><span class="brand--header-art"><img src="assets/logo/fractobite-official-660.webp" alt="Fractobite Realty" width="660" height="660" decoding="async"></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
       <a href="index.html"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Home</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
       <a href="properties.html" aria-current="page"><svg class="icon nav-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span>Properties</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#icon-chevron-right"/></svg></a>
@@ -57,8 +61,8 @@
   <section class="catalog-hero" aria-label="Properties introduction" aria-roledescription="carousel">
     <div class="catalog-hero-images" aria-hidden="true">
       <svg class="hero-shape-definition" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="hero-frame-shape" d="M .305 0 H .977 Q 1 0 1 .03692 V .96308 Q 1 1 .977 1 H .040 C .014 1 -.0035 .95021 .0105 .90042 L .248 .05696 C .260 .01477 .282 0 .305 0 Z"/><clipPath id="hero-frame-clip" clipPathUnits="objectBoundingBox"><use href="#hero-frame-shape"/></clipPath></defs></svg>
-      <img class="catalog-slide is-current" src="assets/hero/villa-1.webp" srcset="assets/hero/villa-1-mobile.webp 860w, assets/hero/villa-1-1200.webp 1200w, assets/hero/villa-1.webp 1420w" sizes="(max-width: 767px) 100vw, 55vw" alt="" width="1420" height="947" fetchpriority="high" decoding="async">
-      <img class="catalog-slide" data-src="assets/properties/residential-hero.webp" alt="">
+      <img class="catalog-slide is-current" src="assets/hero/villa-1.webp" srcset="assets/hero/villa-1-480.webp 480w, assets/hero/villa-1-860.webp 860w, assets/hero/villa-1-1200-optimized.webp 1200w, assets/hero/villa-1.webp 1420w" sizes="(max-width: 767px) 100vw, 55vw" alt="" width="1420" height="947" fetchpriority="high" decoding="async">
+      <img class="catalog-slide" data-src="assets/properties/residential-hero.webp" data-srcset="assets/properties/residential-hero-mobile.webp 860w, assets/properties/residential-hero-1200.webp 1200w, assets/properties/residential-hero.webp 1800w" data-sizes="(max-width: 767px) max(100vw, 620px), 75vw" alt="">
       <img class="catalog-slide" data-src="assets/properties/plots.webp" alt="">
     </div>
     <div class="container catalog-hero-inner">
