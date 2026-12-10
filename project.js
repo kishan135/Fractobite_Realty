@@ -152,6 +152,10 @@
       find('.project-gallery-layout').hidden = true;
       find('.project-gallery-dots').hidden = true;
     }
+    if (!heroImages.length) {
+      carousel.setAttribute('aria-label', 'Project photos coming soon');
+      carousel.removeAttribute('aria-roledescription');
+    }
     const track = find('#project-gallery-track');
     gallery.forEach((image, index) => {
       const img = element('img');
@@ -184,13 +188,15 @@
       ['building', 'Project Status', actual?.status, sample?.status],
       ['calendar', 'Possession', actual?.possession, sample?.possession],
     ];
-    specs.forEach(([glyph, label, value, example]) => {
+    specs.filter(([,, value]) => !project.specificationItems || Boolean(value))
+      .concat((project.specificationItems ?? []).map(([glyph, label, value]) => [glyph, label, value]))
+      .forEach(([glyph, label, value, example]) => {
       const item = element('div');
       const term = element('dt');
       term.append(icon(glyph), element('span', '', label));
       item.append(term, element('dd', '', value || (example ? `Sample · ${example}` : pending)));
       find('#project-specifications').append(item);
-    });
+      });
   }
 
   function renderConnectivity() {
@@ -209,6 +215,9 @@
       frame.title = `Map for ${project.name}`;
       frame.loading = 'lazy';
       mapPanel.replaceChildren(frame);
+    } else if (project.address) {
+      mapPanel.querySelector('strong').textContent = project.address;
+      mapPanel.append(element('small', '', 'Exact map location pending verification'));
     } else if (demo) {
       mapPanel.classList.add('project-map--concept');
       mapPanel.querySelector('strong').textContent = 'Conceptual map';
@@ -361,10 +370,18 @@
   const name = project.name;
   const copy = {
     ...project,
-    label: project.isDemo ? 'Demo Project' : demo ? 'Illustrative Project Preview' : 'Featured Project',
+    label: project.isDemo ? 'Demo Project' : demo && !project.specificationItems ? 'Illustrative Project Preview' : 'Featured Project',
     location: project.location || (demo ? `Sample locality · ${demo.location}` : pendingLocation),
   };
   document.title = `${name} | Fractobite Realty`;
+  if (selectedId === 'balaji-5-star-villa') {
+    document.title = 'Balaji 5 Star Villa | 2 BHK Luxury Villas in Bagodara | FractoBite Realty';
+    find('meta[name="description"]').content = 'Explore Balaji 5 Star Villa by J.D. Infrastructure in Bagodara, Gujarat. Discover 2 BHK luxury villas, plot areas of 196–374 sq. yds., project amenities and enquiry details.';
+  }
+  if (selectedId === 'balaji-upvan') {
+    document.title = 'Balaji Upvan | Residential Plots in Bagodara | FractoBite Realty';
+    find('meta[name="description"]').content = 'Explore Balaji Upvan by J.D. Infrastructure in Bagodara, Gujarat. Residential plots ranging from 100 to 600 sq. yds., starting at ₹7 lakh.';
+  }
   document.querySelectorAll('[data-project-text]').forEach((node) => {
     node.textContent = copy[node.dataset.projectText] || pending;
   });
@@ -374,7 +391,12 @@
   if (demo) {
     find('#project-demo-note').hidden = false;
     find('#project-demo-enquiry-note').hidden = false;
-    find('#enquiry-form').dataset.demoProject = '';
+    if (project.specificationItems) {
+      find('#project-demo-note').textContent = 'Project imagery is illustrative.';
+      find('#project-demo-enquiry-note').textContent = 'Existing project imagery is illustrative.';
+    } else {
+      find('#enquiry-form').dataset.demoProject = '';
+    }
   }
 
   find('#enquiry-form').dataset.projectName = name;
