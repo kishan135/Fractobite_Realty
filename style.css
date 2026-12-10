@@ -1664,13 +1664,17 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
   padding-block: var(--mobile-navbar-content-gap, clamp(16px, 1.9vw, 28px)) var(--section-gap);
 }
 .project-unavailable > .button { margin-top: var(--text-gap-medium); }
-.project-hero, .project-overview {
+.project-hero {
   display: grid;
   align-items: start;
   grid-template-columns: minmax(0, 37%) minmax(0, 1fr);
   gap: var(--text-gap-section);
 }
-.project-overview { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: stretch; }
+.project-overview {
+  border-radius: 17px;
+  background: #FFF3EB;
+  padding: clamp(20px, 3vw, 40px);
+}
 .project-section { margin-top: var(--section-gap); }
 .project-breadcrumb {
   display: flex;
@@ -1690,7 +1694,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
 .project-hero .motion-intro > h1 ~ p:not(.project-pin) { margin-top: var(--text-gap-medium); }
 .project-hero .motion-intro > .eyebrow { margin-top: 0; }
 .project-hero-enquire { margin-top: clamp(20px, 3.7vw, 54px); }
-.project-carousel, .project-overview-photo {
+.project-carousel {
   position: relative;
   overflow: hidden;
   border-radius: 17px;
@@ -1731,7 +1735,6 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
 .project-overview .project-heading + p { margin-top: var(--text-gap-medium); }
 .project-note { margin-top: var(--text-gap-small); line-height: var(--detail-line-height); color: #514842; font-size: .78rem; }
 .project-note:empty, .project-icon-grid:empty, #project-connectivity-items:empty { display: none; }
-.project-overview-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .project-icon-grid {
   display: grid;
   gap: var(--project-gap);
@@ -1977,10 +1980,9 @@ html:has(.project-image-dialog[open]) { overflow: hidden; scrollbar-gutter: stab
   #project-gallery-track img { height: clamp(180px, 23vw, 210px); }
 }
 @media (max-width: 767px) {
-  .project-hero, .project-overview, .project-bottom, .project-related-grid { grid-template-columns: minmax(0, 1fr); }
-  .project-hero, .project-overview { gap: var(--text-gap-medium); }
+  .project-hero, .project-bottom, .project-related-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-hero { gap: var(--text-gap-medium); }
   .project-hero-media { --project-hero-inset: 0px; aspect-ratio: 1.65; }
-  .project-overview-photo img { position: static; height: auto; aspect-ratio: 1.92; }
   .project-hero-enquire { margin-top: var(--text-gap-medium); }
   .project-amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }

@@ -135,13 +135,6 @@
     caption.textContent = heroImages.length ? 'Illustrative imagery' : 'Project photos coming soon';
     caption.hidden = heroImages.length > 0 && !heroImages.some((image) => image.illustrative);
 
-    const overview = find('#project-overview-image');
-    setImage(overview, project.overviewImage, '(max-width: 767px) 92vw, 50vw');
-    const overviewCaption = find('#project-overview-caption');
-    overviewCaption.textContent = 'Illustrative image';
-    overviewCaption.hidden = !project.overviewImage?.illustrative;
-    overview.parentElement.hidden = !project.overviewImage;
-
     const gallery = project.gallery ?? [];
     const galleryNote = find('#project-gallery-note');
     galleryNote.textContent = gallery.some((image) => image.illustrative)
