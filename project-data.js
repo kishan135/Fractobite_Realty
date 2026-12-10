@@ -296,8 +296,8 @@ const propertyProjects = (() => {
       address: 'Balaji Upvan Phase-2, Memar, Bagodara–Tarapur Six Lane Highway, Bagodara, Gujarat',
       subtitle: 'Residential Plots | Bagodara, Gujarat',
       price: 'Starting from ₹7 Lakh',
-      description: 'Residential Plots · 100–600 Sq. Yds. · Starting from ₹7 Lakh',
-      overview: "Balaji Upvan is an under-development residential plotting project by J.D. Infrastructure, located at Memar along the Bagodara–Tarapur Six Lane Highway near Bagodara, Gujarat. The project comprises 2,883 plots, with plot areas ranging from 100 to 600 square yards and prices starting from ₹7 lakh. The project information includes a range of lifestyle and recreational amenities, including gardens, a swimming pool, children's play area, sports facilities, restaurant, and community spaces.",
+      description: 'Discover thoughtfully planned residential plots surrounded by open spaces and lifestyle possibilities. A place to envision your future, starting from ₹7 lakh.',
+      overview: "Explore a residential plotting development with spaces for everyday living and recreation. Balaji Upvan brings together flexible plot sizes and a range of proposed lifestyle amenities. Balaji Upvan is an under-development residential plotting project by J.D. Infrastructure, located at Memar along the Bagodara–Tarapur Six Lane Highway near Bagodara, Gujarat. The project comprises 2,883 plots, with plot areas ranging from 100 to 600 square yards and prices starting from ₹7 lakh. The project information includes a range of lifestyle and recreational amenities, including gardens, a swimming pool, children's play area, sports facilities, restaurant, and community spaces.",
       highlights: [['layers', 'Residential Plots'], ['size', '100–600 Sq. Yds.'], ['building', '2,883 Plots'], ['pin', 'Bagodara, Gujarat']],
       amenities: [
         ['leaf', 'Garden'], ['building', 'Mini Theatre'], ['building', 'Library Area'],
