@@ -12,10 +12,10 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
-  <link rel="stylesheet" href="project-details.css?v=project-hero-6">
+  <link rel="stylesheet" href="project-details.css?v=project-arrows-7">
   <script defer src="project-data.js?v=similar-cards-1"></script>
-  <script defer src="project.js?v=similar-cards-1"></script>
-  <script defer src="script.js?v=project-hero-6"></script>
+  <script defer src="project.js?v=project-arrows-7"></script>
+  <script defer src="script.js?v=project-arrows-7"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -83,7 +83,6 @@
         <div class="motion-intro">
           <h1 id="project-title" data-project-text="name"></h1>
           <p class="project-pin"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><strong data-project-text="location"></strong></p>
-          <p class="project-note" id="project-demo-note" hidden>Sample details and imagery are for the client demo.</p>
         </div>
         <a class="button project-hero-enquire" href="#project-enquiry">Enquire Now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
@@ -92,6 +91,8 @@
         <div class="project-carousel" role="region" aria-label="Project image carousel" aria-roledescription="carousel">
           <div class="catalog-hero-images"></div>
           <div class="catalog-carousel-controls" hidden>
+            <button class="project-carousel-arrow project-carousel-arrow--previous" type="button" data-project-step="-1" aria-label="Previous project photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button class="project-carousel-arrow project-carousel-arrow--next" type="button" data-project-step="1" aria-label="Next project photo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
             <div class="catalog-dots" role="group" aria-label="Choose project photo"></div>
           </div>
           <span class="project-image-caption" id="project-hero-caption"></span>

@@ -313,6 +313,9 @@
     });
 
     indicators.forEach((button, index) => button.addEventListener('click', () => show(index)));
+    carousel.querySelectorAll('[data-project-step]').forEach((button) => {
+      button.addEventListener('click', () => show(nextIndex(target, Number(button.dataset.projectStep))));
+    });
     autoplay?.addEventListener('click', () => {
       paused = !paused;
       updateAutoplay();

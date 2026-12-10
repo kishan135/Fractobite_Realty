@@ -32,6 +32,36 @@
 .project-map-link { align-self: end; background: #fff; }
 .project-gallery-link { background: var(--ink); color: #fff; }
 
+.project-carousel .project-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: #151a2680;
+  color: #fff;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.project-carousel-arrow--previous { left: 14px; }
+.project-carousel-arrow--next { right: 14px; }
+.project-carousel .project-carousel-arrow:hover { background: #151a26b3; }
+.project-carousel .project-carousel-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.project-carousel .catalog-dots .catalog-autoplay,
+.project-carousel .catalog-dots button[data-slide]::after { border: 0; }
+@media (max-width: 767px) {
+  .project-carousel .project-carousel-arrow { width: 36px; height: 36px; }
+  .project-carousel-arrow--previous { left: 10px; }
+  .project-carousel-arrow--next { right: 10px; }
+}
+
 .project-information .project-section, .project-detail .project-enquiry {
   margin: 0;
   padding: var(--detail-padding);

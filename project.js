@@ -511,10 +511,8 @@
   find('#project-unavailable').hidden = true;
   find('.project-detail').hidden = false;
   if (demo) {
-    find('#project-demo-note').hidden = false;
     find('#project-demo-enquiry-note').hidden = false;
     if (project.specificationItems) {
-      find('#project-demo-note').textContent = 'Project imagery is illustrative.';
       find('#project-demo-enquiry-note').textContent = 'Existing project imagery is illustrative.';
     } else {
       find('#enquiry-form').dataset.demoProject = '';
