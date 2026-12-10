@@ -227,7 +227,8 @@
       const badge = element('span', 'project-connectivity-icon');
       badge.append(icon(glyph));
       const copy = element('span', 'project-connectivity-copy');
-      copy.append(element('span', '', label), element('strong', '', detail));
+      copy.append(element('span', '', label));
+      if (detail) copy.append(element('strong', '', detail));
       entry.append(badge, copy);
       items.append(entry);
     });
@@ -374,6 +375,14 @@
   if (selectedId === 'balaji-upvan') {
     document.title = 'Balaji Upvan | Residential Plots in Bagodara | FractoBite Realty';
     find('meta[name="description"]').content = 'Explore Balaji Upvan by J.D. Infrastructure in Bagodara, Gujarat. Residential plots ranging from 100 to 600 sq. yds., starting at ₹7 lakh.';
+  }
+  if (selectedId === 'keith-club-resorts') {
+    document.title = 'Keith Club & Resorts | Studios in Sughad, Ahmedabad | FractoBite Realty';
+    find('meta[name="description"]').content = 'Explore Keith Club & Resorts in Sughad, Ahmedabad, featuring a lifestyle concept with creative studios, indoor sports, recreation and social spaces. Enquire with FractoBite Realty.';
+  }
+  if (selectedId === 'aakruti-green') {
+    document.title = 'Aakruti Greens | Residential Plots Near Dholera SIR | FractoBite Realty';
+    find('meta[name="description"]').content = 'Explore Aakruti Greens by J.D. Infraspace at Vataman Chokdi, Ahmedabad. Discover residential plots ranging from 157 to 468+ sq. yds. and proposed lifestyle amenities.';
   }
   document.querySelectorAll('[data-project-text]').forEach((node) => {
     node.textContent = copy[node.dataset.projectText] || pending;

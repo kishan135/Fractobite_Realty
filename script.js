@@ -385,13 +385,18 @@
       imageLink.setAttribute('aria-label', `View Project: ${project.name}`);
       const image = document.createElement('img');
       image.className = 'property-image';
-      image.alt = project.cardImage.alt;
+      image.alt = project.cardImage?.alt || '';
       image.loading = 'lazy';
       image.decoding = 'async';
       image.width = 836;
       image.height = 470;
-      setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 600px, 33vw');
-      imageLink.append(image);
+      if (project.cardImage) {
+        setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 600px, 33vw');
+        imageLink.append(image);
+      } else {
+        imageLink.classList.add('catalog-image-pending');
+        imageLink.textContent = 'Project image pending';
+      }
       const body = document.createElement('div');
       body.className = 'property-card-content property-premium-card__content';
       const title = document.createElement('h3');
@@ -405,7 +410,7 @@
       location.append(document.createTextNode(project.location || 'Location to be confirmed'));
       const note = document.createElement('p');
       note.className = 'property-card-note property-premium-card__badge';
-      note.textContent = 'Illustrative image';
+      note.textContent = project.cardImage ? 'Illustrative image' : 'Project image pending';
       const action = document.createElement('a');
       action.className = 'button property-premium-card__action';
       action.href = url;
@@ -431,9 +436,9 @@
     link.href = projectDetailUrl(id);
     link.setAttribute('aria-label', `View Project: ${project.name}`);
     card.querySelector('h2, h3, h4').textContent = project.name;
-    card.querySelector('[data-card-location]').textContent = project.location
+    card.querySelector('[data-card-location]').textContent = project.cardLocation || project.location
       || (project.isDemo ? 'Location unspecified' : 'Location to be confirmed');
-    card.querySelector('[data-card-type]').textContent = project.propertyType || 'Property type to be confirmed';
+    card.querySelector('[data-card-type]').textContent = project.cardSummary || project.propertyType || 'Property type to be confirmed';
 
     const preferredImage = project.cardImage ?? project.heroImages?.[0];
     const image = !SHOW_DEMO_PROJECT_DETAILS && preferredImage?.illustrative ? undefined : preferredImage;
@@ -615,7 +620,7 @@
       grid.replaceChildren(...matches.slice(start, start + pageSize).map(([id, project], index) => {
         const card = catalogCard(template, id, project, '(max-width: 767px) 560px, (max-width: 1023px) 50vw, 33vw');
         card.querySelector('[data-collection-location]').hidden = !project.location?.trim();
-        card.querySelector('[data-card-type]').hidden = !project.propertyType;
+        card.querySelector('[data-card-type]').hidden = !project.cardSummary && !project.propertyType;
         if (index < (mobile.matches ? 1 : 3)) card.querySelector('img')?.removeAttribute('loading');
         return card;
       }));
