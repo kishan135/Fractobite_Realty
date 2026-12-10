@@ -39,11 +39,15 @@
   const preview = find('#project-image-dialog');
   let previewTrigger;
   preview.addEventListener('close', () => {
+    preview.classList.remove('is-zoomed');
     previewTrigger?.focus({ preventScroll: true });
     previewTrigger = undefined;
   });
   preview.addEventListener('click', (event) => {
     if (event.target === preview) preview.close();
+  });
+  preview.querySelector('img').addEventListener('click', () => {
+    if (mobile.matches) preview.classList.toggle('is-zoomed');
   });
 
   function element(tag, className = '', text = '') {
@@ -236,10 +240,17 @@
       projectDemoDetails[id].category === demo.category) : [];
     const related = (demo ? demoMatches : project.relatedProjectIds ?? []).filter((id) =>
       id !== selectedId && propertyProjects[id]?.name && (demo || !propertyProjects[id].isDemo));
-    if (!related.length) grid.parentElement.hidden = true;
-    related.slice(0, 3).forEach((id) => {
+    const category = project.category ?? demo?.category;
+    const categoryMatches = Object.keys(propertyProjects).filter((id) =>
+      id !== selectedId && propertyProjects[id].name && category
+      && (propertyProjects[id].category ?? projectDemoDetails[id]?.category) === category
+      && (!propertyProjects[id].isDemo || SHOW_DEMO_PROJECT_DETAILS));
+    const mobileRelated = [...new Set([...related.filter((id) => categoryMatches.includes(id)), ...categoryMatches])].slice(0, 3);
+    const desktopRelated = related.slice(0, 3);
+    [...new Set([...desktopRelated, ...mobileRelated])].forEach((id) => {
       const other = propertyProjects[id];
-      const otherDemo = demo ? projectDemoDetails[id] : undefined;
+      const otherDemo = demo || mobileRelated.includes(id) && !desktopRelated.includes(id)
+        ? projectDemoDetails[id] : undefined;
       const card = element('article', 'project-related-card');
       const img = element('img');
       img.loading = 'lazy';
@@ -272,7 +283,57 @@
       heading.append(titleLink);
       body.append(heading, location, type, link);
       card.append(body);
+      card.dataset.desktopRelated = String(desktopRelated.includes(id));
+      card.dataset.mobileRelated = String(mobileRelated.includes(id));
       grid.append(card);
+    });
+    function showRelated() {
+      const key = mobile.matches ? 'mobileRelated' : 'desktopRelated';
+      grid.querySelectorAll(':scope > article:not([data-slide-copy])').forEach((card) => {
+        card.hidden = card.dataset[key] !== 'true';
+      });
+      grid.parentElement.closest('section').hidden = !(mobile.matches ? mobileRelated : desktopRelated).length;
+    }
+    mobile.addEventListener('change', showRelated);
+    showRelated();
+  }
+
+  function initializeGalleryPopup() {
+    const popup = find('#project-gallery-dialog');
+    const content = popup.querySelector('.project-popup-images');
+    const images = [...new Map([...(project.heroImages ?? []), ...(project.gallery ?? [])]
+      .map((image) => [image.src, image])).values()];
+    let trigger;
+    images.forEach((image, index) => {
+      const figure = element('figure');
+      const title = image.title || image.caption || image.alt || `Project Image ${index + 1}`;
+      const img = element('img');
+      img.loading = 'lazy';
+      figure.append(imagePreviewButton('project-gallery-image', img, image, title,
+        `View full-size image: ${title}`, '(max-width: 767px) 92vw, 600px'));
+      const caption = element('figcaption', '', title);
+      if (image.illustrative) caption.append(element('small', '', 'Illustrative image'));
+      figure.append(caption);
+      content.append(figure);
+    });
+    if (!images.length) content.append(element('p', '', find('#project-gallery-note').textContent));
+    popup.querySelector('button').addEventListener('click', () => popup.close());
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) popup.close();
+    });
+    popup.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
+    find('.project-mobile-gallery-link').addEventListener('click', (event) => {
+      if (!mobile.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      trigger = event.currentTarget;
+      popup.showModal();
+      popup.scrollTop = 0;
+    });
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches && popup.open) {
+        if (preview.open) preview.close();
+        popup.close();
+      }
     });
   }
 
@@ -517,8 +578,9 @@
   renderRelated();
   initializeGallery();
   initializeMobileProject(copy.overview);
+  initializeGalleryPopup();
 
-  document.querySelectorAll('.project-gallery-link, .project-mobile-gallery-link').forEach((link) => {
+  document.querySelectorAll('.project-gallery-link').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

@@ -156,6 +156,32 @@
 }
 
 @media (max-width: 767px) {
+  .project-information > .project-gallery { display: none; }
+  .project-gallery-dialog {
+    width: calc(100% - 24px);
+    max-width: 600px;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 15px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 15px;
+    background: var(--detail-card-surface);
+    color: var(--ink);
+  }
+  .project-gallery-dialog::backdrop { background: #17151e88; }
+  html:has(.project-gallery-dialog[open]) { overflow: hidden; overscroll-behavior: none; }
+  .project-gallery-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .project-gallery-dialog-heading h2 { --text-h2: 20px; }
+  .project-gallery-dialog-heading .button { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .project-popup-images { display: grid; gap: 18px; }
+  .project-popup-images figure { margin: 0; min-width: 0; }
+  .project-popup-images img { width: 100%; height: auto; border-radius: 14px; }
+  .project-popup-images figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+  .project-popup-images figcaption small { display: block; margin-top: 4px; }
+  .project-image-dialog.is-zoomed img { width: auto; max-width: none; max-height: none; cursor: zoom-out; }
+  .project-image-dialog img { cursor: zoom-in; touch-action: pan-x pan-y pinch-zoom; }
   .project-detail {
     --detail-gap: 10px;
     --detail-padding: 15px;

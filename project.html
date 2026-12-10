@@ -12,9 +12,9 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
-  <link rel="stylesheet" href="project-details.css?v=project-details-4">
+  <link rel="stylesheet" href="project-details.css?v=project-details-5">
   <script defer src="project-data.js?v=performance-1"></script>
-  <script defer src="project.js?v=project-details-4"></script>
+  <script defer src="project.js?v=project-details-5"></script>
   <script defer src="script.js?v=project-details-4"></script>
 </head>
 <body>
@@ -238,6 +238,13 @@
       <div class="project-related-grid" id="project-related"></div>
     </section>
     <dialog class="project-enquiry-sheet" id="project-enquiry-sheet" aria-labelledby="project-enquiry-title"></dialog>
+    <dialog class="project-gallery-dialog" id="project-gallery-dialog" aria-labelledby="project-popup-gallery-title">
+      <header class="project-gallery-dialog-heading">
+        <h2 id="project-popup-gallery-title">Project Gallery</h2>
+        <button class="button button--outline" type="button" autofocus>Close</button>
+      </header>
+      <div class="project-popup-images"></div>
+    </dialog>
   </div>
 </main>
 
