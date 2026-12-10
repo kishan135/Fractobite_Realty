@@ -34,6 +34,7 @@
   }
 
   const find = (selector) => document.querySelector(selector);
+  const mobile = window.matchMedia('(max-width: 767px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const preview = find('#project-image-dialog');
   let previewTrigger;
@@ -353,6 +354,111 @@
     measure();
   }
 
+  function initializeMobileProject(desktopOverview) {
+    const overview = find('[data-project-text="overview"]');
+    const accordions = [...document.querySelectorAll('.project-accordion')].map((section) => {
+      const heading = section.querySelector('h2');
+      const body = section.querySelector('.project-accordion-body');
+      const title = heading.textContent;
+      const button = element('button', '', title);
+      button.type = 'button';
+      button.dataset.accordionToggle = '';
+      button.setAttribute('aria-controls', body.id);
+      button.append(icon('chevron-right'));
+      return { section, heading, body, title, button };
+    });
+
+    function setExpanded({ section, body, button }, expanded) {
+      section.classList.toggle('is-expanded', expanded);
+      button.setAttribute('aria-expanded', String(expanded));
+      body.inert = mobile.matches && !expanded;
+    }
+
+    accordions.forEach((accordion) => accordion.button.addEventListener('click', () => {
+      const opening = accordion.button.getAttribute('aria-expanded') === 'false';
+      accordions.forEach((entry) => setExpanded(entry, entry === accordion && opening));
+    }));
+
+    const map = find('#project-map');
+    const mapLink = map.querySelector('.project-map-link');
+    const locationButton = find('.project-location-toggle');
+    const locationLink = find('.project-mobile-map-link');
+    const locationMessage = find('#project-location-message');
+    if (mapLink.href && !mapLink.hidden) {
+      locationLink.href = mapLink.href;
+      locationLink.hidden = false;
+      locationButton.hidden = true;
+    } else {
+      const address = project.address && project.address !== copy.location ? project.address : '';
+      const message = (map.querySelector('small') || map.querySelector('strong')).textContent;
+      locationMessage.textContent = [address, message].filter(Boolean).join(' · ');
+      locationButton.addEventListener('click', () => {
+        const opening = locationMessage.hidden;
+        locationMessage.hidden = !opening;
+        locationButton.setAttribute('aria-expanded', String(opening));
+      });
+    }
+
+    const sheet = find('#project-enquiry-sheet');
+    const enquiry = find('#project-enquiry');
+    const enquiryHome = enquiry.parentElement;
+    const opener = find('.project-mobile-enquire');
+    const close = find('.project-enquiry-close');
+    const viewport = window.visualViewport;
+    const form = find('#enquiry-form');
+    const result = find('#enquiry-result');
+
+    function fitSheet() {
+      if (!viewport || !sheet.open) return;
+      const bottom = window.innerHeight - viewport.offsetTop - viewport.height;
+      sheet.style.setProperty('--enquiry-sheet-bottom', `${Math.max(0, bottom)}px`);
+      sheet.style.setProperty('--enquiry-viewport-height', `${viewport.height}px`);
+    }
+
+    opener.addEventListener('click', () => {
+      if (!mobile.matches || sheet.open) return;
+      sheet.append(enquiry);
+      sheet.showModal();
+      sheet.scrollTop = 0;
+      fitSheet();
+      close.focus({ preventScroll: true });
+    });
+    close.addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (event) => {
+      if (event.target === sheet) sheet.close();
+    });
+    sheet.addEventListener('close', () => {
+      if (sheet.open) return;
+      enquiryHome.append(enquiry);
+      if (mobile.matches) opener.focus({ preventScroll: true });
+    });
+    viewport?.addEventListener('resize', fitSheet);
+    viewport?.addEventListener('scroll', fitSheet);
+    form.addEventListener('submit', (event) => {
+      // The existing form already prepared this draft. Editing a field allows a new one.
+      if (!sheet.open || result.hidden) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      find('#enquiry-draft').focus();
+    }, { capture: true });
+
+    function applyLayout() {
+      overview.textContent = mobile.matches ? project.overview : desktopOverview;
+      for (const accordion of accordions) {
+        const { heading, button, title } = accordion;
+        heading.replaceChildren(mobile.matches ? button : title);
+        setExpanded(accordion, false);
+      }
+      if (!mobile.matches && sheet.open) {
+        sheet.close();
+        enquiryHome.append(enquiry);
+      }
+    }
+
+    mobile.addEventListener('change', applyLayout);
+    applyLayout();
+  }
+
   const name = project.name;
   const copy = {
     ...project,
@@ -410,13 +516,16 @@
   renderConnectivity();
   renderRelated();
   initializeGallery();
+  initializeMobileProject(copy.overview);
 
-  find('.project-gallery-link').addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (window.location.hash !== '#project-gallery') history.pushState(null, '', '#project-gallery');
-    find('#project-gallery').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    find('#project-gallery-title').focus({ preventScroll: true });
+  document.querySelectorAll('.project-gallery-link, .project-mobile-gallery-link').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (window.location.hash !== '#project-gallery') history.pushState(null, '', '#project-gallery');
+      find('#project-gallery').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      find('#project-gallery-title').focus({ preventScroll: true });
+    });
   });
 
   find('.project-hero-enquire').addEventListener('click', (event) => {

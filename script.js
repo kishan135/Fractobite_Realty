@@ -218,7 +218,8 @@
     const carousel = document.querySelector('.catalog-hero, .project-carousel');
     if (!carousel) return;
 
-    const interval = carousel.classList.contains('catalog-hero') ? 2500 : 2000;
+    const projectHero = carousel.classList.contains('project-carousel');
+    const projectMobile = projectHero ? window.matchMedia('(max-width: 767px)') : null;
     const photos = [...carousel.querySelectorAll('.catalog-slide')];
     if (photos.length < 2) return;
     const indicators = [...carousel.querySelectorAll('[data-slide]')];
@@ -231,6 +232,7 @@
     let hovering = false;
     let visible = false;
     let touchStart;
+    let pageActive = true;
 
     function prepare(index, automatic) {
       const photo = photos[index];
@@ -247,11 +249,12 @@
       return (index + step + photos.length) % photos.length;
     }
 
-    const canAutoplay = () => visible && !paused && !hovering && !touchStart &&
+    const canAutoplay = () => pageActive && visible && !paused && !hovering && !touchStart &&
       !carousel.matches(':focus-within') && !document.hidden && !reducedMotion.matches;
 
     function schedule() {
       clearTimeout(timer);
+      const interval = !projectHero || projectMobile.matches ? 2500 : 2000;
       if (canAutoplay()) timer = setTimeout(() => show(nextIndex(target), true), interval);
     }
 
@@ -344,9 +347,21 @@
     });
 
     reducedMotion.addEventListener('change', updateAutoplay);
+    projectMobile?.addEventListener('change', schedule);
     document.addEventListener('visibilitychange', schedule);
-    window.addEventListener('pagehide', () => clearTimeout(timer));
-    window.addEventListener('pageshow', schedule);
+    window.addEventListener('pagehide', () => {
+      if (projectMobile?.matches) {
+        pageActive = false;
+        requestId += 1;
+        target = current;
+        touchStart = undefined;
+      }
+      clearTimeout(timer);
+    });
+    window.addEventListener('pageshow', () => {
+      pageActive = true;
+      schedule();
+    });
     observeCarouselVisibility(carousel.querySelector('.catalog-hero-images'), (inView) => {
       visible = inView;
       schedule();
@@ -654,12 +669,13 @@
   }
 
   function initializeMobilePropertySliders() {
-    const tracks = document.querySelectorAll('.property-page :is(.property-directory, .offer-grid), .dholera-page #dholera-listings');
+    const tracks = document.querySelectorAll('.property-page :is(.property-directory, .offer-grid), .dholera-page #dholera-listings, .project-similar #project-related');
     if (!tracks.length || !('IntersectionObserver' in window)) return;
 
     const mobile = window.matchMedia('(max-width: 767px)');
 
     tracks.forEach((track, index) => {
+      if (track.id === 'project-related' && track.childElementCount < 2) return;
       const isDholera = Boolean(track.closest('.dholera-page'));
       const config = { interval: isDholera ? 1000 : 3000, transitionDuration: isDholera ? 400 : 450 };
       const slider = document.createElement('div');
@@ -1080,6 +1096,8 @@
     function open(field) {
       if (field.select.disabled) return;
       close();
+      const listParent = field.select.closest('.project-enquiry-sheet[open]') || document.body;
+      if (list.parentElement !== listParent) listParent.append(list);
       sync(field);
       openField = field;
       activeIndex = -1;

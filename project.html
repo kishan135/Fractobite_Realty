@@ -12,10 +12,10 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
-  <link rel="stylesheet" href="project-details.css?v=project-details-3">
+  <link rel="stylesheet" href="project-details.css?v=project-details-4">
   <script defer src="project-data.js?v=performance-1"></script>
-  <script defer src="project.js?v=project-details-2"></script>
-  <script defer src="script.js?v=project-details-2"></script>
+  <script defer src="project.js?v=project-details-4"></script>
+  <script defer src="script.js?v=project-details-4"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,6 +23,7 @@
   <symbol id="icon-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
   <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></symbol>
   <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></symbol>
+  <symbol id="icon-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 3 3 4-5 6 6"/></symbol>
   <symbol id="icon-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 6 6"/></symbol>
   <symbol id="icon-home" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 9v12h14V9m-9 12v-8h4v8"/></symbol>
   <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M2 21h20M4 21v-6h4v6m2 0V9h4v12m2 0V3h4v18"/></symbol>
@@ -114,6 +115,14 @@
         </div>
       </div>
       </div>
+      <div class="project-mobile-media">
+        <div class="project-mobile-actions">
+          <button type="button" class="project-location-toggle" aria-expanded="false" aria-controls="project-location-message"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> View Location</button>
+          <a class="project-mobile-map-link" hidden><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> View Location</a>
+          <a class="project-mobile-gallery-link" href="#project-gallery"><svg class="icon" aria-hidden="true"><use href="#icon-gallery"/></svg> View Gallery</a>
+        </div>
+        <p class="project-location-message" id="project-location-message" role="status" hidden></p>
+      </div>
     </section>
 
     <div class="project-main-row project-section">
@@ -128,26 +137,36 @@
     </section>
 
     <div class="project-facts-row">
-    <section class="project-specifications project-section" aria-labelledby="project-specs-title">
+    <section class="project-specifications project-section project-accordion" aria-labelledby="project-specs-title">
       <header class="project-heading">
         <h2 id="project-specs-title">Project Details</h2>
       </header>
-      <dl class="project-spec-grid" id="project-specifications"></dl>
+      <div class="project-accordion-body" id="project-specs-content">
+        <div class="project-accordion-content"><dl class="project-spec-grid" id="project-specifications"></dl></div>
+      </div>
     </section>
 
-    <section class="project-amenities-panel project-section" aria-labelledby="project-amenities-title">
+    <section class="project-amenities-panel project-section project-accordion" aria-labelledby="project-amenities-title">
       <header class="project-heading">
         <h2 id="project-amenities-title">Amenities</h2>
       </header>
-      <p class="project-note" id="project-amenities-note"></p>
-      <ul class="project-amenities project-icon-grid" id="project-amenities" aria-describedby="project-amenities-note"></ul>
+      <div class="project-accordion-body" id="project-amenities-content">
+        <div class="project-accordion-content">
+          <p class="project-note" id="project-amenities-note"></p>
+          <ul class="project-amenities project-icon-grid" id="project-amenities" aria-describedby="project-amenities-note"></ul>
+        </div>
+      </div>
     </section>
     </div>
 
-    <section class="project-connectivity project-section" aria-labelledby="project-connectivity-title">
+    <section class="project-connectivity project-section project-accordion" aria-labelledby="project-connectivity-title">
       <header class="project-heading"><h2 id="project-connectivity-title">Key Connectivity</h2></header>
-      <p id="project-connectivity-note">Nearby landmarks and travel details are to be confirmed.</p>
-      <ul id="project-connectivity-items"></ul>
+      <div class="project-accordion-body" id="project-connectivity-content">
+        <div class="project-accordion-content">
+          <p id="project-connectivity-note">Nearby landmarks and travel details are to be confirmed.</p>
+          <ul id="project-connectivity-items"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="project-gallery project-section" id="project-gallery" aria-labelledby="project-gallery-title">
@@ -163,11 +182,13 @@
       <div class="project-gallery-dots" role="group" aria-label="Gallery pages"></div>
     </section>
 
+    <button class="button project-mobile-enquire" type="button" aria-haspopup="dialog" aria-controls="project-enquiry-sheet">Enquire Now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
     </div>
 
       <section class="project-enquiry" id="project-enquiry" aria-labelledby="project-enquiry-title">
       <header class="project-heading">
         <h2 id="project-enquiry-title">Enquire Now</h2>
+        <button class="project-enquiry-close" type="button" aria-label="Close enquiry">×</button>
         <p class="project-note" id="project-demo-enquiry-note" hidden>This form prepares an enquiry draft about the illustrative preview.</p>
       </header>
         <form class="enquiry-form" id="enquiry-form" hidden>
@@ -216,6 +237,7 @@
       </header>
       <div class="project-related-grid" id="project-related"></div>
     </section>
+    <dialog class="project-enquiry-sheet" id="project-enquiry-sheet" aria-labelledby="project-enquiry-title"></dialog>
   </div>
 </main>
 

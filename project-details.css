@@ -117,6 +117,9 @@
 .project-similar > .project-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .project-view-all { color: var(--brand-orange); font-weight: 600; white-space: nowrap; }
 
+.project-detail :is(.project-mobile-media, .project-mobile-enquire, .project-enquiry-close) { display: none; }
+.project-accordion-body, .project-accordion-content { display: contents; }
+
 @media (min-width: 1024px) {
   .project-hero-copy {
     display: grid;
@@ -150,4 +153,157 @@
 @media (max-width: 600px) {
   .project-facts-row { grid-template-columns: minmax(0, 1fr); }
   .project-detail #project-connectivity-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .project-detail {
+    --detail-gap: 10px;
+    --detail-padding: 15px;
+  }
+
+  .project-hero-copy, .project-breadcrumb { margin-bottom: 12px; }
+  .project-breadcrumb { font-size: .8125rem; }
+  .project-page .project-hero .eyebrow { margin-bottom: 4px; }
+  .project-detail .project-hero h1 { font-size: clamp(1.5rem, 6.7vw, 1.75rem); line-height: 1.15; }
+  .project-hero .project-pin { margin-top: 6px; font-size: .875rem; }
+  .project-detail .project-hero-enquire,
+  .project-detail .project-media-side,
+  .project-main-row > .project-enquiry { display: none; }
+
+  .project-detail .project-hero-media {
+    width: 100%;
+    min-height: 220px;
+    max-height: 260px;
+    aspect-ratio: 4 / 3;
+  }
+  .project-detail .project-carousel { border-radius: 15px; }
+  .project-detail .project-mobile-media { display: block; margin-top: var(--detail-gap); }
+  .project-mobile-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .project-mobile-actions > :is(a, button) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 6px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--detail-card-surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+    font-weight: var(--weight-semibold);
+    text-align: center;
+  }
+  .project-mobile-actions .icon { flex: none; font-size: 1.125rem; color: var(--brand-orange); }
+  .project-location-message {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: var(--detail-card-surface);
+    font-size: .8125rem;
+  }
+
+  .project-facts-row { grid-template-columns: minmax(0, 1fr); }
+  .project-detail .project-heading h2 {
+    --text-h2: 1.1875rem;
+    padding-inline-start: 0;
+    line-height: 1.25;
+  }
+  .project-detail .project-heading h2::before { content: none; }
+  .project-detail .project-overview .project-heading + p {
+    margin-top: 8px;
+    font-size: .875rem;
+    line-height: 1.6;
+  }
+  .project-detail .project-accordion { padding: 0; overflow: hidden; }
+  .project-detail .project-accordion [data-accordion-toggle] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px var(--detail-padding);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.125rem;
+    text-align: start;
+  }
+  .project-accordion [data-accordion-toggle]:focus-visible { outline-offset: -3px; }
+  .project-accordion [data-accordion-toggle] .icon { flex: none; color: var(--brand-orange); rotate: 90deg; }
+  .project-accordion.is-expanded [data-accordion-toggle] .icon { rotate: -90deg; }
+  .project-accordion-body { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+  .project-accordion.is-expanded .project-accordion-body { grid-template-rows: 1fr; visibility: visible; }
+  .project-accordion-content { display: block; min-height: 0; margin-inline: var(--detail-padding); overflow: hidden; }
+  .project-accordion-content > :first-child:not(:empty) { margin-top: 0; }
+  .project-accordion-content > :last-child { margin-bottom: var(--detail-padding); }
+  .project-detail .project-amenities,
+  .project-detail #project-connectivity-items { grid-template-columns: minmax(0, 1fr); }
+
+  .project-detail .project-gallery-layout { margin-top: 8px; }
+  .project-detail #project-gallery-track { --gallery-cards: 2; --gallery-gap: 8px; }
+  .project-detail #project-gallery-track img { aspect-ratio: 4 / 3; }
+  .project-gallery .project-note:not(:empty) { margin-top: 8px; }
+
+  .project-detail .project-mobile-enquire {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 13px;
+    font-size: 1rem;
+  }
+  .project-enquiry-sheet {
+    position: fixed;
+    inset: auto 0 var(--enquiry-sheet-bottom, 0px);
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(var(--enquiry-viewport-height, 100dvh) - 12px);
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--detail-card-surface);
+    color: var(--ink);
+  }
+  .project-enquiry-sheet::backdrop { background: #17151e88; }
+  html:has(.project-enquiry-sheet[open]) { overflow: hidden; overscroll-behavior: none; }
+  .project-enquiry-sheet .project-heading { position: relative; display: grid; align-content: center; min-height: 44px; padding-inline-end: 48px; }
+  .project-enquiry-sheet .project-enquiry-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .project-enquiry-sheet .project-enquiry :is(input, textarea, select, .dropdown-control) { font-size: 1rem; }
+
+  .project-similar .is-mobile-slider .property-slider-viewport { width: 100%; margin: 0; padding: 0; }
+  .project-similar .is-mobile-slider .project-related-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--slide-gap);
+    transform: translateX(calc(var(--slide-position) * (-100% - var(--slide-gap)) + var(--swipe-offset, 0px)));
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .project-accordion-body { transition: grid-template-rows 220ms ease, visibility 0s 220ms; }
+  .project-accordion.is-expanded .project-accordion-body { transition-delay: 0s; }
+  .project-accordion [data-accordion-toggle] .icon { transition: rotate 220ms ease; }
 }
