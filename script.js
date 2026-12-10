@@ -970,6 +970,8 @@
         body.unshift(`Project: ${projectName}`);
         if ('demoProject' in form.dataset) body.push('Context: Illustrative project preview');
         if (fields.requirement.value) body.push(`Requirement: ${fields.requirement.value}`);
+        if (fields.type?.value) body.push(`Property type: ${fields.type.selectedOptions[0].textContent.trim()}`);
+        if (fields.location?.value) body.push(`Preferred location: ${fields.location.value}`);
       } else {
         body.push(
           `Property type: ${fields.type.selectedOptions[0].textContent.trim()}`,

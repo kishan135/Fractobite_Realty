@@ -12,9 +12,10 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
+  <link rel="stylesheet" href="project-details.css">
   <script defer src="project-data.js?v=performance-1"></script>
-  <script defer src="project.js?v=performance-1"></script>
-  <script defer src="script.js?v=performance-1"></script>
+  <script defer src="project.js?v=project-details-2"></script>
+  <script defer src="script.js?v=project-details-2"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -81,7 +82,7 @@
         <nav class="project-breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a><span aria-hidden="true">›</span>
           <a href="properties.html">Properties</a><span aria-hidden="true">›</span>
-          <span aria-current="page" data-project-text="name"></span>
+          <span aria-current="page">Project Details</span>
         </nav>
         <div class="motion-intro">
           <p class="eyebrow" data-project-text="label"></p>
@@ -92,6 +93,7 @@
         </div>
         <a class="button project-hero-enquire" href="#project-enquiry">Enquire Now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
+      <div class="project-media-row">
       <div class="project-hero-media">
         <div class="project-carousel" role="region" aria-label="Project image carousel" aria-roledescription="carousel">
           <div class="catalog-hero-images"></div>
@@ -101,41 +103,57 @@
           <span class="project-image-caption" id="project-hero-caption"></span>
         </div>
       </div>
-    </section>
-
-    <section class="project-overview project-section" aria-labelledby="project-overview-title">
-      <div>
-        <header class="project-heading">
-          <p class="eyebrow">About the Project</p>
-          <h2 id="project-overview-title">Project Overview</h2>
-        </header>
-        <p data-project-text="overview"></p>
-        <p class="project-note" id="project-highlights-note"></p>
-        <ul class="project-highlights project-icon-grid" id="project-highlights" aria-describedby="project-highlights-note"></ul>
+      <div class="project-media-side">
+        <div class="project-map" id="project-map">
+          <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <strong>Location details coming soon</strong>
+          <a class="button button--outline project-map-link" hidden>View Location</a>
+        </div>
+        <div class="project-gallery-preview">
+          <img alt="" hidden width="640" height="300" decoding="async">
+          <a class="button project-gallery-link" href="#project-gallery">View Gallery</a>
+        </div>
+      </div>
       </div>
     </section>
 
+    <div class="project-main-row project-section">
+    <div class="project-information">
+    <section class="project-overview project-section" aria-labelledby="project-overview-title">
+      <div>
+        <header class="project-heading">
+          <h2 id="project-overview-title">About the Project</h2>
+        </header>
+        <p data-project-text="overview"></p>
+      </div>
+    </section>
+
+    <div class="project-facts-row">
     <section class="project-specifications project-section" aria-labelledby="project-specs-title">
       <header class="project-heading">
-        <p class="eyebrow">Key Details</p>
-        <h2 id="project-specs-title">Project Specifications</h2>
+        <h2 id="project-specs-title">Project Details</h2>
       </header>
       <dl class="project-spec-grid" id="project-specifications"></dl>
     </section>
 
-    <section class="project-section" aria-labelledby="project-amenities-title">
+    <section class="project-amenities-panel project-section" aria-labelledby="project-amenities-title">
       <header class="project-heading">
-        <p class="eyebrow">Amenities</p>
-        <h2 id="project-amenities-title">Amenities &amp; Features</h2>
+        <h2 id="project-amenities-title">Amenities</h2>
       </header>
       <p class="project-note" id="project-amenities-note"></p>
       <ul class="project-amenities project-icon-grid" id="project-amenities" aria-describedby="project-amenities-note"></ul>
     </section>
+    </div>
 
-    <section class="project-gallery project-section" aria-labelledby="project-gallery-title">
+    <section class="project-connectivity project-section" aria-labelledby="project-connectivity-title">
+      <header class="project-heading"><h2 id="project-connectivity-title">Key Connectivity</h2></header>
+      <p id="project-connectivity-note">Nearby landmarks and travel details are to be confirmed.</p>
+      <ul id="project-connectivity-items"></ul>
+    </section>
+
+    <section class="project-gallery project-section" id="project-gallery" aria-labelledby="project-gallery-title">
       <header class="project-heading">
-        <p class="eyebrow">Gallery</p>
-        <h2 id="project-gallery-title">Photo Gallery</h2>
+        <h2 id="project-gallery-title" tabindex="-1">Gallery</h2>
       </header>
       <p class="project-note" id="project-gallery-note"></p>
       <div class="project-gallery-layout">
@@ -146,29 +164,11 @@
       <div class="project-gallery-dots" role="group" aria-label="Gallery pages"></div>
     </section>
 
-    <div class="project-bottom project-section">
-      <section class="project-location" aria-labelledby="project-location-title">
-      <header class="project-heading">
-        <p class="eyebrow">Location</p>
-        <h2 id="project-location-title">Location &amp; Connectivity</h2>
-      </header>
-        <div class="project-location-grid">
-          <div class="project-map" id="project-map">
-            <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
-            <strong>Location details coming soon</strong>
-          </div>
-          <div class="project-connectivity">
-            <h3>Key Connectivity</h3>
-            <p id="project-connectivity-note">Nearby landmarks and travel details are to be confirmed.</p>
-            <ul id="project-connectivity-items"></ul>
-          </div>
-        </div>
-      </section>
+    </div>
 
       <section class="project-enquiry" id="project-enquiry" aria-labelledby="project-enquiry-title">
       <header class="project-heading">
-        <p class="eyebrow">Project Enquiry</p>
-        <h2 id="project-enquiry-title">Get Project Details</h2>
+        <h2 id="project-enquiry-title">Enquire Now</h2>
         <p class="project-note" id="project-demo-enquiry-note" hidden>This form prepares an enquiry draft about the illustrative preview.</p>
       </header>
         <form class="enquiry-form" id="enquiry-form" hidden>
@@ -189,10 +189,18 @@
             <span class="dropdown"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><select name="requirement" aria-label="Select Requirement"><option value="">Select Requirement</option><option>Project information</option><option>Site visit</option><option>Investment enquiry</option></select></span>
           </label>
           <label>
-            <span class="project-form-label">Your Message</span>
-            <span class="contact-field"><svg class="icon" aria-hidden="true"><use href="#icon-document"/></svg><textarea name="requirements" rows="3" maxlength="1500" placeholder="Your Message"></textarea></span>
+            <span class="project-form-label">Property Type</span>
+            <span class="dropdown"><select name="type" aria-label="Property Type"><option value="">Property Type</option><option value="Plot">Plots &amp; Land</option><option value="Villa">Villas &amp; Luxury Homes</option><option value="Studio">Studios</option><option value="Residential">Residential Homes</option></select></span>
           </label>
-          <button class="button" type="submit">Enquire Now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          <label>
+            <span class="project-form-label">Preferred Location</span>
+            <span class="dropdown"><select name="location" aria-label="Preferred Location"><option value="">Preferred Location</option><option>Ahmedabad</option><option>Dholera</option><option>GIFT City</option><option>Gandhinagar</option><option>Surat</option><option>Vadodara</option><option>Across Gujarat</option></select></span>
+          </label>
+          <label>
+            <span class="project-form-label">Your Requirements</span>
+            <span class="contact-field"><textarea name="requirements" rows="3" maxlength="1500" placeholder="Your Requirements"></textarea></span>
+          </label>
+          <button class="button" type="submit">Submit Enquiry</button>
         </form>
         <div class="enquiry-result" id="enquiry-result" hidden>
           <p role="status" id="enquiry-status"></p>
@@ -204,8 +212,8 @@
 
     <section class="project-similar project-section" aria-labelledby="project-related-title">
       <header class="project-heading">
-        <p class="eyebrow">Similar Projects</p>
         <h2 id="project-related-title">Explore Similar Properties</h2>
+        <a class="project-view-all" href="properties.html">View All <span aria-hidden="true">→</span></a>
       </header>
       <div class="project-related-grid" id="project-related"></div>
     </section>

@@ -90,14 +90,6 @@
     return trigger;
   }
 
-  function appendIconItems(container, items) {
-    items.forEach(([glyph, label]) => {
-      const item = element('li');
-      item.append(icon(glyph), element('strong', '', label));
-      container.append(item);
-    });
-  }
-
   function renderImageSet() {
     const carousel = find('.project-carousel');
     const images = carousel.querySelector('.catalog-hero-images');
@@ -136,6 +128,11 @@
     caption.hidden = heroImages.length > 0 && !heroImages.some((image) => image.illustrative);
 
     const gallery = project.gallery ?? [];
+    if (gallery.length) {
+      const previewImage = find('.project-gallery-preview img');
+      setImage(previewImage, gallery[0], '(min-width: 1024px) 28vw, 48vw');
+      previewImage.hidden = false;
+    }
     const galleryNote = find('#project-gallery-note');
     galleryNote.textContent = gallery.some((image) => image.illustrative)
       ? 'Illustrative images for the client demo.'
@@ -162,13 +159,8 @@
   }
 
   function renderSpecifications() {
-    const overviewItems = project.highlights ?? demo?.highlights ?? [];
     const amenities = project.amenities ?? demo?.amenities ?? [];
-    appendIconItems(find('#project-highlights'), overviewItems);
-    appendIconItems(find('#project-amenities'), amenities);
-    find('#project-highlights-note').textContent = demo && !project.highlights
-      ? 'Illustrative project features.'
-      : overviewItems.length ? '' : 'Project features are to be confirmed.';
+    find('#project-amenities').append(...amenities.map(([, label]) => element('li', '', label)));
     find('#project-amenities-note').textContent = demo && !project.amenities
       ? 'Illustrative amenities.'
       : amenities.length ? '' : 'Amenities for this project are to be confirmed.';
@@ -181,13 +173,13 @@
       ['building', 'Project Status', actual?.status, sample?.status],
       ['calendar', 'Possession', actual?.possession, sample?.possession],
     ];
-    specs.filter(([,, value]) => !project.specificationItems || Boolean(value))
+    specs.filter(([,, value, example]) => value || (!project.specificationItems && example))
       .concat((project.specificationItems ?? []).map(([glyph, label, value]) => [glyph, label, value]))
       .forEach(([glyph, label, value, example]) => {
       const item = element('div');
       const term = element('dt');
-      term.append(icon(glyph), element('span', '', label));
-      item.append(term, element('dd', '', value || (example ? `Sample · ${example}` : pending)));
+      term.textContent = label;
+      item.append(term, element('dd', '', value || `Sample · ${example}`));
       find('#project-specifications').append(item);
       });
   }
@@ -207,12 +199,14 @@
       frame.src = `https://www.openstreetmap.org/export/embed.html?${query}`;
       frame.title = `Map for ${project.name}`;
       frame.loading = 'lazy';
-      mapPanel.replaceChildren(frame);
+      const link = mapPanel.querySelector('.project-map-link');
+      link.href = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=16/${latitude}/${longitude}`;
+      link.hidden = false;
+      mapPanel.replaceChildren(frame, link);
     } else if (project.address) {
       mapPanel.querySelector('strong').textContent = project.address;
       mapPanel.append(element('small', '', 'Exact map location pending verification'));
     } else if (demo) {
-      mapPanel.classList.add('project-map--concept');
       mapPanel.querySelector('strong').textContent = 'Conceptual map';
       mapPanel.append(
         element('span', '', demo.location),
@@ -222,14 +216,12 @@
     const connections = project.connectivity ?? demo?.connectivity ?? [];
     if (!connections.length) return;
     const items = find('#project-connectivity-items');
-    connections.forEach(({ label, detail, glyph = 'pin' }) => {
+    connections.forEach(({ label, detail }) => {
       const entry = element('li');
-      const badge = element('span', 'project-connectivity-icon');
-      badge.append(icon(glyph));
       const copy = element('span', 'project-connectivity-copy');
       copy.append(element('span', '', label));
       if (detail) copy.append(element('strong', '', detail));
-      entry.append(badge, copy);
+      entry.append(copy);
       items.append(entry);
     });
     const note = find('#project-connectivity-note');
@@ -367,6 +359,18 @@
     label: project.isDemo ? 'Demo Project' : demo && !project.specificationItems ? 'Illustrative Project Preview' : 'Featured Project',
     location: project.location || (demo ? `Sample locality · ${demo.location}` : pendingLocation),
   };
+  // Keep the introduction compact while leaving the full description in the project data.
+  if (typeof Intl.Segmenter === 'function') {
+    const sentences = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(copy.overview);
+    let introduction = '';
+    for (const { segment } of sentences) {
+      const next = introduction + segment;
+      if (introduction && next.trim().split(/\s+/).length > 60) break;
+      introduction = next;
+      if (introduction.trim().split(/\s+/).length >= 40) break;
+    }
+    copy.overview = introduction.trim() || copy.overview;
+  }
   document.title = `${name} | Fractobite Realty`;
   if (selectedId === 'balaji-5-star-villa') {
     document.title = 'Balaji 5 Star Villa | 2 BHK Luxury Villas in Bagodara | FractoBite Realty';
@@ -406,6 +410,14 @@
   renderConnectivity();
   renderRelated();
   initializeGallery();
+
+  find('.project-gallery-link').addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.hash !== '#project-gallery') history.pushState(null, '', '#project-gallery');
+    find('#project-gallery').scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    find('#project-gallery-title').focus({ preventScroll: true });
+  });
 
   find('.project-hero-enquire').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
