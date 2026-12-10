@@ -236,68 +236,17 @@
 
   function renderRelated() {
     const grid = find('#project-related');
-    const demoMatches = demo ? Object.keys(projectDemoDetails).filter((id) =>
-      projectDemoDetails[id].category === demo.category) : [];
-    const related = (demo ? demoMatches : project.relatedProjectIds ?? []).filter((id) =>
-      id !== selectedId && propertyProjects[id]?.name && (demo || !propertyProjects[id].isDemo));
     const category = project.category ?? demo?.category;
-    const categoryMatches = Object.keys(propertyProjects).filter((id) =>
-      id !== selectedId && propertyProjects[id].name && category
-      && (propertyProjects[id].category ?? projectDemoDetails[id]?.category) === category
-      && (!propertyProjects[id].isDemo || SHOW_DEMO_PROJECT_DETAILS));
-    const mobileRelated = [...new Set([...related.filter((id) => categoryMatches.includes(id)), ...categoryMatches])].slice(0, 3);
-    const desktopRelated = related.slice(0, 3);
-    [...new Set([...desktopRelated, ...mobileRelated])].forEach((id) => {
-      const other = propertyProjects[id];
-      const otherDemo = demo || mobileRelated.includes(id) && !desktopRelated.includes(id)
-        ? projectDemoDetails[id] : undefined;
-      const card = element('article', 'project-related-card');
-      const img = element('img');
-      img.loading = 'lazy';
-      img.width = 480;
-      img.height = 200;
-      const image = other.heroImages?.find((photo) => !photo.illustrative) ?? otherDemo?.heroImages[0];
-      if (image) {
-        const figure = element('figure');
-        figure.append(imagePreviewButton('project-related-preview', img, image,
-          other.name, `Preview image of ${other.name}`, '(max-width: 767px) 92vw, 33vw'));
-        if (image.illustrative) {
-          const label = other.isDemo ? 'Demo project · Illustrative image' : 'Illustrative image';
-          figure.append(element('figcaption', 'project-image-caption', label));
-        }
-        card.append(figure);
-      }
-      const body = element('div');
-      const location = element('p', 'project-pin');
-      location.append(icon('pin'), element('span', '', other.location
-        || (otherDemo ? `Sample locality · ${otherDemo.location}` : pendingLocation)));
-      const type = element('p', '', (other.isDemo ? undefined : other.propertyType)
-        || (otherDemo ? `Sample · ${otherDemo.propertyType}` : 'Property type to be confirmed'));
-      const link = element('a', 'button project-related-action', 'View Project ');
-      link.href = projectDetailUrl(id);
-      link.setAttribute('aria-label', `View Project: ${other.name}`);
-      link.append(icon('arrow'));
-      const heading = element('h3');
-      const titleLink = element('a', '', other.name);
-      titleLink.href = link.href;
-      heading.append(titleLink);
-      body.append(heading, location, type, link);
-      card.append(body);
-      card.dataset.desktopRelated = String(desktopRelated.includes(id));
-      card.dataset.mobileRelated = String(mobileRelated.includes(id));
+    const candidates = Object.entries(propertyProjects).filter(([id, other]) =>
+      id !== selectedId && other.name && other.category && !other.isDemo);
+    candidates.sort(([, a], [, b]) => Number(b.category === category) - Number(a.category === category));
+    candidates.slice(0, 3).forEach(([id, other]) => {
+      const card = catalogCard(find('#similar-card-template'), id, other);
+      card.querySelector('[data-card-type]').textContent = { plots: 'Plots & Land', villas: 'Luxury Villas', studios: 'Studios' }[other.category] || other.propertyType;
       grid.append(card);
     });
-    function showRelated() {
-      const key = mobile.matches ? 'mobileRelated' : 'desktopRelated';
-      grid.querySelectorAll(':scope > article:not([data-slide-copy])').forEach((card) => {
-        card.hidden = card.dataset[key] !== 'true';
-      });
-      grid.parentElement.closest('section').hidden = !(mobile.matches ? mobileRelated : desktopRelated).length;
-    }
-    mobile.addEventListener('change', showRelated);
-    showRelated();
+    grid.closest('section').hidden = !grid.childElementCount;
   }
-
   function initializeGalleryPopup() {
     const popup = find('#project-gallery-dialog');
     const content = popup.querySelector('.project-popup-images');

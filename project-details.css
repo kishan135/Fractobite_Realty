@@ -20,7 +20,7 @@
 .project-main-row { align-items: start; margin-top: var(--detail-gap); }
 .project-facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-media-side { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(min-content, 1fr) minmax(0, 1fr); }
-.project-detail .project-hero-media { --project-hero-inset: 0px; aspect-ratio: 3.5; min-height: 255px; }
+.project-detail .project-hero-media { --project-hero-inset: 0px; width: 100%; min-width: 0; height: clamp(420px, 30vw, 460px); aspect-ratio: 2.2; }
 .project-media-side > * { position: relative; min-height: 0; border-radius: 15px; overflow: hidden; }
 .project-media-side .project-map { padding: 10px; background: var(--project-surface); font-size: .8rem; gap: 4px; }
 .project-media-side .project-map small { font-size: inherit; }
@@ -127,7 +127,6 @@
     align-items: center;
     column-gap: var(--detail-gap);
   }
-  .project-breadcrumb { grid-column: 1 / -1; }
   .project-detail .project-hero h1 { font-size: clamp(2.25rem, 3vw, 2.625rem); }
   .project-detail .project-hero-enquire { margin-top: 0; }
   /* Let the hero set the row height even when the location text wraps. */
@@ -148,7 +147,7 @@
 @media (max-width: 1023px) {
   .project-media-row, .project-main-row { grid-template-columns: minmax(0, 1fr); }
   .project-media-side { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(125px, auto); }
-  .project-detail .project-hero-media { aspect-ratio: 2.4; min-height: 0; }
+  .project-detail .project-hero-media { height: auto; aspect-ratio: 2.4; min-height: 0; }
 }
 @media (max-width: 600px) {
   .project-facts-row { grid-template-columns: minmax(0, 1fr); }
@@ -198,8 +197,8 @@
 
   .project-detail .project-hero-media {
     width: 100%;
-    min-height: 220px;
-    max-height: 260px;
+    min-height: 0;
+    max-height: none;
     aspect-ratio: 4 / 3;
   }
   .project-detail .project-carousel { border-radius: 15px; }

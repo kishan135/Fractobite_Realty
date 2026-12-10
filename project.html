@@ -12,10 +12,10 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
-  <link rel="stylesheet" href="project-details.css?v=project-details-5">
-  <script defer src="project-data.js?v=performance-1"></script>
-  <script defer src="project.js?v=project-details-5"></script>
-  <script defer src="script.js?v=project-details-4"></script>
+  <link rel="stylesheet" href="project-details.css?v=project-hero-6">
+  <script defer src="project-data.js?v=similar-cards-1"></script>
+  <script defer src="project.js?v=similar-cards-1"></script>
+  <script defer src="script.js?v=project-hero-6"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -80,16 +80,10 @@
   <div class="container project-detail" hidden>
     <section class="project-hero" aria-labelledby="project-title">
       <div class="project-hero-copy">
-        <nav class="project-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span aria-hidden="true">›</span>
-          <a href="properties.html">Properties</a><span aria-hidden="true">›</span>
-          <span aria-current="page">Project Details</span>
-        </nav>
         <div class="motion-intro">
-          <p class="eyebrow" data-project-text="label"></p>
           <h1 id="project-title" data-project-text="name"></h1>
-          <p class="project-note" id="project-demo-note" hidden>Sample details and imagery are for the client demo.</p>
           <p class="project-pin"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg><strong data-project-text="location"></strong></p>
+          <p class="project-note" id="project-demo-note" hidden>Sample details and imagery are for the client demo.</p>
         </div>
         <a class="button project-hero-enquire" href="#project-enquiry">Enquire Now <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </div>
@@ -236,6 +230,22 @@
         <a class="project-view-all" href="properties.html">View All <span aria-hidden="true">→</span></a>
       </header>
       <div class="project-related-grid" id="project-related"></div>
+      <template id="similar-card-template">
+        <article class="directory-card featured-project property-premium-card">
+          <a class="catalog-project-link">
+            <div class="featured-project-image property-premium-card__media">
+              <img alt="" loading="lazy" decoding="async" width="836" height="470">
+              <span data-card-image-note hidden></span>
+            </div>
+            <div class="directory-card-body property-premium-card__content">
+              <h3></h3>
+              <p class="featured-project-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg> <span data-card-location></span></p>
+              <p class="featured-project-type" data-card-type></p>
+              <span class="button property-premium-card__action">View Project</span>
+            </div>
+          </a>
+        </article>
+      </template>
     </section>
     <dialog class="project-enquiry-sheet" id="project-enquiry-sheet" aria-labelledby="project-enquiry-title"></dialog>
     <dialog class="project-gallery-dialog" id="project-gallery-dialog" aria-labelledby="project-popup-gallery-title">

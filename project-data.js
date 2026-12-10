@@ -406,3 +406,29 @@ const propertyProjects = (() => {
 function projectDetailUrl(id) {
   return `project.html?project=${encodeURIComponent(id)}`;
 }
+
+function catalogCard(template, id, project, sizes = '(max-width: 767px) 660px, (max-width: 1023px) 50vw, 33vw') {
+  const card = template.content.firstElementChild.cloneNode(true);
+  const link = card.querySelector('a');
+  link.href = projectDetailUrl(id);
+  link.setAttribute('aria-label', `View Project: ${project.name}`);
+  card.querySelector('h2, h3, h4').textContent = project.name;
+  card.querySelector('[data-card-location]').textContent = project.cardLocation || project.location
+    || (project.isDemo ? 'Location unspecified' : 'Location to be confirmed');
+  card.querySelector('[data-card-type]').textContent = project.cardSummary || project.propertyType || 'Property type to be confirmed';
+
+  const preferredImage = project.cardImage ?? project.heroImages?.[0];
+  const image = !SHOW_DEMO_PROJECT_DETAILS && preferredImage?.illustrative ? undefined : preferredImage;
+  const photo = card.querySelector('img');
+  const note = card.querySelector('[data-card-image-note]');
+  note.hidden = Boolean(!project.isDemo && image && !image.illustrative);
+  note.textContent = project.isDemo ? 'Demo Project' : image ? 'Illustrative image' : 'Project image pending';
+  if (image) {
+    setProjectPhotoSource(photo, image.src, sizes);
+    photo.alt = image.alt;
+  } else {
+    photo.parentElement.classList.add('catalog-image-pending');
+    photo.remove();
+  }
+  return card;
+}
