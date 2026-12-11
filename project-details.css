@@ -133,6 +133,20 @@
 .project-detail .project-connectivity-copy strong { font-weight: var(--weight-semibold); }
 .project-detail .project-spec-grid dt::after { content: ':'; }
 .project-detail .project-spec-grid dd { margin-inline-start: .25em; }
+.project-detail :is(.project-specifications, .project-amenities-panel) .project-heading h2 {
+  --text-h2: clamp(1.625rem, 2.2vw, 1.875rem);
+  padding-inline-start: 0;
+}
+.project-detail :is(.project-specifications, .project-amenities-panel) .project-heading h2::before { content: none; }
+.project-detail :is(.project-spec-grid, .project-amenities) {
+  row-gap: 11px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.project-detail .project-spec-grid dt { font-weight: 600; }
+.project-detail .project-spec-grid dd { font-weight: 400; margin-inline-start: .35em; }
+.project-detail .project-amenities > li { font-weight: 500; }
 .project-detail .project-connectivity-copy { display: grid; justify-content: start; gap: 2px; border: 0; padding: 0; }
 .project-detail .project-gallery-layout { margin: 14px 0 0; }
 .project-detail #project-gallery-track { --gallery-gap: 10px; }
@@ -168,8 +182,11 @@
   }
   .project-detail .project-amenities > li {
     break-inside: avoid;
-    margin-bottom: 8px;
+    margin-bottom: 11px;
   }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-detail :is(.project-spec-grid, .project-amenities) { font-size: .9375rem; }
 }
 @media (min-width: 1024px) and (min-height: 790px) {
   .project-detail .project-enquiry { position: sticky; top: calc(var(--header-height) + 12px); }
@@ -286,6 +303,12 @@
     font: inherit;
     font-size: 1.125rem;
     text-align: start;
+  }
+  .project-detail :is(.project-specifications, .project-amenities-panel) [data-accordion-toggle] { font-size: 1.5rem; }
+  .project-detail :is(.project-spec-grid, .project-amenities) {
+    row-gap: 8px;
+    font-size: .9375rem;
+    line-height: 1.65;
   }
   .project-accordion [data-accordion-toggle]:focus-visible { outline-offset: -3px; }
   .project-accordion [data-accordion-toggle] .icon { flex: none; color: var(--brand-orange); rotate: 90deg; }
