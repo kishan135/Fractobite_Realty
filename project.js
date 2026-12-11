@@ -221,13 +221,34 @@
     const connections = project.connectivity ?? demo?.connectivity ?? [];
     if (!connections.length) return;
     const items = find('#project-connectivity-items');
-    connections.forEach(({ label, detail }) => {
-      const entry = element('li');
-      const copy = element('span', 'project-connectivity-copy');
-      copy.append(element('span', '', label));
-      if (detail) copy.append(element('strong', '', detail));
-      entry.append(copy);
-      items.append(entry);
+    const regionalGroups = new Map();
+    Object.values(propertyProjects).forEach((record) => record.connectivity?.forEach(({ label, detail }) => {
+      if (detail === 'Regional connectivity' || detail === 'Regional landmark') regionalGroups.set(label, detail);
+    }));
+    const grouped = connections.every(({ label, detail }) => regionalGroups.has(label)
+      || detail === 'Regional connectivity' || detail === 'Regional landmark');
+    const groups = grouped
+      ? ['Regional connectivity', 'Regional landmark'].map((type) => ({
+        title: type === 'Regional connectivity' ? 'Regional Connectivity' : 'Regional Landmarks',
+        entries: connections.filter(({ label, detail }) => (detail || regionalGroups.get(label)) === type),
+      })).filter(({ entries }) => entries.length)
+      : [{ entries: connections }];
+    groups.forEach(({ title, entries }) => {
+      const group = element('div', 'project-connectivity-group');
+      if (title) group.append(element('h3', '', title));
+      const list = element('ul', 'project-connectivity-list');
+      entries.forEach(({ label, detail }) => {
+        const entry = element('li');
+        const copy = element('span', 'project-connectivity-copy');
+        copy.append(element('span', '', label));
+        if (detail && detail !== 'Regional connectivity' && detail !== 'Regional landmark') {
+          copy.append(element('strong', '', detail));
+        }
+        entry.append(copy);
+        list.append(entry);
+      });
+      group.append(list);
+      items.append(group);
     });
     const note = find('#project-connectivity-note');
     note.hidden = Boolean(project.connectivity);
