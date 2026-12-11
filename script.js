@@ -391,7 +391,7 @@
     const track = document.querySelector('#property-cards');
     if (!track) return;
     const dots = document.querySelector('.property-dots');
-    const ids = ['balaji-upvan', 'balaji-upvan-5-star-villa', 'aakruti-green'];
+    const ids = ['balaji-upvan', 'balaji-5-star-villa', 'aakruti-green'];
     const originals = ids.map((id) => {
       const project = propertyProjects[id];
       const url = projectDetailUrl(id);
@@ -452,7 +452,7 @@
   function initializeDholeraListings() {
     const template = document.querySelector('#dholera-project-card');
     if (!template) return;
-    const ids = ['dholera-greenfield-plots', 'dholera-industrial-park', 'dholera-premium-villa-plots'];
+    const ids = Object.keys(propertyProjects).filter((id) => propertyProjects[id].category === 'plots');
     const cards = ids.map((id) => {
       const project = propertyProjects[id];
       const card = template.content.firstElementChild.cloneNode(true);
@@ -461,8 +461,17 @@
       imageLink.href = url;
       imageLink.setAttribute('aria-label', `View Project: ${project.name}`);
       const image = card.querySelector('img');
-      setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 660px, 33vw');
-      image.alt = project.cardImage.alt;
+      const note = card.querySelector('.offer-badge');
+      if (project.cardImage) {
+        setProjectPhotoSource(image, project.cardImage.src, '(max-width: 767px) 660px, 33vw');
+        image.alt = project.cardImage.alt;
+        note.hidden = !project.cardImage.illustrative;
+        note.textContent = 'Illustrative image';
+      } else {
+        image.remove();
+        card.querySelector('.offer-image').classList.add('catalog-image-pending');
+        note.textContent = 'Project image pending';
+      }
       card.querySelector('.dholera-project-type').textContent = project.propertyType;
       const titleLink = card.querySelector('.dholera-project-title-link');
       titleLink.href = url;
