@@ -1,6 +1,5 @@
 .dholera-page {
   --dholera-section-gap: clamp(40px, 4vw, 60px);
-  --dholera-surface: #fff5eb;
   --dholera-line: #ebd8cb;
   padding-bottom: var(--section-gap);
 }
@@ -61,7 +60,7 @@
 .dholera-card, .dholera-facts, .dholera-chart {
   border: 0;
   border-radius: 16px;
-  background: var(--dholera-surface);
+  background: var(--brand-surface-peach);
   box-shadow: none;
 }
 .dholera-card { display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
@@ -123,7 +122,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
 
 .dholera-facts { margin-top: 20px; padding: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; }
 .dholera-facts dl { margin: 0; gap: 12px; }
-.dholera-facts dl > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; margin: 0; padding: 16px; border: 0; border-radius: 18px; background: #fff1e8; box-shadow: none; filter: none; text-align: center; }
+.dholera-facts dl > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; margin: 0; padding: 16px; border: 0; border-radius: 18px; background: var(--brand-surface-peach); box-shadow: none; filter: none; text-align: center; }
 .dholera-facts .icon { flex: none; font-size: clamp(1.5rem, 2.3vw, 2rem); }
 .dholera-facts dt { color: var(--brand-orange); font-size: clamp(1rem, 1.55vw, 1.5rem); font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .dholera-facts dd { margin: 0; font-size: var(--text-body-small); font-weight: 500; }
@@ -144,7 +143,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   margin: var(--text-gap-large) 0 0;
   padding: clamp(12px, 2vw, 28px) clamp(10px, 4vw, 54px) clamp(12px, 3.3vw, 46px);
   border-radius: clamp(20px, 5vw, 64px);
-  background: #fff3eb;
+  background: var(--brand-surface-peach);
 }
 .dholera-chart-header strong, .dholera-chart-legend, .dholera-chart-legend li {
   display: flex;
@@ -272,7 +271,7 @@ html:has(.dholera-video-dialog[open]) { overflow: hidden; }
   padding-block: var(--development-panel-padding);
   padding-inline: var(--development-padding-next-to-photo) var(--development-panel-padding);
   border-radius: var(--development-panel-radius);
-  background: #fff1e7;
+  background: var(--brand-surface-peach);
   overflow-wrap: anywhere;
   text-align: start;
 }

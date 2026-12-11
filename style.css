@@ -65,6 +65,7 @@
 :root {
   /* Dominant background pixel in the original logo JPEG. */
   --brand-orange: #f24304;
+  --brand-surface-peach: #fff3eb;
   --site-card-border: #fae6d9;
   --ink: #151a26;
   --paper: #fff;
@@ -222,7 +223,7 @@ html {
   margin-inline: auto;
   padding: 5px clamp(12px, 1.4vw, 20px);
   border-radius: 24px;
-  background: #FFF3EB;
+  background: var(--brand-surface-peach);
   box-shadow: 0 3px 14px #151a260d;
   pointer-events: auto;
 }
@@ -362,8 +363,8 @@ html {
 .hero-dots .hero-autoplay[hidden] { display: none; }
 
 /* 08. SEARCH INTERFACE */
-.property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 16px; background: #fff4ed; box-shadow: none; }
-.search-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px; border-radius: 16px 16px 0 0; background: #fff4ed; }
+.property-search { grid-area: search; position: relative; z-index: 1; align-self: start; width: 96%; margin-top: var(--text-gap-section); border-radius: 16px; background: var(--brand-surface-peach); box-shadow: none; }
+.search-tabs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px; border-radius: 16px 16px 0 0; background: var(--brand-surface-peach); }
 .search-tabs::before {
   content: '';
   position: absolute;
@@ -394,7 +395,7 @@ html {
 }
 
 /* 09. BENEFITS STRIP */
-.prime-locations { background: linear-gradient(115deg, #fcf4ee, #faebdf); }
+.prime-locations { background: var(--brand-surface-peach); }
 .benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -414,7 +415,7 @@ html {
   padding: 20px 16px;
   border: 0;
   border-radius: 18px;
-  background: #fff1e8;
+  background: var(--brand-surface-peach);
   box-shadow: none;
   text-align: center;
 }
@@ -562,7 +563,7 @@ html {
   margin-top: var(--section-gap);
   padding: clamp(65px, 5vw, 75px) clamp(60px, 5vw, 70px);
   border-radius: 30px;
-  background: #fff0e6;
+  background: var(--brand-surface-peach);
   color: var(--ink);
 }
 .contact-cta--compact { padding: clamp(35px, 3vw, 40px) clamp(45px, 4vw, 55px); }
@@ -650,7 +651,7 @@ html {
 .footer-contact span { min-width: 0; }
 .footer-contact .icon { color: var(--brand-orange); align-self: center; }
 .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-.social-links > :is(a, button) { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--brand-orange); border-radius: 8px; background: #fff9f5; color: var(--brand-orange); }
+.social-links > :is(a, button) { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--brand-orange); border-radius: 8px; background: var(--brand-surface-peach); color: var(--brand-orange); }
 .social-links > :is(a, button):hover { background: var(--brand-orange); color: #fff; }
 .social-links .icon { width: 18px; height: 18px; }
 .footer-bottom {
@@ -680,7 +681,7 @@ html {
   .property-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .properties { padding: 20px 16px; border: 0; border-radius: 22px; background: linear-gradient(115deg, #fcf4ee, #faebdf); }
+  .properties { padding: 20px 16px; border: 0; border-radius: 22px; background: var(--brand-surface-peach); }
   .properties-header { margin-bottom: 24px; text-align: center; }
   .property-cards { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-inline: contain; }
   .property-cards > .property-card { flex: 0 0 100%; scroll-snap-align: start; }
@@ -971,7 +972,7 @@ html {
   margin: 24px 0 0;
   padding: 12px;
   border: 0;
-  background: #fff1e8;
+  background: var(--brand-surface-peach);
   box-shadow: none;
 }
 .catalog-hero #catalog-filters label { min-width: 0; }
@@ -1254,7 +1255,7 @@ html {
   gap: var(--text-gap-medium);
   padding: clamp(14px, 1.45vw, 21px) clamp(16px, 2.15vw, 31px);
   border-radius: 20px;
-  background: linear-gradient(135deg, #fbefe7, #faf1eb);
+  background: var(--brand-surface-peach);
 }
 .market-benefits .market-heading { margin-bottom: 0; }
 .market-benefits h2 { font-size: var(--text-h2); }
@@ -1336,7 +1337,7 @@ html {
   gap: var(--text-gap-medium);
   padding: var(--about-panel-padding);
   border-radius: 21px;
-  background: #fff1e8;
+  background: var(--brand-surface-peach);
 }
 .about-purpose article { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--text-gap-medium); border-inline-start: 1px solid var(--line); padding-inline-start: clamp(12px, 2.3vw, 31px); }
 .about-purpose h3 { margin-bottom: 4px; font-size: var(--text-h3); letter-spacing: 0em; }
@@ -1344,7 +1345,7 @@ html {
 .about-services, .about-team-grid { display: grid; gap: var(--text-gap-medium); margin-top: var(--text-gap-large); }
 .about-services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .about-service-card, .about-advantage-card, .about-team-card { border: 1px solid var(--site-card-border); border-radius: 17px; background: #fffcfa; box-shadow: 0 5px 14px #30251d13; }
-.about-service-card, .about-advantage-card { background: #fff1e8; }
+.about-service-card, .about-advantage-card { background: var(--brand-surface-peach); }
 .about-service-card { display: grid; align-content: center; justify-items: center; gap: 8px; min-height: clamp(87px, 8.5vw, 119px); padding: 11px 8px; text-align: center; }
 .about-service-card h3, .about-team-card h3 { font-size: var(--text-card-title); letter-spacing: 0em;  line-height: var(--line-height-card); }
 
@@ -1393,7 +1394,7 @@ html {
   margin-block: var(--text-gap-section) var(--section-gap);
   padding: clamp(14px, 2.5vw, 22px);
   border: 0;
-  background: #fff1e8;
+  background: var(--brand-surface-peach);
 }
 .insight-filters > label { min-width: 0; }
 .insight-filters :is(input[type="search"], .dropdown > select, .dropdown-control) {
@@ -1464,7 +1465,7 @@ html {
   margin-top: var(--section-gap);
 }
 .contact-info-panel, .contact-form-panel {
-  background: #fff1e8;
+  background: var(--brand-surface-peach);
   border-radius: 24px;
   padding: clamp(22px, 2.4vw, 38px) clamp(16px, 3.5vw, 48px);
 }
@@ -1495,7 +1496,7 @@ html {
   box-shadow: 0 2px 6px #151a260a;
 }
 a.contact-method:hover .contact-method-copy > span { text-decoration: underline; }
-.contact-method-icon { display: grid; place-items: center; width: clamp(38px, 5vw, 70px); aspect-ratio: 1; background: #fff1e8; border-radius: 12px; color: var(--brand-orange); }
+.contact-method-icon { display: grid; place-items: center; width: clamp(38px, 5vw, 70px); aspect-ratio: 1; background: var(--brand-surface-peach); border-radius: 12px; color: var(--brand-orange); }
 .contact-method-icon .icon { font-size: clamp(1.25rem, 2.7vw, 2.5rem); }
 .contact-method-copy { min-width: 0; display: grid; gap: 2px; padding-inline-start: clamp(10px, 1.8vw, 26px); border-inline-start: 1px solid var(--line); }
 .contact-method-copy strong { font-size: clamp(15px, 1.65vw, 24px); line-height: 1.2; }
@@ -1659,7 +1660,6 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
 .project-page {
   --project-gap: clamp(10px, 1.4vw, 20px);
   --project-border: #e9ded8;
-  --project-surface: #faf1eb;
   --project-shadow: 0 4px 12px #4329130b;
   padding-block: var(--mobile-navbar-content-gap, clamp(16px, 1.9vw, 28px)) var(--section-gap);
 }
@@ -1672,7 +1672,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
 }
 .project-overview {
   border-radius: 17px;
-  background: #FFF3EB;
+  background: var(--brand-surface-peach);
   padding: clamp(20px, 3vw, 40px);
 }
 .project-section { margin-top: var(--section-gap); }
@@ -1762,7 +1762,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
   padding: clamp(13px, 1.7vw, 24px);
   border: 1px solid var(--site-card-border);
   border-radius: 15px;
-  background: var(--project-surface);
+  background: var(--brand-surface-peach);
   box-shadow: var(--project-shadow);
 }
 .project-spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--text-gap-medium) 0 0; }
@@ -1853,7 +1853,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
   gap: 6px;
   min-height: clamp(205px, 22vw, 260px);
   overflow: hidden;
-  background: #f3ebe3;
+  background: var(--brand-surface-peach);
   font-size: clamp(.875rem, 1.1vw, 1rem);
   text-align: center;
 }
@@ -1886,7 +1886,7 @@ a.contact-method .contact-method-copy > span { font-weight: var(--weight-semibol
   aspect-ratio: 1;
   border-radius: 10px;
   color: var(--brand-orange);
-  background: var(--project-surface);
+  background: var(--brand-surface-peach);
   font-size: clamp(1.375rem, 1.8vw, 1.625rem);
 }
 .project-connectivity-copy {

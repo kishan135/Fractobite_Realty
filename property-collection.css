@@ -1,5 +1,4 @@
 .collection-page {
-  --collection-peach: #fff1e8;
   --dropdown-height: 44px;
   --dropdown-radius: 12px;
   --dropdown-border: transparent;
@@ -41,7 +40,7 @@
   gap: clamp(14px, 2.75vw, 40px);
   padding: 12px clamp(14px, 2.3vw, 32px);
   border-radius: 22px;
-  background: var(--collection-peach);
+  background: var(--brand-surface-peach);
 }
 .collection-search { position: relative; min-width: 0; }
 .collection-search > .icon {
@@ -123,7 +122,7 @@
 .collection-empty {
   padding: var(--text-gap-section);
   border-radius: 18px;
-  background: var(--collection-peach);
+  background: var(--brand-surface-peach);
   text-align: center;
 }
 .collection-pagination {
@@ -141,7 +140,7 @@
   min-height: 38px;
   padding-inline: 10px;
   border-radius: 9px;
-  background: var(--collection-peach);
+  background: var(--brand-surface-peach);
   font-size: var(--text-button);
   font-weight: var(--weight-semibold);
 }
