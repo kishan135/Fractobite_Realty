@@ -238,7 +238,8 @@
     const grid = find('#project-related');
     const category = project.category ?? demo?.category;
     const candidates = Object.entries(propertyProjects).filter(([id, other]) =>
-      id !== selectedId && other.name && other.category && !other.isDemo);
+      id !== selectedId && other.name && other.category && !other.isDemo
+      && (!project.relatedCategoryOnly || other.category === category));
     candidates.sort(([, a], [, b]) => Number(b.category === category) - Number(a.category === category));
     candidates.slice(0, 3).forEach(([id, other]) => {
       const card = catalogCard(find('#similar-card-template'), id, other);
@@ -476,7 +477,7 @@
     location: project.location || (demo ? `Sample locality · ${demo.location}` : pendingLocation),
   };
   // Keep the introduction compact while leaving the full description in the project data.
-  if (typeof Intl.Segmenter === 'function') {
+  if (!project.fullOverview && typeof Intl.Segmenter === 'function') {
     const sentences = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(copy.overview);
     let introduction = '';
     for (const { segment } of sentences) {
@@ -488,6 +489,8 @@
     copy.overview = introduction.trim() || copy.overview;
   }
   document.title = `${name} | Fractobite Realty`;
+  if (project.seoTitle) document.title = project.seoTitle;
+  if (project.seoDescription) find('meta[name="description"]').content = project.seoDescription;
   if (selectedId === 'balaji-5-star-villa') {
     document.title = 'Balaji 5 Star Villa | 2 BHK Luxury Villas in Bagodara | FractoBite Realty';
     find('meta[name="description"]').content = 'Explore Balaji 5 Star Villa by J.D. Infrastructure in Bagodara, Gujarat. Discover 2 BHK luxury villas, plot areas of 196–374 sq. yds., project amenities and enquiry details.';
