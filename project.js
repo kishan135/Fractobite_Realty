@@ -135,13 +135,15 @@
     const gallery = project.gallery ?? [];
     if (gallery.length) {
       const previewImage = find('.project-gallery-preview img');
-      setImage(previewImage, gallery[0], '(min-width: 1024px) 28vw, 48vw');
+      previewImage.loading = 'lazy';
+      setImage(previewImage, project.galleryPreview ?? gallery[0], '(min-width: 1024px) 28vw, 48vw');
       previewImage.hidden = false;
     }
     const galleryNote = find('#project-gallery-note');
     galleryNote.textContent = gallery.some((image) => image.illustrative)
       ? 'Illustrative images for the client demo.'
-      : '';
+      : selectedId === 'balaji-upvan' ? 'Actual project photographs of Balaji Upvan.'
+      : selectedId === 'balaji-dream-city' ? 'Project photographs of Balaji Dream City.' : '';
     if (!gallery.length) {
       galleryNote.textContent = 'Project photos are to be confirmed.';
       find('.project-gallery-layout').hidden = true;

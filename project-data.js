@@ -11,7 +11,10 @@ const projectImageWidths = {
 };
 
 function setProjectPhotoSource(img, src, sizes, deferred = false) {
-  const widths = projectImageWidths[src];
+  const widths = src.startsWith('assets/projects/balaji-upvan/') ? [480, 860, 2400]
+    : src.endsWith('balaji-dream-city-13-elevated-garden-view.webp') ? [480, 853]
+    : src.endsWith('balaji-dream-city-03-open-plots.webp') ? [480, 860, 1152]
+    : src.startsWith('assets/projects/balaji-dream-city/') ? [480, 860, 1280] : projectImageWidths[src];
   const attributes = deferred ? img.dataset : img;
   if (widths) {
     attributes.sizes = sizes;
@@ -24,68 +27,18 @@ function setProjectPhotoSource(img, src, sizes, deferred = false) {
   attributes.src = src;
 }
 
-// Preserve the existing illustrative photographs for Balaji Upvan.
-const projectDemoDetails = {
-  "balaji-upvan": {
-    "heroImages": [
-      {
-        "src": "assets/projects/gated-entrance.webp",
-        "alt": "Illustrative image of landscaped development entrance",
-        "illustrative": true
-      },
-      {
-        "src": "assets/locations/dholera-planning.webp",
-        "alt": "Illustrative image of aerial concept for a planned district",
-        "illustrative": true
-      },
-      {
-        "src": "assets/projects/boulevard.webp",
-        "alt": "Illustrative image of tree-lined community avenue",
-        "illustrative": true
-      }
-    ],
-    "overviewImage": {
-      "src": "assets/projects/garden.webp",
-      "alt": "Illustrative image of landscaped pedestrian path",
-      "illustrative": true
-    },
-    "gallery": [
-      {
-        "src": "assets/locations/dholera-planning.webp",
-        "alt": "Illustrative image of aerial concept for a planned district",
-        "illustrative": true
-      },
-      {
-        "src": "assets/projects/boulevard.webp",
-        "alt": "Illustrative image of tree-lined community avenue",
-        "illustrative": true
-      },
-      {
-        "src": "assets/projects/garden.webp",
-        "alt": "Illustrative image of landscaped pedestrian path",
-        "illustrative": true
-      },
-      {
-        "src": "assets/projects/gazebo.webp",
-        "alt": "Illustrative image of garden pavilion and seating",
-        "illustrative": true
-      },
-      {
-        "src": "assets/properties/plots.webp",
-        "alt": "Illustrative image of aerial view of planted land parcels",
-        "illustrative": true
-      },
-      {
-        "src": "assets/projects/planned-grounds.webp",
-        "alt": "Illustrative image of plotted grounds and internal roads",
-        "illustrative": true
-      }
-    ]
-  }
-};
+const projectDemoDetails = {};
 
 const propertyProjects = (() => {
   const photo = (src, alt) => ({ src: `assets/${src}.webp`, alt, illustrative: true });
+  const dreamCityPhoto = (number, name, alt) => ({
+    src: `assets/projects/balaji-dream-city/balaji-dream-city-${number}-${name}.webp`,
+    alt: `Balaji Dream City ${alt}`,
+  });
+  const upvanPhoto = (number, name, alt) => ({
+    src: `assets/projects/balaji-upvan/balaji-upvan-${number}-${name}.webp`,
+    alt: `Balaji Upvan ${alt}`,
+  });
 
   return {
     'balaji-upvan': {
@@ -120,7 +73,33 @@ const propertyProjects = (() => {
         ...['Dholera Special Investment Region (SIR)', 'Dholera International Airport', 'Ganpatpura Ganpati Temple', 'Lothal', 'Nalsarovar'].map((label) => ({ label, detail: 'Regional landmark', glyph: 'pin' })),
       ],
       featured: true,
-      cardImage: photo('properties/plots', 'Illustrative aerial view of plotted land'),
+      cardImage: upvanPhoto('02', 'main-entrance', 'main entrance'),
+      heroImages: [
+        upvanPhoto('02', 'main-entrance', 'main entrance'),
+        upvanPhoto('04', 'internal-road', 'internal road'),
+        upvanPhoto('05', 'garden-and-play-area', 'garden and play area'),
+        upvanPhoto('16', 'swimming-pool', 'swimming pool'),
+      ],
+      galleryPreview: upvanPhoto('07', 'landscaped-lawn', 'landscaped lawn'),
+      gallery: [
+        upvanPhoto('02', 'main-entrance', 'main entrance'),
+        upvanPhoto('01', 'highway-access', 'highway access'),
+        upvanPhoto('04', 'internal-road', 'internal road'),
+        upvanPhoto('03', 'green-lawn', 'green lawn'),
+        upvanPhoto('05', 'garden-and-play-area', 'garden and play area'),
+        upvanPhoto('06', 'open-lawn', 'open lawn'),
+        upvanPhoto('07', 'landscaped-lawn', 'landscaped lawn'),
+        upvanPhoto('16', 'swimming-pool', 'swimming pool'),
+        upvanPhoto('08', 'reception-area', 'reception area'),
+        upvanPhoto('09', 'library', 'library area'),
+        upvanPhoto('10', 'indoor-table-games', 'indoor table games'),
+        upvanPhoto('11', 'indoor-sports', 'indoor sports area'),
+        upvanPhoto('12', 'dining-area', 'dining area'),
+        upvanPhoto('13', 'swing-seating', 'swing seating'),
+        upvanPhoto('14', 'event-hall', 'event hall'),
+        upvanPhoto('15', 'mini-theatre', 'mini theatre'),
+        upvanPhoto('17', 'guest-room', 'guest room'),
+      ],
       relatedProjectIds: ['aakruti-green', 'balaji-dream-city'],
     },
     'balaji-5-star-villa': {
@@ -199,8 +178,29 @@ const propertyProjects = (() => {
         ['building', 'Gazebo'], ['building', 'Tent House'], ['run', "Children's Play Area"], ['run', 'Outdoor Games'],
       ],
       connectivity: ['Ahmedabad', 'Bagodara', 'Dholka', 'Bavla', 'Tarapur', 'Dholera Special Investment Region (SIR)', 'Dholera International Airport', 'Ganpatpura Ganpati Temple', 'Lothal', 'Nalsarovar'].map((label) => ({ label })),
-      heroImages: [],
-      gallery: [],
+      cardImage: dreamCityPhoto('07', 'building-and-lawn', 'building and lawn'),
+      heroImages: [
+        dreamCityPhoto('07', 'building-and-lawn', 'building and lawn'),
+        dreamCityPhoto('01', 'highway-entrance', 'highway entrance'),
+        dreamCityPhoto('05', 'internal-road', 'internal road'),
+        dreamCityPhoto('11', 'lakeside-building-and-lawn', 'lakeside building and lawn'),
+      ],
+      galleryPreview: dreamCityPhoto('12', 'garden-water-feature', 'garden water feature'),
+      gallery: [
+        dreamCityPhoto('07', 'building-and-lawn', 'building and lawn'),
+        dreamCityPhoto('01', 'highway-entrance', 'highway entrance'),
+        dreamCityPhoto('02', 'entrance-driveway', 'entrance driveway'),
+        dreamCityPhoto('03', 'open-plots', 'open plots'),
+        dreamCityPhoto('04', 'plot-markers', 'plot number markers'),
+        dreamCityPhoto('05', 'internal-road', 'internal road'),
+        dreamCityPhoto('06', 'green-lawn', 'green lawn'),
+        dreamCityPhoto('08', 'building-exterior', 'building exterior'),
+        dreamCityPhoto('09', 'covered-pool', 'covered pool area'),
+        dreamCityPhoto('10', 'interior-corridor', 'interior corridor'),
+        dreamCityPhoto('11', 'lakeside-building-and-lawn', 'lakeside building and lawn'),
+        dreamCityPhoto('12', 'garden-water-feature', 'garden water feature'),
+        dreamCityPhoto('13', 'elevated-garden-view', 'elevated garden view'),
+      ],
       relatedProjectIds: ['balaji-upvan', 'aakruti-green'],
       relatedCategoryOnly: true,
       seoTitle: 'Balaji Dream City | Residential Plots in Bagodara | FractoBite Realty',
