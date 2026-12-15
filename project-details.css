@@ -146,6 +146,8 @@
 .project-detail .project-gallery-layout .circle .icon { width: 16px; height: 16px; }
 .project-detail #project-gallery-track { --gallery-gap: 8px; }
 .project-detail #project-gallery-track img { height: auto; aspect-ratio: 8 / 5; }
+.project-detail--brochure #project-gallery-track img { object-fit: contain; background: var(--brand-surface-peach); }
+.project-detail--brochure .project-gallery-dots { flex-wrap: wrap; }
 .project-detail .project-enquiry { display: block; align-self: start; }
 .project-detail .project-enquiry .enquiry-form { grid-template-rows: none; --dropdown-height: 44px; gap: 8px; margin-top: 14px; }
 .project-detail .project-enquiry .contact-field > .icon,

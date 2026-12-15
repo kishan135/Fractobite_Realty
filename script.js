@@ -428,8 +428,8 @@
       location.append(document.createTextNode(project.location || 'Location to be confirmed'));
       const note = document.createElement('p');
       note.className = 'property-card-note property-premium-card__badge';
-      note.textContent = project.cardImage ? 'Illustrative image' : 'Project image pending';
-      note.hidden = Boolean(project.cardImage && !project.cardImage.illustrative);
+      note.textContent = project.cardImage?.render ? 'Architectural render' : project.cardImage ? 'Illustrative image' : 'Project image pending';
+      note.hidden = Boolean(project.cardImage && !project.cardImage.illustrative && !project.cardImage.render);
       const action = document.createElement('a');
       action.className = 'button property-premium-card__action';
       action.href = url;

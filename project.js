@@ -34,6 +34,7 @@
   }
 
   const find = (selector) => document.querySelector(selector);
+  if (selectedId === 'keith-club-resorts') find('.project-detail').classList.add('project-detail--brochure');
   const mobile = window.matchMedia('(max-width: 767px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const preview = find('#project-image-dialog');
@@ -84,7 +85,9 @@
     trigger.addEventListener('click', () => {
       previewTrigger = trigger;
       find('#project-image-title').textContent = title;
-      find('#project-image-note').hidden = !image.illustrative;
+      const imageNote = find('#project-image-note');
+      imageNote.hidden = !image.illustrative && !image.render;
+      imageNote.textContent = image.render ? 'Architectural render' : 'Illustrative image';
       setImage(preview.querySelector('img'), image);
       preview.showModal();
     });
@@ -129,8 +132,9 @@
       dots.append(autoplay);
     }
     const caption = find('#project-hero-caption');
-    caption.textContent = heroImages.length ? 'Illustrative imagery' : 'Project photos coming soon';
-    caption.hidden = heroImages.length > 0 && !heroImages.some((image) => image.illustrative);
+    caption.textContent = heroImages.some((image) => image.render) ? 'Architectural render'
+      : heroImages.length ? 'Illustrative imagery' : 'Project photos coming soon';
+    caption.hidden = heroImages.length > 0 && !heroImages.some((image) => image.illustrative || image.render);
 
     const gallery = project.gallery ?? [];
     if (gallery.length) {
@@ -143,7 +147,9 @@
     galleryNote.textContent = gallery.some((image) => image.illustrative)
       ? 'Illustrative images for the client demo.'
       : selectedId === 'balaji-upvan' ? 'Actual project photographs of Balaji Upvan.'
-      : selectedId === 'balaji-dream-city' ? 'Project photographs of Balaji Dream City.' : '';
+      : selectedId === 'balaji-dream-city' ? 'Project photographs of Balaji Dream City.'
+      : selectedId === 'balaji-5-star-villa' ? 'Exterior and interior photographs of Balaji 5 Star Villa.'
+      : selectedId === 'keith-club-resorts' ? 'Explore project brochure visuals and proposed lifestyle experiences at Keith Club & Resorts.' : '';
     if (!gallery.length) {
       galleryNote.textContent = 'Project photos are to be confirmed.';
       find('.project-gallery-layout').hidden = true;
@@ -274,7 +280,7 @@
   function initializeGalleryPopup() {
     const popup = find('#project-gallery-dialog');
     const content = popup.querySelector('.project-popup-images');
-    const images = [...new Map([...(project.heroImages ?? []), ...(project.gallery ?? [])]
+    const images = [...new Map([...(selectedId === 'keith-club-resorts' ? [] : project.heroImages ?? []), ...(project.gallery ?? [])]
       .map((image) => [image.src, image])).values()];
     let trigger;
     images.forEach((image, index) => {
@@ -285,7 +291,7 @@
       figure.append(imagePreviewButton('project-gallery-image', img, image, title,
         `View full-size image: ${title}`, '(max-width: 767px) 92vw, 600px'));
       const caption = element('figcaption', '', title);
-      if (image.illustrative) caption.append(element('small', '', 'Illustrative image'));
+      if (image.illustrative || image.render) caption.append(element('small', '', image.render ? 'Architectural render' : 'Illustrative image'));
       figure.append(caption);
       content.append(figure);
     });

@@ -14,7 +14,7 @@ function setProjectPhotoSource(img, src, sizes, deferred = false) {
   const widths = src.startsWith('assets/projects/balaji-upvan/') ? [480, 860, 2400]
     : src.endsWith('balaji-dream-city-13-elevated-garden-view.webp') ? [480, 853]
     : src.endsWith('balaji-dream-city-03-open-plots.webp') ? [480, 860, 1152]
-    : src.startsWith('assets/projects/balaji-dream-city/') ? [480, 860, 1280] : projectImageWidths[src];
+    : src.startsWith('assets/projects/balaji-dream-city/') || src.startsWith('assets/projects/balaji-5-star-villa/') ? [480, 860, 1280] : projectImageWidths[src];
   const attributes = deferred ? img.dataset : img;
   if (widths) {
     attributes.sizes = sizes;
@@ -35,9 +35,18 @@ const propertyProjects = (() => {
     src: `assets/projects/balaji-dream-city/balaji-dream-city-${number}-${name}.webp`,
     alt: `Balaji Dream City ${alt}`,
   });
+  const villaPhoto = (number, name, alt) => ({
+    src: `assets/projects/balaji-5-star-villa/balaji-5-star-villa-${number}-${name}.webp`,
+    alt: `Balaji 5 Star Villa ${alt}`,
+  });
   const upvanPhoto = (number, name, alt) => ({
     src: `assets/projects/balaji-upvan/balaji-upvan-${number}-${name}.webp`,
     alt: `Balaji Upvan ${alt}`,
+  });
+  const keithImage = (folder, name) => ({
+    src: `assets/projects/keith-club-resorts/${folder}/${name}.webp`,
+    alt: `Keith Club & Resorts ${name.replace(/^\d+-/, '').replaceAll('-', ' ')} architectural render`,
+    render: true,
   });
 
   return {
@@ -112,6 +121,29 @@ const propertyProjects = (() => {
       subtitle: '2 BHK Luxury Villas | Bagodara, Gujarat',
       price: '₹35 Lakh (Fixed)',
       description: '2 BHK Luxury Villa · 196–374 Sq. Yds. · ₹35 Lakh',
+      cardImage: villaPhoto('02', 'side-elevation', 'side elevation'),
+      heroImages: [
+        villaPhoto('02', 'side-elevation', 'side elevation'),
+        villaPhoto('01', 'front-elevation', 'front elevation'),
+        villaPhoto('03', 'living-area', 'living area'),
+        villaPhoto('10', 'bedroom', 'bedroom'),
+        villaPhoto('11', 'balcony-view', 'balcony view'),
+      ],
+      galleryPreview: villaPhoto('01', 'front-elevation', 'front elevation'),
+      gallery: [
+        villaPhoto('01', 'front-elevation', 'front elevation'),
+        villaPhoto('02', 'side-elevation', 'side elevation'),
+        villaPhoto('03', 'living-area', 'living area'),
+        villaPhoto('04', 'ground-floor-interior', 'ground floor interior'),
+        villaPhoto('05', 'bedroom-entrance', 'bedroom entrance'),
+        villaPhoto('06', 'kitchen', 'kitchen'),
+        villaPhoto('07', 'staircase', 'staircase'),
+        villaPhoto('08', 'staircase-landing', 'staircase landing'),
+        villaPhoto('09', 'upper-floor-hallway', 'upper floor hallway'),
+        villaPhoto('10', 'bedroom', 'bedroom'),
+        villaPhoto('11', 'balcony-view', 'balcony view'),
+        villaPhoto('12', 'bathroom', 'bathroom'),
+      ],
       overview: 'Balaji 5 Star Villa is an under-construction residential villa development by J.D. Infrastructure, located at Memar Village along the Bagodara–Tarapur Six Lane Highway near Bagodara, Gujarat. The project comprises 132 luxurious 2 BHK villas, with plot areas ranging from 196 to 374 square yards and a stated fixed price of ₹35 lakh.',
       highlights: [['home', '2 BHK Luxury Villas'], ['size', '196–374 Sq. Yds.'], ['building', '132 Villas'], ['pin', 'Bagodara, Gujarat']],
       amenities: [
@@ -215,6 +247,24 @@ const propertyProjects = (() => {
       cardSummary: 'Price on Enquiry',
       address: 'Sughad, Ahmedabad, Gujarat',
       price: 'Price on Enquiry',
+      cardImage: keithImage('showcase', '01-resort-exterior'),
+      heroImages: ['01-resort-exterior', '02-signature-suite-interior', '03-celebration-lawn', '04-arrival-lobby', '05-rooftop-pool'].map((name) => keithImage('showcase', name)),
+      galleryPreview: keithImage('showcase', '02-signature-suite-interior'),
+      gallery: [
+        '01-resort-exterior', '02-architecture-and-height', '03-grand-arrival-and-lobby',
+        '04-masterplan-and-arrival', '05-studios-and-signature-suites', '06-amenities-and-wellness',
+        '07-rooftop-pool-and-cafe', '08-dining-and-cafe', '09-banquet-and-lawn-celebrations',
+        '10-podcast-and-content-studio', '11-indoor-golf-simulator', '12-indoor-cricket-simulator',
+        '13-indoor-badminton-hall', '14-stargazing-terrace', '15-art-and-pottery-studio',
+        '16-indoor-sports-lounge', '17-pickleball-court', '18-squash-court',
+        '19-music-and-karaoke-studio', '20-private-mini-theatre',
+        '21-open-air-amphitheatre-and-cultural-plaza', '22-kids-play-world-and-creche',
+        '23-luxury-spa-and-therapy-suites', '24-steam-sauna-and-hydro-lounge',
+        '25-salon-and-grooming-studio', '26-private-poolside-cabanas',
+        '27-artisan-bakery-and-dessert-atelier', '28-library-and-reading-lounge',
+        '29-waterfront-jogging-and-meditation-garden', '30-reflexology-garden-and-wellness-park',
+        '31-mobility-hub-and-ev-charging', '32-location-and-connectivity',
+      ].map((name) => keithImage('brochure', name)),
       description: 'Discover a destination where creativity, recreation and lifestyle experiences come together. Explore spaces for sports, artistic expression, entertainment and social gatherings.',
       overview: 'Keith Club & Resorts, located in Sughad, Ahmedabad, brings together a diverse range of lifestyle, recreational and creative experiences. The project concept combines indoor sports, content creation studios, artistic spaces and social gathering facilities. From indoor cricket and golf simulators to pottery studios, stargazing terraces and celebration spaces, Keith Club & Resorts presents a distinctive lifestyle concept. Its location in Sughad provides regional connectivity references to Ahmedabad, Gandhinagar, GIFT City and several prominent destinations.',
       amenities: [['run', 'Indoor Cricket Simulation'], ['building', 'Podcast & Content Studio'], ['run', 'Indoor Golf Simulator'], ['run', 'Indoor Badminton Court'], ['lamp', 'Stargazing Terrace'], ['run', 'Dance & Movement Studio'], ['building', 'Art & Pottery Studio'], ['building', 'Banquet & Lawn Celebrations'], ['drop', 'Pool & Café']],
@@ -247,8 +297,8 @@ function catalogCard(template, id, project, sizes = '(max-width: 767px) 660px, (
   const image = !SHOW_DEMO_PROJECT_DETAILS && preferredImage?.illustrative ? undefined : preferredImage;
   const photo = card.querySelector('img');
   const note = card.querySelector('[data-card-image-note]');
-  note.hidden = Boolean(!project.isDemo && image && !image.illustrative);
-  note.textContent = project.isDemo ? 'Demo Project' : image ? 'Illustrative image' : 'Project image pending';
+  note.hidden = Boolean(!project.isDemo && image && !image.illustrative && !image.render);
+  note.textContent = project.isDemo ? 'Demo Project' : image?.render ? 'Architectural render' : image ? 'Illustrative image' : 'Project image pending';
   if (image) {
     setProjectPhotoSource(photo, image.src, sizes);
     photo.alt = image.alt;
