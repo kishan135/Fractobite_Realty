@@ -12,10 +12,10 @@
     document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-pending'), { once: true });
   </script>
   <link rel="stylesheet" href="style.css?v=performance-1">
-  <link rel="stylesheet" href="project-details.css?v=keith-brochure-1">
-  <script defer src="project-data.js?v=project-photos-4"></script>
-  <script defer src="project.js?v=project-photos-4"></script>
-  <script defer src="script.js?v=project-photos-4"></script>
+  <link rel="stylesheet" href="project-details.css?v=gallery-navigation-1">
+  <script defer src="project-data.js?v=gallery-navigation-1"></script>
+  <script defer src="project.js?v=gallery-navigation-1"></script>
+  <script defer src="script.js?v=gallery-navigation-1"></script>
 </head>
 <body>
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -266,7 +266,11 @@
       <button class="button button--outline" type="submit" autofocus>Close</button>
     </form>
   </div>
-  <img alt="">
+  <div class="project-image-stage">
+    <button class="project-image-nav project-image-nav--previous" type="button" aria-label="Previous photograph"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+    <img alt="">
+    <button class="project-image-nav project-image-nav--next" type="button" aria-label="Next photograph"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+  </div>
   <p id="project-image-note" hidden>Illustrative image</p>
 </dialog>
 

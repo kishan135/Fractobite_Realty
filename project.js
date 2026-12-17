@@ -39,6 +39,40 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const preview = find('#project-image-dialog');
   let previewTrigger;
+  const previewImages = project.gallery ?? [];
+  let previewIndex = 0;
+  const previewArrows = [...preview.querySelectorAll('.project-image-nav')];
+  previewArrows.forEach((button) => { button.hidden = previewImages.length < 2; });
+  function showPreview(index) {
+    if (!previewImages.length) return;
+    previewIndex = (index + previewImages.length) % previewImages.length;
+    const image = previewImages[previewIndex];
+    find('#project-image-title').textContent = `${project.name} · Photo ${previewIndex + 1} of ${previewImages.length}`;
+    const note = find('#project-image-note');
+    note.hidden = !image.illustrative && !image.render;
+    note.textContent = image.render ? 'Architectural render' : 'Illustrative image';
+    setImage(preview.querySelector('img'), image);
+  }
+  previewArrows[0].addEventListener('click', () => showPreview(previewIndex - 1));
+  previewArrows[1].addEventListener('click', () => showPreview(previewIndex + 1));
+  function previewKeys(event) {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showPreview(previewIndex - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showPreview(previewIndex + 1); }
+  }
+  preview.addEventListener('close', () => document.removeEventListener('keydown', previewKeys));
+  let touchStart;
+  preview.querySelector('img').addEventListener('touchstart', (event) => {
+    if (event.touches.length === 1 && !preview.classList.contains('is-zoomed'))
+      touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  preview.querySelector('img').addEventListener('touchend', (event) => {
+    if (!touchStart || !event.changedTouches.length || preview.classList.contains('is-zoomed')) return;
+    const dx = event.changedTouches[0].clientX - touchStart.x;
+    const dy = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5)
+      showPreview(previewIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   preview.addEventListener('close', () => {
     preview.classList.remove('is-zoomed');
     previewTrigger?.focus({ preventScroll: true });
@@ -84,12 +118,9 @@
     trigger.setAttribute('aria-controls', preview.id);
     trigger.addEventListener('click', () => {
       previewTrigger = trigger;
-      find('#project-image-title').textContent = title;
-      const imageNote = find('#project-image-note');
-      imageNote.hidden = !image.illustrative && !image.render;
-      imageNote.textContent = image.render ? 'Architectural render' : 'Illustrative image';
-      setImage(preview.querySelector('img'), image);
+      showPreview(Math.max(0, previewImages.findIndex((item) => item.src === image.src)));
       preview.showModal();
+      document.addEventListener('keydown', previewKeys);
     });
     setImage(img, image, sizes);
     const zoom = icon('search');
